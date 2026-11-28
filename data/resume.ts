@@ -266,18 +266,6 @@ export const resumeData: ResumeData = {
           techStack: "Chrome DevTools, Nginx, Turborepo, Next.js standalone",
           visuals: [{"kind": "bars", "title": "모든 화면에 실리던 리소스 크기", "unit": "MB", "items": [{"label": "통합설정 iframe 이중 로드(제거)", "value": 6.35, "exact": "6.35MB", "detail": "선행 작업으로 제거"}, {"label": "ESS ExtJS", "value": 5.8}, {"label": "레거시 CSS 9개", "value": 2.45, "display": "2.4MB", "exact": "2,448KB"}, {"label": "닫힌 다이얼로그 청크", "value": 2.3}, {"label": "Dext5", "value": 0.35, "exact": "352KB"}]}],
         },
-        {
-          title: "VOC 레이더 — 고객사 이슈 분석 대시보드",
-          problem:
-            "고객사 정보가 이슈 제목의 대괄호에만 있어서 같은 고객사에서 반복되는 문제를 보려면 매번 Jira를 검색해야 했습니다.",
-          actions: [
-            "수집한 이슈는 19,911건입니다. 제목에서 고객사를 뽑아 표기 변형을 정규화했습니다.",
-            "장애·재발 이력이 있는 고객사는 따로 표시하고 이슈가 많은 고객사는 AI가 이력을 요약합니다.",
-          ],
-          results: ["자동으로 추출된 고객사는 1,765곳이고 그중 위험 신호가 있는 54곳을 추려 사내에 공개했습니다."],
-          techStack: "Jira REST API, Claude Code, Vanilla JS, nginx, Docker, Coolify",
-          visuals: [{"kind": "flow", "title": "이슈에서 위험 고객사를 찾는 과정", "steps": [{"label": "Jira 이슈 19,911건"}, {"label": "고객사 1,765곳 추출", "sub": "표기 변형 정규화"}, {"label": "장애·재발 이력 표시"}, {"label": "위험 신호 54곳", "kind": "end"}]}],
-        },
       ],
     },
     {
