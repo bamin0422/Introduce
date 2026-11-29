@@ -239,3 +239,22 @@ html {
     display: none;
   }
 }
+
+/* 인쇄·PDF 저장: 스크롤 등장 효과를 끄고 모든 내용을 펼친 상태로 찍는다 */
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #fff !important; }
+  /* framer-motion 이 인라인으로 남긴 opacity:0 / translateY 를 덮어쓴다 */
+  [style*="opacity"] { opacity: 1 !important; transform: none !important; }
+  .viz [data-grow-x],
+  .viz [data-grow-y],
+  .viz [data-fade],
+  .viz [data-rise] { transform: none !important; opacity: 1 !important; transition: none !important; }
+  .viz [data-flow-dot] { display: none !important; }
+  header, [data-print-hide] { display: none !important; }
+  #home > div { min-height: 0 !important; padding-top: 0 !important; }
+  .tilt-card, .tilt-card * { transform: none !important; box-shadow: none !important; }
+  section, article { break-inside: auto; }
+  h2, h3 { break-after: avoid; }
+  a[href^="http"]::after { content: none; }
+}

@@ -1,4 +1,4 @@
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import HeroDemo from "./HeroDemo";
 
 /** 첫 화면. 글자는 JS 없이도 바로 보이게 정적으로 그리고, 오른쪽에는 코드로 그린 데모 UI를 둔다. */
@@ -43,12 +43,21 @@ export default function Hero() {
               >
                 연락하기
               </a>
+              <a
+                href="/resume.pdf"
+                download="민대인_이력서.pdf"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-card px-5 py-3 text-[15px] font-semibold text-foreground transition-colors hover:bg-muted"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                이력서 PDF
+              </a>
             </div>
           </div>
           <HeroDemo />
         </div>
 
         <a
+          data-print-hide
           href="#overview"
           className="group mt-12 inline-flex w-fit items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-foreground"
         >
