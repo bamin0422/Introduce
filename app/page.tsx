@@ -6,6 +6,7 @@ import WorkSection from "@web/components/WorkSection";
 import ProjectsSection from "@web/components/ProjectsSection/index";
 import AboutSection from "@web/components/AboutSection";
 import OverviewSection from "@web/components/OverviewSection";
+import AwardsSection from "@web/components/AwardsSection";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <IntroduceSection />
         <WorkSection />
         <ProjectsSection />
+        <AwardsSection />
         <AboutSection />
       </div>
     </main>

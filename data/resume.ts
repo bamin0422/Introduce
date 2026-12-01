@@ -6,7 +6,22 @@ export interface ResumeData {
   skills: Skill[];
   experience: Experience[];
   projects: Project[];
+  awards: Award[];
+  publications: Publication[];
   contact: ContactInfo[];
+}
+
+export interface Award {
+  title: string;
+  prize: string;
+  issuer: string;
+  date: string;
+  note?: string;
+}
+
+export interface Publication {
+  title: string;
+  date: string;
 }
 
 export interface PersonalInfo {
@@ -422,6 +437,25 @@ export const resumeData: ResumeData = {
         { name: "site URL", url: "https://my-ticket-timer.vercel.app" },
       ],
     },
+  ],
+  awards: [
+    {
+      title: "제19회 임베디드 소프트웨어 경진대회 · 4차산업 기반 에너지 부문",
+      prize: "우수상",
+      issuer: "씨엔시티에너지",
+      date: "2021.12",
+      note: "팀 KOBOTBOARD",
+    },
+    {
+      title: "정보통신 공공데이터 활용 아이디어 경진대회",
+      prize: "우수상",
+      issuer: "한국방송통신전파진흥원",
+      date: "2020.11",
+    },
+  ],
+  publications: [
+    { title: "자필 원고지 인식률 향상을 위한 원고지 특화 OCR 모델에 관한 연구", date: "2021.12" },
+    { title: "딥러닝 기반 장애인 이동편의시설 인식을 통한 시각장애인 보행 보조 시스템에 관한 연구", date: "2021.06" },
   ],
   contact: [
     { name: "Email", url: "mailto:bamin0422@gmail.com" },

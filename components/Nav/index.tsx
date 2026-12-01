@@ -7,6 +7,7 @@ const SECTIONS = [
   { id: "skills", label: "Skills" },
   { id: "work", label: "Experience" },
   { id: "project", label: "Projects" },
+  { id: "awards", label: "Awards" },
 ];
 
 /** 항상 보이는 상단 메뉴. 현재 보고 있는 섹션만 진하게 표시한다 */
