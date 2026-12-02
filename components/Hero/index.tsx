@@ -16,11 +16,11 @@ export default function Hero() {
                 height={36}
                 className="h-9 w-9 rounded-full bg-white object-cover object-top"
               />
-              <span className="text-[13px] font-semibold text-foreground">다우기술 · Frontend Developer</span>
+              <span className="text-[13px] font-semibold text-foreground">다우기술 · Frontend Developer · 4년차</span>
             </div>
 
             <p className="text-[clamp(1.25rem,2.6vw,1.75rem)] font-bold tracking-tight text-primary">
-              Learn once, write anywhere.
+              원인은 추정하지 않고 재현해서 닫습니다.
             </p>
             <h1 className="mt-2 text-[clamp(3rem,7vw,5.25rem)] font-extrabold leading-none tracking-[-0.04em] text-foreground">
               민대인
@@ -28,7 +28,7 @@ export default function Hero() {
             <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
               그룹웨어 다우오피스의 프론트엔드를 만들고 운영합니다.{" "}
               <br className="hidden sm:block" />
-              보안과 안정성은 직접 재현하고 측정해서 챙기고, 반복되는 일은 AI 도구에 맡깁니다.
+              하루 3,399건 뜨던 오류 화면은 판정 대신 경로를 없애 막았고, 4~8시간 걸리던 PR 리뷰 대기는 AI 리뷰로 1~2분으로 줄였습니다.
             </p>
             <div className="mt-8 flex flex-wrap gap-2">
               <a

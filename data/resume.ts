@@ -74,7 +74,7 @@ export const resumeData: ResumeData = {
     title: "Frontend Developer",
   },
   summary:
-    "Learn once, write anywhere. 한 번 익힌 원칙은 웹이든 데스크톱이든 모바일이든 같은 밀도로 씁니다. 다우기술에서 그룹웨어 다우오피스의 프론트엔드를 설계·운영하며 2026년에는 커밋 3,498건과 이슈 552건을 처리했습니다. 맡은 일은 웹 보안 방어, 레거시 화면 안정화, 운영 장애 원인 규명입니다. Claude Code 스킬 28개를 작성하고 무인 이슈 처리를 자동화해 팀이 일하는 방식도 바꿨습니다. 원인은 추정하지 않고 재현과 실측으로 확정합니다.",
+"원인은 추정하지 않고 재현해서 닫습니다. 2022년 다우기술에 입사해 Android 앱으로 시작했고, 2023년부터 그룹웨어 다우오피스의 프론트엔드를 설계·운영합니다. 보안 이슈 259건과 운영 로그 4만여 건을 전수조사해 CSP·DOMPurify 방어를 도입했고, 하루 3,399건 뜨던 레거시 오류 화면은 판정을 고치는 대신 자동 이동 경로를 없애 막았습니다. 다우오피스 4.0은 Next.js·Turborepo 모노레포로 다시 짰고, Claude Code 기반 AI 리뷰로 PR 리뷰 대기를 4~8시간에서 1~2분으로 줄였습니다.",
   skills: [
     {
       category: "Frontend Core",
@@ -226,7 +226,7 @@ export const resumeData: ResumeData = {
             "MCP 서버에는 웹 화면 518개, 클래스 3,012종, 디자인 토큰 624개를 담았고 설치는 npx 한 줄이면 됩니다.",
             "이 MCP를 불러 쓰는 검수 서비스로 넓혀 디자인과 구현의 규격 차이를 미리 찾아냅니다.",
           ],
-          results: ["개발 파트 밖에서도 기획 직군이 AI를 쓰는 방식이 바뀌었습니다."],
+          results: ["기획자도 npx 한 줄로 설치해 실제 다우오피스 클래스와 토큰으로 시안을 그리고, 규격 차이는 개발 전에 검수 서비스가 잡습니다."],
           techStack: "MCP SDK, TypeScript, Node.js, Next.js, SQLite",
         },
         {
@@ -459,7 +459,7 @@ export const resumeData: ResumeData = {
   ],
   contact: [
     { name: "Email", url: "mailto:bamin0422@gmail.com" },
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/대인-민-7a8a0b143" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/daein-min-7a8a0b143" },
     { name: "GitHub", url: "https://github.com/bamin0422" },
   ],
 };

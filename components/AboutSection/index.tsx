@@ -14,7 +14,7 @@ const contacts = [
   },
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/대인-민-7a8a0b143",
+    url: "https://www.linkedin.com/in/daein-min-7a8a0b143",
     icon: ExternalLink,
   },
 ];
