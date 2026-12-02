@@ -74,7 +74,7 @@ export const resumeData: ResumeData = {
     title: "Frontend Developer",
   },
   summary:
-"안드로이드 개발자로 입사해 KMM 크로스플랫폼을 거쳐 프론트엔드로 옮겼습니다. 지금은 다우기술에서 그룹웨어 다우오피스 4.0의 프론트엔드를 개발하고 운영합니다. 궁금한 것이 생기면 직접 만들어 보면서 확인했습니다. 운영에서는 웹 보안 방어와 레거시 화면 오류, 장애 원인 분석을 맡았고 원인은 재현해서 확인한 다음에 고쳤습니다. 팀에는 AI 코드리뷰 서비스를 제안해 PR 리뷰 대기를 4~8시간에서 1~2분으로 줄였습니다. Claude Code 스킬 28개를 만들어 반복 업무도 맡겼습니다.",
+"안드로이드 개발자로 입사해 KMM 크로스플랫폼을 거쳐 프론트엔드로 옮겼습니다. 지금은 다우기술에서 그룹웨어 다우오피스 4.0의 프론트엔드를 개발하고 운영합니다. 궁금한 것이 생기면 직접 만들어 보면서 확인했습니다. 운영 업무로 웹 보안 방어와 레거시 화면 오류, 장애 원인 분석을 맡았습니다. 원인은 재현해서 확인한 다음에 고쳤습니다. 팀에는 AI 코드리뷰 서비스를 제안해 PR 리뷰 대기를 4~8시간에서 1~2분으로 줄였습니다. Claude Code 스킬 28개를 만들어 반복 업무도 맡겼습니다.",
   skills: [
     { category: "Languages", items: ["TypeScript", "JavaScript", "HTML/CSS", "Kotlin"] },
     {
@@ -108,7 +108,7 @@ export const resumeData: ResumeData = {
             "외부 침해 사고가 잇따르면서 보안 우선순위를 정할 근거가 필요했습니다. 하지만 보안 이슈는 여러 출처에 흩어져 있었습니다. 프론트엔드에는 CSP와 보안 헤더가 없어 메일 본문 필터 하나가 사실상 유일한 방어선이었습니다.",
           actions: [
             "한 해 보안 이슈 259건을 소스 12,542개와 대조하고 운영 접근 로그 4xx 43,083건을 전수조사해 위협 분석 보고서를 썼습니다. 4xx의 80.5%는 스캐너 정찰이었고 실제 계정 탈취 시도는 따로 분리해 냈습니다.",
-            "신규 메일 필터가 레거시보다 이벤트 핸들러 일부를 빠뜨리고 있었습니다. 이 회귀를 node로 재현해 증명한 뒤 CSP Report-Only·nosniff·리다이렉트 검증·DOMPurify 상향을 한 번에 도입했습니다.",
+            "신규 메일 필터가 레거시보다 이벤트 핸들러 일부를 빠뜨리고 있었습니다. 이 회귀를 node로 재현해 증명한 뒤 CSP Report-Only, nosniff, 리다이렉트 검증, DOMPurify 상향을 한 번에 도입했습니다.",
             "운영 콘솔의 민감정보 노출은 파일 67개를 고치는 대신 빌드 단계(removeConsole, esbuild banner)에서 전역으로 막았습니다.",
           ],
           results: [
@@ -140,14 +140,14 @@ export const resumeData: ResumeData = {
           actions: [
             "첨부 드롭 오버레이 고착은 원인이 세 가지였습니다. 실제 Chrome 드래그 로그를 심어 차례로 확정하고 PR 3건으로 고쳤습니다.",
             "3회 리오픈된 태그 패널은 Radix 포털의 pointer-events에서 FocusScope, 초기 데이터 참조까지 차례로 추적해 마무리했습니다.",
-            "4.5.5.0(25건)과 4.6.0.0(38건) 릴리스 QC는 이슈별 브랜치·PR로 나눠 처리하고 반복되는 패턴은 후속 티켓으로 묶었습니다.",
+            "4.5.5.0 릴리스 QC 25건과 4.6.0.0 릴리스 QC 38건은 이슈마다 브랜치와 PR을 나눠 처리했습니다. 반복되는 패턴은 후속 티켓으로 묶었습니다.",
           ],
           results: [
             "웹메일 결함만 44건을 처리했습니다. '결함 아님'으로 제외됐던 10건 중 5건이 실제 결함임을 밝혀 판정도 바로잡았습니다.",
             "develop에서 죽어 있던 메일 목록 테스트 126건을 다시 돌아가게 했습니다.",
           ],
           techStack: "React, TypeScript, Radix UI, TanStack Query, Vitest",
-          visuals: [{"kind": "bars", "title": "처리한 결함·QC 건수", "unit": "건", "items": [{"label": "웹메일 결함", "value": 44, "detail": "웹메일 테마 전체 처리 건수"}, {"label": "4.6.0.0 QC", "value": 38, "detail": "담당 미완료 38건 분류·일괄 PR"}, {"label": "4.5.5.0 QC", "value": 25, "detail": "PR 18개, Jira 댓글 28건"}]}, {"kind": "flow", "title": "첨부 드롭 오버레이 고착 — 세 번에 걸친 원인", "steps": [{"label": "1차", "sub": "유휴 타이머가 발화 못 함"}, {"label": "2차", "sub": "레거시가 drop 전파 차단"}, {"label": "3차", "sub": "Chrome relatedTarget null"}, {"label": "실제 드래그 로그로 확정", "kind": "end"}]}],
+          visuals: [{"kind": "bars", "title": "처리한 결함과 QC 건수", "unit": "건", "items": [{"label": "웹메일 결함", "value": 44, "detail": "웹메일 테마 전체 처리 건수"}, {"label": "4.6.0.0 QC", "value": 38, "detail": "담당 미완료 38건 분류·일괄 PR"}, {"label": "4.5.5.0 QC", "value": 25, "detail": "PR 18개, Jira 댓글 28건"}]}, {"kind": "flow", "title": "첨부 드롭 오버레이가 고착된 세 가지 원인", "steps": [{"label": "1차", "sub": "유휴 타이머가 발화 못 함"}, {"label": "2차", "sub": "레거시가 drop 전파 차단"}, {"label": "3차", "sub": "Chrome relatedTarget null"}, {"label": "실제 드래그 로그로 확정", "kind": "end"}]}],
         },
         {
           title: "다우오피스 4.0 프론트엔드 아키텍처와 대시보드",
@@ -159,7 +159,7 @@ export const resumeData: ResumeData = {
             "드래그로 배치하는 대시보드를 구현하고 ECharts 차트를 도입하면서 레거시 차트 로직도 옮겨 왔습니다.",
           ],
           results: [
-            "새 설정 페이지에는 권한이 빠짐없이 적용됩니다. 개발과 검증도 가젯 단위로 합니다.",
+            "새 설정 페이지를 만들면 권한 처리도 공통 패턴으로 함께 들어갑니다. 개발과 검증도 가젯 단위로 합니다.",
             "6년 만의 대규모 업데이트인 v4.0.0부터 v4.2.2까지 10회 넘게 안정적으로 릴리스했습니다.",
           ],
           techStack: "Next.js (App Router), TypeScript, Jotai, TanStack Query, Turborepo, Storybook, ECharts",
@@ -169,15 +169,15 @@ export const resumeData: ResumeData = {
           problem:
             "배포, 이슈 등록, PR, 주간 보고, 번역 시트 반영처럼 매일 반복되는 절차가 사람 손을 거쳤습니다. 퇴근 뒤에는 리오픈 이슈가 그대로 쌓였습니다.",
           actions: [
-            "배포와 이슈, PR, 보고, 메신저, 번역에 쓰는 Claude Code 스킬 28개를 작성했습니다. 한 세션에서 Sentry 에러를 조회해 Jira 등록과 PR까지 끝내는 흐름, 다국어 키를 번역하고 검증까지 마쳐 사내 시트에 올리는 흐름이 대표적입니다.",
+            "배포와 이슈, PR, 보고, 메신저, 번역에 쓰는 Claude Code 스킬 28개를 작성했습니다. 예를 들어 한 세션에서 Sentry 에러를 조회해 Jira에 등록하고 PR까지 올립니다. 다국어 키는 번역과 검증을 마친 뒤 사내 시트에 올립니다.",
             "'퇴근'이라고 입력하면 에이전트가 리오픈 이슈와 다음 버전 이슈를 분석하고 수정해 검증합니다. 근거가 확실한 것만 PR로 올리고 결과는 메일로 보냅니다.",
           ],
           results: [
             "무인 자동화가 올린 PR은 11건이고 10월 커밋은 95.6%가 AI와 함께 만든 커밋입니다.",
-            "스킬은 설치 패키지로 묶고 사내에 공유 글을 올려 팀원도 같은 도구를 바로 쓸 수 있습니다.",
+            "스킬을 설치 패키지로 묶어 사내에 공유했습니다. 팀원도 같은 도구를 설치해 씁니다.",
           ],
           techStack: "Claude Code (Skills, Hooks), Sentry MCP, Jira·Bitbucket REST API, Playwright, GitHub Actions",
-          visuals: [{"kind": "flow", "title": "퇴근 뒤 무인 이슈 처리 흐름", "steps": [{"label": "'퇴근' 입력"}, {"label": "훅이 에이전트 2개 실행", "sub": "리오픈 · 다음 버전"}, {"label": "분석·수정·검증"}, {"label": "근거가 확실한가?", "kind": "decision", "branch": "사람 확인 필요로 보고"}, {"label": "PR 생성", "sub": "결과는 메일로", "kind": "end"}]}],
+          visuals: [{"kind": "flow", "title": "퇴근 뒤 무인 이슈 처리 흐름", "steps": [{"label": "'퇴근' 입력"}, {"label": "훅이 에이전트 2개 실행", "sub": "리오픈 · 다음 버전"}, {"label": "분석, 수정, 검증"}, {"label": "근거가 확실한가?", "kind": "decision", "branch": "사람 확인 필요로 보고"}, {"label": "PR 생성", "sub": "결과는 메일로", "kind": "end"}]}],
         },
         {
           title: "AI PR 코드리뷰 시스템",
@@ -198,9 +198,9 @@ export const resumeData: ResumeData = {
         {
           title: "기획자용 다우오피스 디자인 MCP",
           problem:
-            "기획자가 AI로 화면을 그리면 실제 다우오피스를 모르는 AI가 색과 클래스명을 지어내는 바람에 개발 단계에서 시안을 다시 맞춰야 했습니다.",
+            "기획자가 AI로 화면을 그리면 AI가 실제 다우오피스를 몰라 색과 클래스명을 지어냈습니다. 그래서 개발 단계에서 시안을 다시 맞춰야 했습니다.",
           actions: [
-            "MCP 서버에는 웹 화면 518개, 클래스 3,012종, 디자인 토큰 624개를 담았고 설치는 npx 한 줄이면 됩니다.",
+            "MCP 서버에 웹 화면 518개, 클래스 3,012종, 디자인 토큰 624개를 담았습니다.",
             "이 MCP를 불러 쓰는 검수 서비스로 넓혀 디자인과 구현의 규격 차이를 미리 찾아냅니다.",
           ],
           results: ["기획자도 npx 한 줄로 설치해 실제 다우오피스 클래스와 토큰으로 시안을 그립니다. 규격 차이는 개발 전에 검수 서비스에서 잡습니다."],
@@ -235,7 +235,7 @@ export const resumeData: ResumeData = {
         {
           title: "FCM 웹 푸시 알림",
           problem:
-            "그룹웨어에 실시간 알림이 필요했지만 웹에는 푸시 인프라가 없었고 FCM을 지원하지 않는 브라우저도 많았습니다.",
+            "그룹웨어에 실시간 알림이 필요했지만 웹에는 푸시 인프라가 없었습니다. FCM을 지원하지 않는 브라우저도 많았습니다.",
           actions: [
             "ServiceWorker 기반 백그라운드 알림과 포그라운드 알림을 도입했습니다. 미지원 환경에서는 오류 없이 건너뜁니다.",
             "로그아웃할 때 토큰과 ServiceWorker를 정리해 잘못된 알림 발송을 막았습니다.",
@@ -252,7 +252,7 @@ export const resumeData: ResumeData = {
             "리소스에 revision 버저닝을 적용하고 Nginx Cache-Control을 정리해 배포할 때 캐시가 자동으로 무효화되도록 했습니다.",
           ],
           results: [
-            "'느리다'는 체감을 전 화면 공통 리소스 크기순(최대 6.35MB) 개선 목록으로 바꿨습니다.",
+            "'느리다'는 체감을 개선 목록으로 바꿨습니다. 전 화면 공통 리소스를 크기순(최대 6.35MB)으로 정리한 목록입니다.",
             "배포 뒤 구버전이 남는 문제가 사라졌습니다.",
           ],
           techStack: "Chrome DevTools, Nginx, Turborepo, Next.js standalone",
@@ -270,7 +270,7 @@ export const resumeData: ResumeData = {
           problem:
             "영양제 복용관리 서비스라 모바일 웹과 네이티브가 함께 돌아야 했습니다. 그런데 Android와 iOS에 같은 로직이 따로 작성돼 있었고 출시도 수동이었습니다.",
           actions: [
-            "모바일 웹과 네이티브 화면은 WebBridge로 잇습니다.",
+            "모바일 웹과 네이티브 화면은 WebBridge로 이었습니다.",
             "Android·iOS 공통 비즈니스 로직은 KMM으로 한 곳에 모았습니다.",
             "구글플레이 트랙별 배포는 출시노트까지 포함해 Jenkins로 자동화했습니다.",
           ],
@@ -282,7 +282,7 @@ export const resumeData: ResumeData = {
           problem:
             "의존성 주입 구조가 정리되지 않아 기능을 더할 때마다 부작용 위험이 컸습니다. 이벤트 팝업은 캐시 때문에 개발 중인 페이지를 보여 줬습니다.",
           actions: [
-            "불필요한 의존성 주입을 걷어내고 Retrofit Base URL 로직을 정리했습니다.",
+            "불필요한 의존성 주입을 제거하고 Retrofit Base URL 로직을 정리했습니다.",
             "팝업 문제는 WebView 캐시 모드를 바로잡아 해결했습니다.",
           ],
           results: ["코드를 읽고 테스트하기가 쉬워졌습니다. 팝업도 의도대로 노출됐습니다."],
@@ -293,15 +293,15 @@ export const resumeData: ResumeData = {
   ],
   projects: [
     {
-      title: "Portfolio — 로컬 포트 관리 IDE형 데스크톱 앱",
+      title: "Portfolio (로컬 포트 관리 IDE형 데스크톱 앱)",
       period: "2026.07 ~ 현재",
       problem:
         "로컬에서 개발 서버와 프론트를 여러 개 띄우다 보면 어느 포트가 무엇이었는지 헷갈리고 종료도 번거로웠습니다. 미리보기와 로그는 여기저기 흩어졌고 AI에게 화면 조작을 시키려면 브라우저 자동화 도구를 따로 띄워야 해서 불편했습니다.",
       actions: [
-        "포트 관리 UI는 lsof로 LISTEN 중인 포트를 3초마다 감지해 포트·PID·프로세스·경로를 보여 줍니다. HTTP 프로브로 web/srv 타입을 판별하고 필터·검색·별칭·상단 고정도 지원합니다.",
+        "포트 관리 UI는 lsof로 LISTEN 중인 포트를 3초마다 감지해 포트, PID, 프로세스, 경로를 보여 줍니다. HTTP 프로브로 web/srv 타입을 판별합니다. 필터, 검색, 별칭, 상단 고정 기능도 넣었습니다.",
         "여러 포트는 탭 UI로 동시에 관리합니다. 웹 포트는 앱 내 임베드 미리보기(주소창·뒤로/앞으로·개발자도구)로, 앱에서 실행한 서버는 실시간 stdout/stderr 로그로 보여 줍니다.",
         "앱 자체에 MCP 서버를 내장하고 \"AI 내부 화면 제어\"까지 구현했습니다. Claude가 portfolio_snapshot·portfolio_click 등의 도구로 별도 브라우저 없이 앱 안 미리보기 화면을 직접 조작하는 기능입니다.",
-        "런타임 의존성 0, 순수 JS/HTML/CSS로 작성했습니다. 빌드는 macOS(Apple Silicon·Intel)·Windows용으로 나오고 Homebrew tap으로도 배포합니다.",
+        "런타임 의존성 0, 순수 JS/HTML/CSS로 작성했습니다. 빌드는 macOS(Apple Silicon, Intel)와 Windows용으로 나오고 Homebrew tap으로도 배포합니다.",
       ],
       results: [
         "v0.1.2까지 릴리스했고 LinkedIn과 사내 AI 라운지에도 공개했습니다. 설치는 GitHub Releases나 brew install --cask bamin0422/tap/portfolio로 합니다.",
@@ -322,9 +322,9 @@ export const resumeData: ResumeData = {
       title: "Dr Serial (구 HW Monitor)",
       period: "2025.01 ~ 현재",
       problem:
-        "하드웨어 장비는 Serial, TCP, UDP, BLE 등 여러 프로토콜로 연결되는데 이 통신 데이터를 실시간으로 모니터링할 범용 데스크톱 툴이 없었습니다. 그래서 프로토콜마다 도구를 따로 쓰거나 스크립트를 직접 작성해야 했습니다.",
+        "하드웨어 장비는 Serial, TCP, UDP, BLE 등 여러 프로토콜로 연결됩니다. 이 통신 데이터를 실시간으로 모니터링할 범용 데스크톱 툴은 없었습니다. 그래서 프로토콜마다 도구를 따로 쓰거나 스크립트를 직접 작성해야 했습니다.",
       actions: [
-        "Electron 크로스플랫폼 앱 하나가 Serial·TCP·UDP·BLE 멀티 프로토콜을 모두 지원합니다.",
+        "Electron 크로스플랫폼 앱 하나에서 Serial·TCP·UDP·BLE 멀티 프로토콜을 모두 지원하도록 만들었습니다.",
         "수신 데이터는 LangChain으로 연동한 다중 LLM(Anthropic, OpenAI, Gemini, Groq, Ollama)이 자동으로 분석합니다.",
         "인증은 Supabase + Google OAuth로 처리하고 클라우드 설정 동기화와 electron-updater 자동 업데이트도 지원합니다.",
         "macOS·Windows·Linux 크로스 플랫폼 빌드는 GitHub Actions로 자동화했습니다.",
@@ -348,9 +348,9 @@ export const resumeData: ResumeData = {
       title: "사업자 등록번호 진위 여부 조회 MCP 서버",
       period: "2024.07 ~ 2024.09",
       problem:
-        "공공데이터포털의 사업자 정보 조회 API를 LLM 에이전트에서 바로 쓰려면 API 래핑 서버가 필요했습니다. 환경 설정을 반복하지 않고도 누구나 쉽게 배포할 수 있어야 했습니다.",
+        "공공데이터포털의 사업자 정보 조회 API를 LLM 에이전트에서 쓰려면 API 래핑 서버가 있어야 했습니다. 환경 설정을 반복하지 않고도 누구나 쉽게 배포할 수 있어야 했습니다.",
       actions: [
-        "Model Context Protocol(MCP) 서버 규격을 따라 Claude 등 MCP 호환 LLM에 바로 연동됩니다.",
+        "Model Context Protocol(MCP) 서버 규격을 따라 Claude 등 MCP 호환 LLM에 연동했습니다.",
         "서버는 MVC 패턴의 TypeScript 아키텍처로 짰고 REST API와 MCP 도구를 동시에 제공합니다.",
         "Docker로 컨테이너화해 원클릭 배포를 지원하고 Smithery AI 마켓플레이스에 등록했습니다.",
         "API 인증키 관리와 보안 처리, 에러 핸들링·로깅 시스템도 함께 구현했습니다.",
@@ -379,7 +379,7 @@ export const resumeData: ResumeData = {
         "프로젝트마다 이메일·전화번호·URL 등 공통 정규표현식을 매번 다시 작성하거나 복사해 썼습니다. 읽기 어려운 정규식 리터럴은 유지보수도 힘들었습니다.",
       actions: [
         "자주 쓰는 패턴을 이름 붙은 함수로 감싸 경량 유틸리티 라이브러리로 묶었습니다.",
-        "npm 패키지로 공개해 어느 프로젝트에서나 바로 설치해 쓸 수 있습니다.",
+        "npm 패키지로 공개해 어느 프로젝트에서나 설치해 쓸 수 있습니다.",
         "정규식 패턴은 패키지 버전을 관리하며 조금씩 늘려 왔습니다.",
       ],
       results: [
