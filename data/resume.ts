@@ -76,47 +76,24 @@ export const resumeData: ResumeData = {
   summary:
 "원인은 추정하지 않고 재현해서 닫습니다. 2022년 다우기술에 입사해 Android 앱으로 시작했고, 2023년부터 그룹웨어 다우오피스의 프론트엔드를 설계·운영합니다. 보안 이슈 259건과 운영 로그 4만여 건을 전수조사해 CSP·DOMPurify 방어를 도입했고, 하루 3,399건 뜨던 레거시 오류 화면은 판정을 고치는 대신 자동 이동 경로를 없애 막았습니다. 다우오피스 4.0은 Next.js·Turborepo 모노레포로 다시 짰고, Claude Code 기반 AI 리뷰로 PR 리뷰 대기를 4~8시간에서 1~2분으로 줄였습니다.",
   skills: [
+    { category: "Languages", items: ["TypeScript", "JavaScript", "HTML/CSS", "Kotlin"] },
     {
-      category: "Frontend Core",
-      items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML/CSS"],
+      category: "Frontend",
+      items: ["React", "Next.js (App Router·SSR)", "Radix UI", "Tailwind CSS", "Storybook", "ECharts", "Electron"],
     },
+    { category: "State & Data", items: ["TanStack Query", "Jotai", "Zustand"] },
     {
-      category: "Styling & UI",
-      items: [
-        "Tailwind CSS",
-        "Storybook",
-        "Framer Motion",
-        "Responsive Design",
-      ],
+      category: "Testing & Quality",
+      items: ["Vitest", "Playwright", "Chrome DevTools Protocol", "Sentry"],
     },
+    { category: "Web Security", items: ["CSP", "DOMPurify", "보안 헤더"] },
     {
-      category: "State Management",
-      items: ["Jotai", "Zustand", "TanStack Query", "Context API"],
-    },
-    {
-      category: "Development Tools",
-      items: ["Vite", "Webpack", "pnpm", "Turborepo", "Git", "ESLint", "Prettier"],
-    },
-    {
-      category: "Architecture & Infra",
-      items: [
-        "Feature-Sliced Design",
-        "Monorepo",
-        "SSR (Next.js App Router)",
-        "Docker",
-        "Nginx",
-        "Sentry",
-      ],
+      category: "Build & Infra",
+      items: ["pnpm Workspace", "Turborepo (Monorepo)", "Vite", "Webpack", "esbuild", "Docker", "Nginx", "GitHub Actions"],
     },
     {
       category: "AI & Automation",
-      items: [
-        "Claude Code Skills",
-        "MCP Server",
-        "Playwright / CDP",
-        "Orca Automation",
-        "GitHub Actions",
-      ],
+      items: ["Claude Code (Skills·Hooks)", "MCP Server", "LLM 코드리뷰 파이프라인"],
     },
   ],
   experience: [
@@ -275,7 +252,7 @@ export const resumeData: ResumeData = {
             "리소스에 revision 버저닝을 적용하고 Nginx Cache-Control을 정리해 배포할 때 캐시가 자동으로 무효화되도록 했습니다.",
           ],
           results: [
-            "'느리다'는 체감을 측정 가능한 개선 순서로 바꿨습니다.",
+            "'느리다'는 체감을 전 화면 공통 리소스 크기순(최대 6.35MB) 개선 목록으로 바꿨습니다.",
             "배포 뒤 구버전이 남는 문제가 사라졌습니다.",
           ],
           techStack: "Chrome DevTools, Nginx, Turborepo, Next.js standalone",
