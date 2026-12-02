@@ -17,7 +17,7 @@ const AREAS: Area[] = [
   {
     icon: "layers",
     title: "성능",
-    claim: "\"느리다\"는 말을 MB 단위 원인으로 바꿉니다",
+    claim: "\"느리다\"는 피드백을 리소스 크기 단위로 나눠 원인을 찾았습니다.",
     visual: {
       kind: "bars",
       title: "모든 화면에 실리던 리소스",
@@ -37,7 +37,7 @@ const AREAS: Area[] = [
   {
     icon: "security",
     title: "보안",
-    claim: "로그를 끝까지 읽고 나서 막을 순서를 정합니다",
+    claim: "보안 이슈와 운영 로그를 전수조사한 뒤 막을 순서를 정했습니다.",
     visual: {
       kind: "stack",
       title: "운영 접근 로그 4xx 43,083건의 구성",
@@ -58,7 +58,7 @@ const AREAS: Area[] = [
   {
     icon: "components",
     title: "품질",
-    claim: "재현해서 원인을 확인한 다음에 고칩니다",
+    claim: "결함은 재현해서 원인을 확인한 다음에 고쳤습니다.",
     visual: {
       kind: "bars",
       title: "2026년에 처리한 결함과 QC",
@@ -77,7 +77,7 @@ const AREAS: Area[] = [
   {
     icon: "multiplatform",
     title: "아키텍처",
-    claim: "덩치 큰 화면 묶음을 나눠 바뀐 곳만 빌드합니다",
+    claim: "어드민 화면과 가젯을 패키지로 나눠 바뀐 곳만 빌드되게 했습니다.",
     visual: {
       kind: "flow",
       title: "다우오피스 4.0 모노레포 빌드",
@@ -98,7 +98,7 @@ const AREAS: Area[] = [
   {
     icon: "automation",
     title: "개발 생산성",
-    claim: "팀이 기다리는 시간을 도구로 줄입니다",
+    claim: "리뷰와 반복 업무에서 팀이 기다리는 시간을 도구로 줄였습니다.",
     visual: {
       kind: "compare",
       title: "PR 리뷰 응답 시간",
@@ -114,7 +114,7 @@ const AREAS: Area[] = [
   {
     icon: "admin",
     title: "운영",
-    claim: "문제를 고객사 단위로 모아서 봅니다",
+    claim: "흩어진 이슈를 고객사 단위로 모아 위험한 곳부터 봤습니다.",
     visual: {
       kind: "flow",
       title: "이슈에서 위험 고객사를 찾는 과정",

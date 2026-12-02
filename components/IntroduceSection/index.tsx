@@ -14,7 +14,7 @@ const highlights = [
     icon: "automation",
     title: "반복 업무 자동화",
     description:
-      "Claude Code 스킬 28개를 만들었고, 퇴근 뒤 이슈를 처리해 PR까지 올리는 자동화가 지금까지 11건을 올렸습니다. 4~8시간 걸리던 리뷰 대기는 AI 코드리뷰 서버로 1~2분이 됐습니다.",
+      "Claude Code 스킬 28개를 만들었습니다. 퇴근 뒤 이슈를 처리하는 자동화는 지금까지 PR 11건을 올렸습니다. AI 코드리뷰 서버로 4~8시간 걸리던 리뷰 대기를 1~2분으로 줄였습니다.",
   },
   {
     icon: "components",
@@ -26,19 +26,19 @@ const highlights = [
     icon: "layers",
     title: "로직과 화면 분리",
     description:
-      "안드로이드에서 ViewModel을 떼어 내던 습관이 웹에서도 이어졌습니다. 비즈니스 로직은 Jotai·TanStack Query와 커스텀 훅에 두고, 화면은 FSD 구조로 나눕니다.",
+      "안드로이드에서 ViewModel을 떼어 내던 습관을 웹에서도 유지합니다. 비즈니스 로직은 Jotai·TanStack Query와 커스텀 훅에 둡니다. 화면은 FSD 구조로 나눕니다.",
   },
   {
     icon: "multiplatform",
     title: "웹 밖의 플랫폼",
     description:
-      "Next.js SSR 서비스 말고도 Electron 데스크톱 앱, 모바일 WebView 브릿지, MCP 서버를 만들었습니다. 플랫폼이 바뀌어도 사용자가 겪는 흐름은 같게 맞춥니다.",
+      "Next.js SSR 서비스 말고도 Electron 데스크톱 앱, 모바일 WebView 브릿지, MCP 서버를 만들었습니다. 어느 플랫폼에서든 사용자가 같은 흐름으로 쓸 수 있게 맞췄습니다.",
   },
   {
     icon: "admin",
     title: "운영 도구",
     description:
-      "관리자 설정 페이지 80여 개를 한 패턴으로 묶고, 권한 관리와 로그 다운로드를 붙였습니다. 기획자용 디자인 MCP처럼 개발 밖의 직군이 바로 쓰는 도구도 만듭니다.",
+      "관리자 설정 페이지 80여 개를 한 패턴으로 묶고 권한 관리와 로그 다운로드를 붙였습니다. 기획자용 디자인 MCP처럼 개발 밖의 직군이 바로 쓰는 도구도 만듭니다.",
   },
 ];
 

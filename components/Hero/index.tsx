@@ -20,15 +20,15 @@ export default function Hero() {
             </div>
 
             <p className="text-[clamp(1.25rem,2.6vw,1.75rem)] font-bold tracking-tight text-primary">
-              원인은 추정하지 않고 재현해서 닫습니다.
+              Learn once, write anywhere.
             </p>
             <h1 className="mt-2 text-[clamp(3rem,7vw,5.25rem)] font-extrabold leading-none tracking-[-0.04em] text-foreground">
               민대인
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
-              그룹웨어 다우오피스의 프론트엔드를 만들고 운영합니다.{" "}
+              하나의 기술을 배워 여러 환경에 적용하는 일을 중요하게 여깁니다.{" "}
               <br className="hidden sm:block" />
-              하루 3,399건 뜨던 오류 화면은 판정 대신 경로를 없애 막았고, 4~8시간 걸리던 PR 리뷰 대기는 AI 리뷰로 1~2분으로 줄였습니다.
+              안드로이드로 시작해 지금은 그룹웨어 다우오피스의 프론트엔드를 개발하고 운영합니다.
             </p>
             <div className="mt-8 flex flex-wrap gap-2">
               <a
