@@ -74,7 +74,7 @@ export const resumeData: ResumeData = {
     title: "Frontend Developer",
   },
   summary:
-"안드로이드 개발자로 입사해 KMM 크로스플랫폼을 거쳐 프론트엔드로 옮겼습니다. 지금은 다우기술에서 그룹웨어 다우오피스 4.0의 프론트엔드를 개발하고 운영합니다. 궁금한 것이 생기면 직접 만들어 보면서 확인했습니다. 운영 업무로 웹 보안 방어와 레거시 화면 오류, 장애 원인 분석을 맡았습니다. 원인은 재현해서 확인한 다음에 고쳤습니다. 팀에는 AI 코드리뷰 서비스를 제안해 PR 리뷰 대기를 4~8시간에서 1~2분으로 줄였습니다. Claude Code 스킬 28개를 만들어 반복 업무도 맡겼습니다.",
+"안드로이드 개발자로 입사해 KMM 크로스플랫폼을 거쳐 프론트엔드로 옮긴 4년 차 개발자입니다. 지금은 다우기술에서 그룹웨어 다우오피스 4.0의 프론트엔드를 개발하고 운영합니다. 2026년에는 커밋 3,498건과 이슈 552건을 처리했습니다. 궁금한 것이 생기면 직접 만들어 보면서 확인했습니다. 운영 업무로 웹 보안 방어와 레거시 화면 오류, 장애 원인 분석을 맡았습니다. 원인은 재현해서 확인한 다음에 고쳤습니다. 팀에는 AI 코드리뷰 서비스를 제안해 PR 리뷰 대기를 4~8시간에서 1~2분으로 줄였습니다. Claude Code 스킬 28개를 만들어 반복 업무도 맡겼습니다.",
   skills: [
     { category: "Languages", items: ["TypeScript", "JavaScript", "HTML/CSS", "Kotlin"] },
     {
@@ -82,9 +82,11 @@ export const resumeData: ResumeData = {
       items: ["React", "Next.js (App Router·SSR)", "Radix UI", "Tailwind CSS", "Storybook", "ECharts", "Electron"],
     },
     { category: "State & Data", items: ["TanStack Query", "Jotai", "Zustand"] },
+    { category: "Backend", items: ["Node.js", "NestJS", "Express", "Supabase"] },
+    { category: "Mobile", items: ["Android", "KMP", "WebView"] },
     {
       category: "Testing & Quality",
-      items: ["Vitest", "Playwright", "Chrome DevTools Protocol", "Sentry"],
+      items: ["Vitest", "Playwright", "Chrome DevTools Protocol", "Sentry", "Grafana Loki"],
     },
     { category: "Web Security", items: ["CSP", "DOMPurify", "보안 헤더"] },
     {
@@ -102,6 +104,21 @@ export const resumeData: ResumeData = {
       position: "Frontend Developer",
       period: "2023.07 ~ 현재",
       projects: [
+        {
+          title: "다우오피스 4.0 프론트엔드 아키텍처와 대시보드",
+          problem:
+            "단일 번들에 어드민 설정 페이지 80여 개와 대시보드 가젯이 얽혀 있어 의존성 충돌이 잦고 빌드가 길었습니다. 권한도 화면마다 따로 관리돼 새 메뉴를 추가할 때마다 누락이 생겼습니다.",
+          actions: [
+            "pnpm Workspace와 Turborepo로 모노레포를 구성하고 가젯 40여 개를 독립 패키지로 나눠 바뀐 패키지만 다시 빌드되게 했습니다.",
+            "어드민 설정 페이지는 공통 레이아웃과 훅, 권한 처리를 한 패턴으로 묶었습니다. GNB·SNB·서비스맵 등 네비게이션은 새로 구현했습니다.",
+            "드래그로 배치하는 대시보드를 구현하고 ECharts 차트를 도입하면서 레거시 차트 로직도 옮겨 왔습니다.",
+          ],
+          results: [
+            "새 설정 페이지를 만들면 권한 처리도 공통 패턴으로 함께 들어갑니다. 개발과 검증도 가젯 단위로 합니다.",
+            "6년 만의 대규모 업데이트인 v4.0.0부터 v4.2.2까지 10회 넘게 안정적으로 릴리스했습니다.",
+          ],
+          techStack: "Next.js (App Router), TypeScript, Jotai, TanStack Query, Turborepo, Storybook, ECharts",
+        },
         {
           title: "웹 보안 위협 분석과 프론트 방어 일괄 도입",
           problem:
@@ -150,19 +167,20 @@ export const resumeData: ResumeData = {
           visuals: [{"kind": "bars", "title": "처리한 결함과 QC 건수", "unit": "건", "items": [{"label": "웹메일 결함", "value": 44, "detail": "웹메일 테마 전체 처리 건수"}, {"label": "4.6.0.0 QC", "value": 38, "detail": "담당 미완료 38건 분류·일괄 PR"}, {"label": "4.5.5.0 QC", "value": 25, "detail": "PR 18개, Jira 댓글 28건"}]}, {"kind": "flow", "title": "첨부 드롭 오버레이가 고착된 세 가지 원인", "steps": [{"label": "1차", "sub": "유휴 타이머가 발화 못 함"}, {"label": "2차", "sub": "레거시가 drop 전파 차단"}, {"label": "3차", "sub": "Chrome relatedTarget null"}, {"label": "실제 드래그 로그로 확정", "kind": "end"}]}],
         },
         {
-          title: "다우오피스 4.0 프론트엔드 아키텍처와 대시보드",
+          title: "AI PR 코드리뷰 시스템",
           problem:
-            "단일 번들에 어드민 설정 페이지 80여 개와 대시보드 가젯이 얽혀 있어 의존성 충돌이 잦고 빌드가 길었습니다. 권한도 화면마다 따로 관리돼 새 메뉴를 추가할 때마다 누락이 생겼습니다.",
+            "리뷰가 리뷰어의 시간에 기대다 보니 PR마다 4~8시간을 기다렸습니다. 리뷰어마다 피드백 품질도 달랐습니다.",
           actions: [
-            "pnpm Workspace와 Turborepo로 모노레포를 구성하고 가젯 40여 개를 독립 패키지로 나눠 바뀐 패키지만 다시 빌드되게 했습니다.",
-            "어드민 설정 페이지는 공통 레이아웃과 훅, 권한 처리를 한 패턴으로 묶었습니다. GNB·SNB·서비스맵 등 네비게이션은 새로 구현했습니다.",
-            "드래그로 배치하는 대시보드를 구현하고 ECharts 차트를 도입하면서 레거시 차트 로직도 옮겨 왔습니다.",
+            "NestJS 서버와 관리 대시보드를 구축했습니다. 서버는 Bitbucket 웹훅을 받아 Claude Code CLI로 리뷰하고 인라인 댓글과 요약을 남깁니다.",
+            "리뷰에는 프로젝트 컨벤션 문서와 과거 리뷰를 함께 넣어 코드베이스 맥락을 반영합니다. 지적은 P1~P3 심각도로 나눕니다.",
+            "PR 영향도는 변경 규모, 핵심 경로, 테스트 부재 등 7가지 축으로 점수를 매깁니다. 위험한 PR은 단독 머지를 막습니다.",
           ],
           results: [
-            "새 설정 페이지를 만들면 권한 처리도 공통 패턴으로 함께 들어갑니다. 개발과 검증도 가젯 단위로 합니다.",
-            "6년 만의 대규모 업데이트인 v4.0.0부터 v4.2.2까지 10회 넘게 안정적으로 릴리스했습니다.",
+            "리뷰 응답 시간이 4~8시간에서 1~2분으로 줄었습니다.",
+            "반복되던 컨벤션 지적을 자동화에 넘기면서 리뷰어가 로직에 집중할 수 있게 됐습니다.",
           ],
-          techStack: "Next.js (App Router), TypeScript, Jotai, TanStack Query, Turborepo, Storybook, ECharts",
+          techStack: "NestJS, TypeScript, Claude Code CLI, Ollama, Supabase, React 19, TanStack Query",
+          visuals: [{"kind": "compare", "title": "PR 리뷰 응답 시간", "before": {"value": "4~8시간", "label": "사람 리뷰 대기"}, "after": {"value": "1~2분", "label": "AI 리뷰"}}, {"kind": "flow", "title": "리뷰 파이프라인", "steps": [{"label": "Bitbucket 웹훅"}, {"label": "Claude Code 리뷰", "sub": "컨벤션·과거 리뷰 참고"}, {"label": "영향도 50점 초과?", "sub": "7축 100점", "kind": "decision", "branch": "인라인 댓글만"}, {"label": "단독 머지 보류", "sub": "NEEDS_WORK", "kind": "end"}]}],
         },
         {
           title: "Claude Code 스킬 28개와 무인 이슈 처리",
@@ -178,22 +196,6 @@ export const resumeData: ResumeData = {
           ],
           techStack: "Claude Code (Skills, Hooks), Sentry MCP, Jira·Bitbucket REST API, Playwright, GitHub Actions",
           visuals: [{"kind": "flow", "title": "퇴근 뒤 무인 이슈 처리 흐름", "steps": [{"label": "'퇴근' 입력"}, {"label": "훅이 에이전트 2개 실행", "sub": "리오픈 · 다음 버전"}, {"label": "분석, 수정, 검증"}, {"label": "근거가 확실한가?", "kind": "decision", "branch": "사람 확인 필요로 보고"}, {"label": "PR 생성", "sub": "결과는 메일로", "kind": "end"}]}],
-        },
-        {
-          title: "AI PR 코드리뷰 시스템",
-          problem:
-            "리뷰가 리뷰어의 시간에 기대다 보니 PR마다 4~8시간을 기다렸습니다. 리뷰어마다 피드백 품질도 달랐습니다.",
-          actions: [
-            "NestJS 서버와 관리 대시보드를 구축했습니다. 서버는 Bitbucket 웹훅을 받아 Claude Code CLI로 리뷰하고 인라인 댓글과 요약을 남깁니다.",
-            "리뷰에는 프로젝트 컨벤션 문서와 과거 리뷰를 함께 넣어 코드베이스 맥락을 반영합니다. 지적은 P1~P3 심각도로 나눕니다.",
-            "PR 영향도는 변경 규모, 핵심 경로, 테스트 부재 등 7가지 축으로 점수를 매깁니다. 위험한 PR은 단독 머지를 막습니다.",
-          ],
-          results: [
-            "리뷰 응답 시간이 4~8시간에서 1~2분으로 줄었습니다.",
-            "반복되던 컨벤션 지적을 자동화에 넘기면서 리뷰어가 로직에 집중할 수 있게 됐습니다.",
-          ],
-          techStack: "NestJS, TypeScript, Claude Code CLI, Ollama, Supabase, React 19, TanStack Query",
-          visuals: [{"kind": "compare", "title": "PR 리뷰 응답 시간", "before": {"value": "4~8시간", "label": "사람 리뷰 대기"}, "after": {"value": "1~2분", "label": "AI 리뷰"}}, {"kind": "flow", "title": "리뷰 파이프라인", "steps": [{"label": "Bitbucket 웹훅"}, {"label": "Claude Code 리뷰", "sub": "컨벤션·과거 리뷰 참고"}, {"label": "영향도 50점 초과?", "sub": "7축 100점", "kind": "decision", "branch": "인라인 댓글만"}, {"label": "단독 머지 보류", "sub": "NEEDS_WORK", "kind": "end"}]}],
         },
         {
           title: "기획자용 다우오피스 디자인 MCP",
