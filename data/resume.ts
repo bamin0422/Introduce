@@ -374,48 +374,6 @@ export const resumeData: ResumeData = {
         },
       ],
     },
-    {
-      title: "friendly-regex",
-      period: "2024.09 ~ 현재",
-      problem:
-        "프로젝트마다 이메일·전화번호·URL 등 공통 정규표현식을 매번 다시 작성하거나 복사해 썼습니다. 읽기 어려운 정규식 리터럴은 유지보수도 힘들었습니다.",
-      actions: [
-        "자주 쓰는 패턴을 이름 붙은 함수로 감싸 경량 유틸리티 라이브러리로 묶었습니다.",
-        "npm 패키지로 공개해 어느 프로젝트에서나 설치해 쓸 수 있습니다.",
-        "정규식 패턴은 패키지 버전을 관리하며 조금씩 늘려 왔습니다.",
-      ],
-      results: [
-        "npm에 배포한 뒤 실제 프로젝트에 적용해 정규식을 중복 작성하던 부분을 없앴습니다.",
-        "이메일·전화번호·URL 등 자주 쓰는 정규식은 함수 호출로 치환됩니다.",
-      ],
-      techStack: "JavaScript, Regex, npm, npm publish",
-      links: [
-        { name: "GitHub", url: "https://github.com/bamin0422/friendly-regex" },
-        { name: "npm", url: "https://www.npmjs.com/package/friendly-regex" },
-      ],
-    },
-    {
-      title: "my-ticket-timer",
-      period: "2024.07 ~ 2024.09",
-      problem:
-        "티켓팅할 때 쓰는 타이머는 대개 UI가 정형화돼 있어 보는 재미가 부족했습니다. 사용자가 시계를 직접 커스터마이징해 티켓팅을 더 재미있게 할 도구가 필요했습니다.",
-      actions: [
-        "프로젝트 구조는 FSD(Feature-Sliced Design) 아키텍처로 잡았습니다.",
-        "SearchBar·Timer 컴포넌트 애니메이션은 framer-motion으로 구현하고 useTimer 커스텀 훅을 작성했습니다.",
-        "color picker 라이브러리를 도입해 시계 색상도 사용자가 직접 바꾸도록 했습니다.",
-        "Next.js API Routes로 CORS 이슈를 우회하고 Vercel에 배포했습니다.",
-      ],
-      results: [
-        "서비스는 지금도 Vercel에서 라이브로 운영 중입니다.",
-        "사용자가 시계 색상·애니메이션을 커스터마이징하며 티켓팅에 쓸 수 있습니다.",
-      ],
-      techStack:
-        "Next.js, React.js, TypeScript, pnpm, framer-motion, Tailwind CSS",
-      links: [
-        { name: "GitHub", url: "https://github.com/bamin0422/my-ticket-timer" },
-        { name: "site URL", url: "https://my-ticket-timer.vercel.app" },
-      ],
-    },
   ],
   awards: [
     {

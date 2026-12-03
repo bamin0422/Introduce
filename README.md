@@ -57,7 +57,7 @@ npm run generate-resume
 - **자기소개**: 'Learn once, write anywhere' 철학을 바탕으로 한 개발 철학
 - **기술 스택**: Frontend Core, Styling & UI, State Management, Development Tools, Architecture
 - **경력**: 다우기술에서의 Frontend Developer 및 Android Developer 경험
-- **프로젝트**: MCP 서버, friendly-regex, my-ticket-timer
+- **프로젝트**: Portfolio, Dr Serial, MCP 서버
 - **연락처**: 이메일, LinkedIn, GitHub
 
 ### PDF 생성 과정

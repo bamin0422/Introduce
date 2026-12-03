@@ -94,53 +94,6 @@ const projects: ProjectInfo[] = [
     icon: "p-bizcheck",
     visuals: [{"kind": "flow", "title": "자연어 질문이 조회 결과가 되기까지", "steps": [{"label": "Claude에 질문"}, {"label": "MCP 도구 호출"}, {"label": "공공데이터포털 API"}, {"label": "진위 결과", "kind": "end"}]}],
   },
-  {
-    title: "friendly-regex",
-    image: "/images/projects/friendly-regex.jpg",
-    imageAlt: "friendly-regex GitHub 저장소 미리보기",
-    urlList: [
-      { name: "GitHub", href: "https://github.com/bamin0422/friendly-regex" },
-      { name: "npm", href: "https://www.npmjs.com/package/friendly-regex" },
-    ],
-    startDate: "2024.09",
-    endDate: "현재",
-    problem:
-      "프로젝트마다 이메일·전화번호·URL 정규식을 다시 쓰거나 복사했고, 읽기 어려운 정규식은 유지보수도 힘들었습니다.",
-    actions: [
-      "자주 쓰는 패턴을 이름 붙은 함수로 감싼 가벼운 라이브러리를 만들었습니다.",
-      "npm에 공개하고 패턴을 꾸준히 더하고 있습니다.",
-    ],
-    results: [
-      "정규식 리터럴 대신 함수 호출 한 줄로 바꿔 쓸 수 있게 됐습니다.",
-    ],
-    techStack: "JavaScript, Regex, npm, npm publish",
-    icon: "p-regex",
-    visuals: [{"kind": "compare", "title": "이메일 검사 코드", "before": {"value": "/^[\\w.-]+@[\\w-]+\\.[\\w.]+$/", "label": "정규식 리터럴"}, "after": {"value": "isEmail(value)", "label": "friendly-regex"}, "note": "이메일·전화번호·IP·URL 경로 등 패턴 11종, 각각 is·Matcher·Replacer 함수 제공"}],
-  },
-  {
-    title: "my-ticket-timer",
-    image: "/images/projects/my-ticket-timer.jpg",
-    imageAlt: "my-ticket-timer 라이브 화면 — 검은 배경의 날짜와 시:분:초 타이머",
-    urlList: [
-      { name: "GitHub", href: "https://github.com/bamin0422/my-ticket-timer" },
-      { name: "Live", href: "https://my-ticket-timer.vercel.app" },
-    ],
-    startDate: "2024.07",
-    endDate: "2024.09",
-    problem:
-      "티켓팅에 쓰는 타이머가 다 비슷하게 생겨 보는 재미가 없었습니다. 직접 꾸밀 수 있는 시계가 있으면 좋겠다고 생각했습니다.",
-    actions: [
-      "FSD 구조로 프로젝트를 잡고, framer-motion으로 타이머 애니메이션을 만들었습니다.",
-      "색상을 직접 고를 수 있게 하고, Next.js API Routes로 CORS 문제를 우회했습니다.",
-    ],
-    results: [
-      "Vercel에 배포해 지금도 운영 중입니다.",
-    ],
-    techStack:
-      "Next.js, React.js, TypeScript, pnpm, framer-motion, Tailwind CSS",
-    icon: "p-timer",
-    visuals: [{"kind": "flow", "title": "타이머 쓰는 흐름", "steps": [{"label": "날짜·시각 입력"}, {"label": "시계 색 고르기"}, {"label": "초 단위 카운트다운"}, {"label": "티켓팅 시작", "kind": "end"}]}],
-  },
 ];
 
 export function ProjectsSection() {
