@@ -74,7 +74,7 @@ export const resumeData: ResumeData = {
     title: "Frontend Developer",
   },
   summary:
-"안드로이드 개발자로 입사해 KMM 크로스플랫폼을 거쳐 프론트엔드로 옮겼습니다. 개발 경력은 4년입니다. 지금은 다우기술에서 그룹웨어 다우오피스 4.0의 프론트엔드를 개발하고 운영합니다. 2026년에는 커밋 3,498건과 이슈 552건을 처리했습니다. 궁금한 것이 생기면 직접 만들어 보면서 확인했습니다. 운영 업무로 웹 보안 방어와 레거시 화면 오류, 장애 원인 분석을 맡았습니다. 원인은 재현해서 확인한 다음에 고쳤습니다. 팀에는 AI 코드리뷰 서비스를 제안해 PR 리뷰 대기를 4~8시간에서 1~2분으로 줄였습니다. Claude Code 스킬 28개를 만들어 반복 업무도 맡겼습니다.",
+"안드로이드 개발자로 입사해 KMM 크로스플랫폼을 거쳐 프론트엔드로 옮겼습니다. 개발 경력은 4년입니다. 지금은 다우기술에서 그룹웨어 다우오피스 4.0의 프론트엔드를 개발하고 운영합니다. 출시 전 구축 단계부터 참여했고 출시한 뒤에는 정기 릴리스와 장애 대응까지 맡고 있습니다. 2026년에는 커밋 3,498건과 이슈 552건을 처리했습니다. 궁금한 것이 생기면 직접 만들어 보면서 확인했습니다. 운영 업무로 웹 보안 방어와 레거시 화면 오류, 장애 원인 분석을 맡았습니다. 원인은 재현해서 확인한 다음에 고쳤습니다. 팀에는 AI 코드리뷰 서비스를 제안해 PR 리뷰 대기를 4~8시간에서 1~2분으로 줄였습니다. Claude Code 스킬 28개를 만들어 반복 업무도 맡겼습니다.",
   skills: [
     { category: "Languages", items: ["TypeScript", "JavaScript", "HTML/CSS", "Kotlin"] },
     {
@@ -91,7 +91,7 @@ export const resumeData: ResumeData = {
     { category: "Web Security", items: ["CSP", "DOMPurify", "보안 헤더"] },
     {
       category: "Build & Infra",
-      items: ["pnpm Workspace", "Turborepo (Monorepo)", "Vite", "Webpack", "esbuild", "Docker", "Nginx", "GitHub Actions"],
+      items: ["pnpm Workspace", "Turborepo (Monorepo)", "Vite", "Webpack", "esbuild", "Docker", "Nginx", "Jenkins", "GitHub Actions"],
     },
     {
       category: "AI & Automation",
@@ -115,7 +115,7 @@ export const resumeData: ResumeData = {
           ],
           results: [
             "새 설정 페이지를 만들면 권한 처리도 공통 패턴으로 함께 들어갑니다. 개발과 검증도 가젯 단위로 합니다.",
-            "6년 만의 대규모 업데이트인 v4.0.0부터 v4.2.2까지 10회 넘게 안정적으로 릴리스했습니다.",
+            "6년 만의 대규모 업데이트인 다우오피스 4.0의 릴리스 버전 작업도 맡아 4.0.3부터 4.5.6.2까지 41건을 처리했습니다.",
           ],
           techStack: "Next.js (App Router), TypeScript, Jotai, TanStack Query, Turborepo, Storybook, ECharts",
         },
@@ -167,6 +167,41 @@ export const resumeData: ResumeData = {
           visuals: [{"kind": "bars", "title": "처리한 결함과 QC 건수", "unit": "건", "items": [{"label": "웹메일 결함", "value": 44, "detail": "웹메일 테마 전체 처리 건수"}, {"label": "4.6.0.0 QC", "value": 38, "detail": "담당 미완료 38건 분류·일괄 PR"}, {"label": "4.5.5.0 QC", "value": 25, "detail": "PR 18개, Jira 댓글 28건"}]}, {"kind": "flow", "title": "첨부 드롭 오버레이가 고착된 세 가지 원인", "steps": [{"label": "1차", "sub": "유휴 타이머가 발화 못 함"}, {"label": "2차", "sub": "레거시가 drop 전파 차단"}, {"label": "3차", "sub": "Chrome relatedTarget null"}, {"label": "실제 드래그 로그로 확정", "kind": "end"}]}],
         },
         {
+          title: "2차 인증을 해제하면 PC 메신저에 흰 화면만 남던 문제",
+          problem:
+            "웹에서 2차 인증 수단을 삭제하면 Electron으로 만든 PC 메신저가 로그인 화면으로 이동하지 못하고 흰 화면에 머물렀습니다.",
+          actions: [
+            "공통 코드는 401을 받으면 주소를 /login으로 바꿨습니다. 설치된 메신저는 화면을 file://로 열기 때문에 존재하지 않는 파일을 찾고 있었습니다.",
+            "메신저용 예외를 넣으면 실행 환경이 늘 때마다 분기도 늘어납니다. 그래서 로그인 화면으로 이동하는 방법을 각 앱이 공통 코드에 넘겨주도록 바꿨습니다.",
+          ],
+          results: ["관련 결함 4건을 등록 다음 날까지 해결하고 4.5.6.2 핫픽스로 배포했습니다."],
+          techStack: "Electron, React, TypeScript, TanStack Query",
+          visuals: [{ kind: "flow", title: "401을 받은 뒤 로그인 화면으로 가는 경로", steps: [{ label: "공통 코드가 401을 받음" }, { label: "앱이 넘겨준 이동 함수 호출" }, { label: "웹은 주소 이동", sub: "메신저는 앱 안의 라우터", kind: "end" }] }],
+        },
+        {
+          title: "화면 코드 밖에서 찾은 운영 문제의 원인",
+          problem:
+            "포털 컨테이너의 상태 검사가 간헐적으로 502를 반환했고 실패가 쌓이면 Pod가 재기동됐습니다. 검수 환경은 다시 빌드할 때마다 Docker 캐시를 쓰지 못했습니다.",
+          actions: [
+            "운영 Pod의 종료 사유는 OOMKilled가 아니라 Completed였고 종료 코드는 0이었습니다. 이를 근거로 상태 검사가 Node.js 응답에 묶여 재기동이 반복된다고 진단했습니다.",
+            "개발과 검수 환경에서 값이 다른 환경 변수가 pnpm install보다 먼저 선언돼 이후 레이어가 모두 무효화되고 있었습니다.",
+          ],
+          results: ["빌드 결과물이 이 환경 변수에 의존하지 않는지 확인한 뒤 선언 위치를 옮기는 PR을 올렸습니다."],
+          techStack: "Kubernetes, Docker, Nginx, Node.js, Next.js standalone",
+        },
+        {
+          title: "매일 새 CVE를 확인해 메일로 알리는 취약점 감시 시스템",
+          problem:
+            "새 취약점은 매일 공개되는데 프론트엔드 저장소의 구성요소는 2,000개에 가까워 사람이 일일이 확인하기 어려웠습니다.",
+          actions: [
+            "매일 cve.org의 변경분을 받아 pnpm 잠금 파일의 설치 버전과 대조합니다. 의존성 목록이 외부로 나가지 않도록 대조는 사내에서 합니다.",
+            "CVSS 7.0 이상이면 Claude가 읽기 전용으로 소스를 확인해 취약한 기능을 실제로 쓰는지 근거와 함께 적습니다. 영향 판정은 버전 대조 결과만 따릅니다.",
+          ],
+          results: ["2026년 11월부터 운영하고 있습니다. 파트원은 새로 해당하는 취약점과 올려야 할 버전을 메일로 확인합니다."],
+          techStack: "Python, CVE JSON 5, pnpm, Claude Code CLI, GitHub Actions",
+          visuals: [{ kind: "flow", title: "새 CVE가 메일로 오기까지", steps: [{ label: "cve.org 변경분 수집" }, { label: "설치 버전에 해당하는가?", kind: "decision", branch: "알리지 않음" }, { label: "소스에서 사용 여부 확인", sub: "CVSS 7.0 이상" }, { label: "프론트 파트에 메일", kind: "end" }] }],
+        },
+        {
           title: "AI PR 코드리뷰 시스템",
           problem:
             "리뷰가 리뷰어의 시간에 기대다 보니 PR마다 4~8시간을 기다렸습니다. 리뷰어마다 피드백 품질도 달랐습니다.",
@@ -209,12 +244,13 @@ export const resumeData: ResumeData = {
           techStack: "MCP SDK, TypeScript, Node.js, Next.js, SQLite",
         },
         {
-          title: "Sentry 에러 모니터링 재설계",
+          title: "Sentry 수집 기준 재설계와 주간 보고 자동화",
           problem:
             "모든 JS 오류를 수집하다 보니 이슈 목록이 노이즈로 가득해 고객에게 실제 영향이 있는 에러는 찾기 어려웠습니다.",
           actions: [
             "수집 필터는 화이트 페이지를 일으키는 에러와 API 5xx만 남도록 다시 짰습니다.",
             "고객사 식별자를 태그로 달고 같은 API 에러를 fingerprint로 묶었습니다.",
+            "매주 목요일 앱 3개의 최근 7일 에러를 P0부터 P3까지 등급으로 나눠 프론트 파트에 메일로 보냅니다. 등급은 코드가 정하고 Claude는 원인 추정과 권장 조치 문장만 씁니다.",
           ],
           results: [
             "실제 장애에 해당하는 이슈만 대시보드에 남았습니다.",
@@ -230,6 +266,7 @@ export const resumeData: ResumeData = {
           actions: [
             "잠금을 넣어 갱신 중 들어오는 요청을 큐에 잡아 두고 갱신이 끝나면 현재 화면을 다시 불러옵니다.",
             "비표준 에러 코드에서 갱신이 반복되지 않도록 방어 로직을 더했습니다.",
+            "모바일 앱에서는 웹과 네이티브가 각자 하던 갱신을 앱으로 일원화했습니다. 웹은 401을 받으면 브릿지로 앱에 갱신을 요청합니다.",
           ],
           results: ["동시에 몰린 요청이 한 번 갱신된 뒤 한꺼번에 재시도되는지 모듈별로 확인했습니다."],
           techStack: "TypeScript, XHR, Fetch API, JWT",
