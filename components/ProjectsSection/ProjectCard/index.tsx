@@ -42,7 +42,8 @@ export function ProjectCard({ projectInfo }: Props) {
           )}
           <CardTitle className="flex-1 text-base leading-snug">{projectInfo.title}</CardTitle>
           <span className="text-xs text-muted-foreground whitespace-nowrap ml-2">
-            {projectInfo.startDate} — {projectInfo.endDate}
+            {projectInfo.startDate}
+            {projectInfo.endDate !== projectInfo.startDate && ` — ${projectInfo.endDate}`}
           </span>
         </div>
       </CardHeader>

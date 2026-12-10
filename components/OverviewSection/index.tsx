@@ -89,6 +89,7 @@ const AREAS: Area[] = [
       ],
     },
     facts: [
+      { label: "dop-front 커밋(2023.09~)", value: "4,959건" },
       { label: "어드민 설정 페이지", value: "80개 이상, 한 패턴으로 통일" },
       { label: "대시보드 가젯", value: "40개 이상, 독립 패키지" },
       { label: "다국어", value: "6개 언어" },
@@ -108,6 +109,7 @@ const AREAS: Area[] = [
     facts: [
       { label: "퇴근 뒤 무인 처리 PR", value: "11건" },
       { label: "직접 만든 Claude Code 스킬", value: "28개" },
+      { label: "역할을 나눈 업무 봇", value: "7개" },
       { label: "AI와 함께 만든 커밋(10월)", value: "95.6%" },
     ],
   },

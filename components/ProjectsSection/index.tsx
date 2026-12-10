@@ -94,6 +94,36 @@ const projects: ProjectInfo[] = [
     icon: "p-bizcheck",
     visuals: [{"kind": "flow", "title": "자연어 질문이 조회 결과가 되기까지", "steps": [{"label": "Claude에 질문"}, {"label": "MCP 도구 호출"}, {"label": "공공데이터포털 API"}, {"label": "진위 결과", "kind": "end"}]}],
   },
+  {
+    title: "OTPBar — 메뉴바 일회용 코드 앱과 CLI",
+    urlList: [{"name": "GitHub", "href": "https://github.com/bamin0422/otpbar"}],
+    startDate: "2026.09",
+    endDate: "2026.09",
+    problem: "일회용 로그인 코드를 메뉴바나 트레이에서 바로 쓰고, 자동화 도구가 로그인 폼을 채울 때도 쓸 수 있는 도구를 만들었습니다.",
+    actions: ["Google Authenticator 내보내기 QR을 가져와 계정별 코드를 macOS 메뉴바와 Windows 트레이에서 보여 줍니다.", "1.x는 비밀키를 운영체제 키체인에 두어 같은 사용자 권한의 프로그램이 읽을 수 있었습니다. 2.0에서 Rust와 Tauri 2로 다시 작성하면서 Argon2id와 XChaCha20-Poly1305로 봉인한 금고에 보관하게 했습니다."],
+    results: ["CLI는 비밀키를 받지 않고 앱이 계산한 6자리 코드만 돌려받습니다."],
+    techStack: "Rust, Tauri 2, Argon2id, XChaCha20-Poly1305, Homebrew",
+  },
+  {
+    title: "critical-inline — 번들러 중립 critical script 인라인",
+    urlList: [{"name": "GitHub", "href": "https://github.com/bamin0422/critical-inline"}],
+    startDate: "2026.08",
+    endDate: "2026.08",
+    problem: "API 프리페치나 웹뷰 브릿지 초기화처럼 메인 번들보다 먼저 실행해야 하는 코드를 TypeScript로 쓸 수 있게 하려고 만들었습니다.",
+    actions: ["작성한 코드를 빌드할 때 esbuild로 컴파일해 HTML head의 인라인 script로 넣습니다.", "우아한형제들의 Vite 전용 플러그인 아이디어를 Vite, webpack, Rollup, esbuild, Rspack, Next.js에서 함께 쓸 수 있게 넓혔습니다."],
+    results: ["번들러마다 다른 훅은 core와 unplugin 패키지가 처리합니다. 스크립트 크기 상한과 CSP nonce도 지원합니다."],
+    techStack: "TypeScript, esbuild, unplugin, tsup, Vitest, changesets",
+  },
+  {
+    title: "notwork — 버그 구간 녹화 Chrome 확장",
+    urlList: [{"name": "Download", "href": "https://github.com/bamin0422/notwork-download"}],
+    startDate: "2026.09",
+    endDate: "2026.09",
+    problem: "버그가 난 구간의 네트워크 요청과 응답 본문, 콘솔 출력을 통째로 증거로 남기려고 만들었습니다.",
+    actions: ["같은 시간축에 기록한 자료를 zip 하나로 내려받게 했습니다.", "쿠키와 토큰은 마스킹한 뒤 가린 값이 남았는지 다시 검사하고서 zip을 만듭니다."],
+    results: ["WXT와 Manifest V3로 만들고 스토어 문안을 다섯 언어로 준비했습니다."],
+    techStack: "TypeScript, WXT, Manifest V3, React, Vitest",
+  },
 ];
 
 export function ProjectsSection() {
