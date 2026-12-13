@@ -105,6 +105,46 @@ export const resumeData: ResumeData = {
       period: "2023.07 ~ 현재",
       projects: [
         {
+          title: "토큰 갱신 경쟁 상태로 생긴 흰 화면 해소",
+          problem:
+            "토큰이 만료되면 여러 요청이 동시에 401을 받아 각자 갱신을 시도했습니다. 갱신이 끝나도 화면이 다시 그려지지 않아 흰 화면이 남았습니다.",
+          actions: [
+            "잠금을 넣어 갱신 중 들어오는 요청을 큐에 잡아 두고 갱신이 끝나면 현재 화면을 다시 불러옵니다.",
+            "비표준 에러 코드에서 갱신이 반복되지 않도록 방어 로직을 더했습니다.",
+            "모바일 앱에서는 웹과 네이티브가 각자 하던 갱신을 앱으로 일원화했습니다. 웹은 401을 받으면 브릿지로 앱에 갱신을 요청합니다.",
+          ],
+          results: ["동시에 몰린 요청이 한 번 갱신된 뒤 한꺼번에 재시도되는지 모듈별로 확인했습니다."],
+          techStack: "TypeScript, XHR, Fetch API, JWT",
+        },
+        {
+          title: "2차 인증을 해제하면 PC 메신저에 흰 화면만 남던 문제",
+          problem:
+            "웹에서 2차 인증 수단을 삭제하면 Electron으로 만든 PC 메신저가 로그인 화면으로 이동하지 못하고 흰 화면에 머물렀습니다.",
+          actions: [
+            "공통 코드는 401을 받으면 주소를 /login으로 바꿨습니다. 설치된 메신저는 화면을 file://로 열기 때문에 존재하지 않는 파일을 찾고 있었습니다.",
+            "메신저용 예외를 넣으면 실행 환경이 늘 때마다 분기도 늘어납니다. 그래서 로그인 화면으로 이동하는 방법을 각 앱이 공통 코드에 넘겨주도록 바꿨습니다.",
+          ],
+          results: ["관련 결함 4건을 등록 다음 날까지 해결하고 4.5.6.2 핫픽스로 배포했습니다."],
+          techStack: "Electron, React, TypeScript, TanStack Query",
+          visuals: [{ kind: "flow", title: "401을 받은 뒤 로그인 화면으로 가는 경로", steps: [{ label: "공통 코드가 401을 받음" }, { label: "앱이 넘겨준 이동 함수 호출" }, { label: "웹은 주소 이동", sub: "메신저는 앱 안의 라우터", kind: "end" }] }],
+        },
+        {
+          title: "Sentry 수집 기준 재설계와 주간 보고 자동화",
+          problem:
+            "모든 JS 오류를 수집하다 보니 이슈 목록이 노이즈로 가득해 고객에게 실제 영향이 있는 에러는 찾기 어려웠습니다.",
+          actions: [
+            "수집 필터는 화이트 페이지를 일으키는 에러와 API 5xx만 남도록 다시 짰습니다.",
+            "고객사 식별자를 태그로 달고 같은 API 에러를 fingerprint로 묶었습니다.",
+            "매주 목요일 앱 3개의 최근 7일 에러를 P0부터 P3까지 등급으로 나눠 프론트 파트에 메일로 보냅니다. 등급은 코드가 정하고 Claude는 원인 추정과 권장 조치 문장만 씁니다.",
+          ],
+          results: [
+            "실제 장애에 해당하는 이슈만 대시보드에 남았습니다.",
+            "이제 고객사별로 걸러 보며 CS 인입 건의 원인을 빠르게 찾습니다.",
+          ],
+          techStack: "@sentry/nextjs, @sentry/react, Next.js, React ErrorBoundary",
+          visuals: [{"kind": "flow", "title": "수집 기준을 바꾼 뒤의 흐름", "steps": [{"label": "모든 JS 오류"}, {"label": "흰 화면·API 5xx인가?", "kind": "decision", "branch": "수집하지 않음"}, {"label": "고객사 태그 · fingerprint"}, {"label": "실제 장애만 대시보드에", "kind": "end"}]}],
+        },
+        {
           title: "다우오피스 4.0 프론트엔드 아키텍처와 대시보드",
           problem:
             "단일 번들에 어드민 설정 페이지 80여 개와 대시보드 가젯이 얽혀 있어 의존성 충돌이 잦고 빌드가 길었습니다. 권한도 화면마다 따로 관리돼 새 메뉴를 추가할 때마다 누락이 생겼습니다.",
@@ -165,18 +205,6 @@ export const resumeData: ResumeData = {
           ],
           techStack: "React, TypeScript, Radix UI, TanStack Query, Vitest",
           visuals: [{"kind": "bars", "title": "처리한 결함과 QC 건수", "unit": "건", "items": [{"label": "웹메일 결함", "value": 44, "detail": "웹메일 테마 전체 처리 건수"}, {"label": "4.6.0.0 QC", "value": 38, "detail": "담당 미완료 38건 분류·일괄 PR"}, {"label": "4.5.5.0 QC", "value": 25, "detail": "PR 18개, Jira 댓글 28건"}]}, {"kind": "flow", "title": "첨부 드롭 오버레이가 고착된 세 가지 원인", "steps": [{"label": "1차", "sub": "유휴 타이머가 발화 못 함"}, {"label": "2차", "sub": "레거시가 drop 전파 차단"}, {"label": "3차", "sub": "Chrome relatedTarget null"}, {"label": "실제 드래그 로그로 확정", "kind": "end"}]}],
-        },
-        {
-          title: "2차 인증을 해제하면 PC 메신저에 흰 화면만 남던 문제",
-          problem:
-            "웹에서 2차 인증 수단을 삭제하면 Electron으로 만든 PC 메신저가 로그인 화면으로 이동하지 못하고 흰 화면에 머물렀습니다.",
-          actions: [
-            "공통 코드는 401을 받으면 주소를 /login으로 바꿨습니다. 설치된 메신저는 화면을 file://로 열기 때문에 존재하지 않는 파일을 찾고 있었습니다.",
-            "메신저용 예외를 넣으면 실행 환경이 늘 때마다 분기도 늘어납니다. 그래서 로그인 화면으로 이동하는 방법을 각 앱이 공통 코드에 넘겨주도록 바꿨습니다.",
-          ],
-          results: ["관련 결함 4건을 등록 다음 날까지 해결하고 4.5.6.2 핫픽스로 배포했습니다."],
-          techStack: "Electron, React, TypeScript, TanStack Query",
-          visuals: [{ kind: "flow", title: "401을 받은 뒤 로그인 화면으로 가는 경로", steps: [{ label: "공통 코드가 401을 받음" }, { label: "앱이 넘겨준 이동 함수 호출" }, { label: "웹은 주소 이동", sub: "메신저는 앱 안의 라우터", kind: "end" }] }],
         },
         {
           title: "화면 코드 밖에서 찾은 운영 문제의 원인",
@@ -252,34 +280,6 @@ export const resumeData: ResumeData = {
           ],
           results: ["기획자도 npx 한 줄로 설치해 실제 다우오피스 클래스와 토큰으로 시안을 그립니다. 규격 차이는 개발 전에 검수 서비스에서 잡습니다."],
           techStack: "MCP SDK, TypeScript, Node.js, Next.js, SQLite",
-        },
-        {
-          title: "Sentry 수집 기준 재설계와 주간 보고 자동화",
-          problem:
-            "모든 JS 오류를 수집하다 보니 이슈 목록이 노이즈로 가득해 고객에게 실제 영향이 있는 에러는 찾기 어려웠습니다.",
-          actions: [
-            "수집 필터는 화이트 페이지를 일으키는 에러와 API 5xx만 남도록 다시 짰습니다.",
-            "고객사 식별자를 태그로 달고 같은 API 에러를 fingerprint로 묶었습니다.",
-            "매주 목요일 앱 3개의 최근 7일 에러를 P0부터 P3까지 등급으로 나눠 프론트 파트에 메일로 보냅니다. 등급은 코드가 정하고 Claude는 원인 추정과 권장 조치 문장만 씁니다.",
-          ],
-          results: [
-            "실제 장애에 해당하는 이슈만 대시보드에 남았습니다.",
-            "이제 고객사별로 걸러 보며 CS 인입 건의 원인을 빠르게 찾습니다.",
-          ],
-          techStack: "@sentry/nextjs, @sentry/react, Next.js, React ErrorBoundary",
-          visuals: [{"kind": "flow", "title": "수집 기준을 바꾼 뒤의 흐름", "steps": [{"label": "모든 JS 오류"}, {"label": "흰 화면·API 5xx인가?", "kind": "decision", "branch": "수집하지 않음"}, {"label": "고객사 태그 · fingerprint"}, {"label": "실제 장애만 대시보드에", "kind": "end"}]}],
-        },
-        {
-          title: "토큰 갱신 경쟁 상태로 생긴 흰 화면 해소",
-          problem:
-            "토큰이 만료되면 여러 요청이 동시에 401을 받아 각자 갱신을 시도했습니다. 갱신이 끝나도 화면이 다시 그려지지 않아 흰 화면이 남았습니다.",
-          actions: [
-            "잠금을 넣어 갱신 중 들어오는 요청을 큐에 잡아 두고 갱신이 끝나면 현재 화면을 다시 불러옵니다.",
-            "비표준 에러 코드에서 갱신이 반복되지 않도록 방어 로직을 더했습니다.",
-            "모바일 앱에서는 웹과 네이티브가 각자 하던 갱신을 앱으로 일원화했습니다. 웹은 401을 받으면 브릿지로 앱에 갱신을 요청합니다.",
-          ],
-          results: ["동시에 몰린 요청이 한 번 갱신된 뒤 한꺼번에 재시도되는지 모듈별로 확인했습니다."],
-          techStack: "TypeScript, XHR, Fetch API, JWT",
         },
         {
           title: "FCM 웹 푸시 알림",
