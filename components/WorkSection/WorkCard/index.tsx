@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Card,
   CardContent,
@@ -61,6 +62,11 @@ export function WorkCard({ workInfo }: Props) {
                 <ParLabel kind="R" />
                 <ParList items={detail.results} />
               </div>
+              {detail.detailLink && (
+                <Link href={detail.detailLink.href} className="inline-block text-sm font-semibold text-primary hover:underline">
+                  {detail.detailLink.label} →
+                </Link>
+              )}
               {detail.visuals && (
                 <div className="grid gap-3 md:grid-cols-2">
                   {detail.visuals.map((v) => (

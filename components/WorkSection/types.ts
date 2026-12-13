@@ -14,5 +14,6 @@ export interface WorkDetailInfo {
   actions: string[];
   results: string[];
   techStack: string;
+  detailLink?: { label: string; href: string };
   visuals?: Visual[];
 }

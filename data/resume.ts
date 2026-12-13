@@ -48,6 +48,8 @@ export interface ProjectDetail {
   actions: string[];
   results: string[];
   techStack: string;
+  /** 사이트 안의 상세 페이지로 가는 링크 */
+  detailLink?: { label: string; href: string };
   /** 본문 아래에 붙는 도표 */
   visuals?: Visual[];
 }
@@ -247,6 +249,7 @@ export const resumeData: ResumeData = {
         },
         {
           title: "Claude Code 스킬 28개와 무인 이슈 처리",
+          detailLink: { label: "자세히 보기", href: "/skills" },
           problem:
             "배포, 이슈 등록, PR, 주간 보고, 번역 시트 반영처럼 매일 반복되는 절차가 사람 손을 거쳤습니다. 퇴근 뒤에는 리오픈 이슈가 그대로 쌓였습니다.",
           actions: [
