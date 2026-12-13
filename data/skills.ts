@@ -76,3 +76,19 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
 ];
+
+/** 이슈 등록에서 보고까지 이어지는 대표 흐름. 단계마다 대표 스킬 하나를 보여 준다 */
+export const skillStages = [
+  { title: "등록", skill: "trouble-maker" },
+  { title: "개발", skill: "resolve-and-pr" },
+  { title: "리뷰", skill: "pr-review-request" },
+  { title: "배포", skill: "dop-deploy" },
+  { title: "검수", skill: "test-guide" },
+  { title: "보고", skill: "weekly-report" },
+];
+
+/** 스킬이 흐름의 몇 번째 단계에 속하는지. 기반 도구는 단계가 없다 */
+export function stageIndexOf(skillName: string): number | null {
+  const index = skillGroups.findIndex((g) => g.skills.some((s) => s.name === skillName));
+  return index >= 0 && index < skillStages.length ? index : null;
+}
