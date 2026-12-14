@@ -35,6 +35,7 @@ export default function SkillDetailPage({ params }: { params: Params }) {
   const detail = skillDetails[params.slug];
   if (!skill || !detail) notFound();
   const stage = stageIndexOf(skill.name);
+  const flowSteps = detail.parts.map((label) => ({ label }));
 
   return (
     <main className="min-h-screen">
@@ -57,7 +58,7 @@ export default function SkillDetailPage({ params }: { params: Params }) {
         {skill.description && <p className="mt-3 leading-relaxed text-muted-foreground">{skill.description}</p>}
 
         <div className="mt-8">
-          <SkillFlow highlight={stage} />
+          <SkillFlow steps={flowSteps} label={`${skill.name}의 단계가 차례로 켜지는 흐름 애니메이션`} />
         </div>
 
         <div className="mt-12 space-y-12">

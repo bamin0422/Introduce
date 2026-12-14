@@ -2,6 +2,8 @@ export interface SkillEntry {
   name: string;
   /** 원천에 설명이 없는 스킬은 비워 둔다 */
   description?: string;
+  /** 자기 상세 페이지가 없을 때 대신 보여 줄 스킬 이름 */
+  detailSlug?: string;
 }
 
 export interface SkillGroup {
@@ -38,7 +40,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "branch-revision", description: "release, hotfix 브랜치를 만들 때 레거시 리소스 리비전을 브랜치 버전으로 갱신하고 커밋합니다." },
       { name: "dop-deploy", description: "사내 Jenkins 잡으로 개발과 검수 배포를 돌리고 승인 입력 대기가 걸리면 알립니다." },
-      { name: "dop-deploy-akeeper" },
+      { name: "dop-deploy-akeeper", description: "dop-deploy와 같은 줄에 묶인 배포 스킬입니다. 자세한 내용은 dop-deploy 페이지에 함께 적었습니다.", detailSlug: "dop-deploy" },
       { name: "messenger-deploy", description: "PC 메신저 Windows와 Mac 빌드를 개발 환경에 배포하고 업데이트센터에 등록합니다." },
       { name: "redmine-deploy-issue", description: "운영 배포 요청 이슈를 사내 레드마인에 만들거나 조회합니다." },
     ],
@@ -92,3 +94,5 @@ export function stageIndexOf(skillName: string): number | null {
   const index = skillGroups.findIndex((g) => g.skills.some((s) => s.name === skillName));
   return index >= 0 && index < skillStages.length ? index : null;
 }
+
+export const commonFlow = skillStages.map((s) => ({ label: s.title, sub: s.skill }));

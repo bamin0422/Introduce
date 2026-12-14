@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { skillGroups } from "@web/data/skills";
+import { commonFlow, skillGroups } from "@web/data/skills";
 import { skillDetails } from "@web/data/skillDetails";
 import SkillFlow from "@web/components/SkillFlow";
 
@@ -26,7 +26,7 @@ export default function SkillsPage() {
         <h1 className="mt-6 font-display text-3xl font-bold tracking-tight">업무 스킬 목록</h1>
         <p className="mt-3 text-sm text-muted-foreground">스킬 이름을 누르면 사용 상황과 예시, 구성이 나옵니다.</p>
         <div className="mt-8">
-          <SkillFlow />
+          <SkillFlow steps={commonFlow} label="등록, 개발, 리뷰, 배포, 검수, 보고 순서로 스킬이 이어지는 흐름 애니메이션" />
         </div>
         <div className="mt-12 space-y-10">
           {skillGroups.map((group) => (
@@ -35,9 +35,9 @@ export default function SkillsPage() {
               <ul className="glass divide-y divide-border overflow-hidden rounded-[var(--radius)]">
                 {group.skills.map((skill) => (
                   <li key={skill.name} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:gap-6">
-                    {skillDetails[skill.name] ? (
+                    {skillDetails[skill.detailSlug ?? skill.name] ? (
                       <Link
-                        href={`/skills/${skill.name}`}
+                        href={`/skills/${skill.detailSlug ?? skill.name}`}
                         className="shrink-0 font-mono text-sm font-medium text-primary hover:underline sm:w-60"
                       >
                         {skill.name} →

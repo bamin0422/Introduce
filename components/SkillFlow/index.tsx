@@ -1,37 +1,49 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useMemo } from "react";
-import { skillStages } from "@web/data/skills";
-import {
-  FLOW_FPS,
-  FLOW_HEIGHT,
-  FLOW_WIDTH,
-  FlowComposition,
-  flowDuration,
-} from "./FlowComposition";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { FLOW_FPS, FlowComposition, flowDuration, flowLayout, type FlowStep } from "./FlowComposition";
 
 /** Remotion 번들은 영상이 필요한 화면에서만 내려받는다 */
-const Player = dynamic(() => import("@remotion/player").then((m) => m.Player), {
-  ssr: false,
-  loading: () => <div style={{ aspectRatio: `${FLOW_WIDTH} / ${FLOW_HEIGHT}` }} className="w-full" />,
-});
+const Player = dynamic(() => import("@remotion/player").then((m) => m.Player), { ssr: false });
 
-export default function SkillFlow({ highlight = null }: { highlight?: number | null }) {
-  const inputProps = useMemo(() => ({ stages: skillStages, highlight }), [highlight]);
+const WIDTH_STEP = 8;
+
+/** 컨테이너 폭을 컴포지션 폭으로 그대로 써서 화면이 좁아도 글자가 줄지 않게 한다 */
+export default function SkillFlow({ steps, label }: { steps: FlowStep[]; label: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const measure = () => setWidth(Math.floor(el.clientWidth / WIDTH_STEP) * WIDTH_STEP);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const inputProps = useMemo(() => ({ steps, width }), [steps, width]);
+  const height = width > 0 ? flowLayout(width, steps.length).height : 0;
+
   return (
-    <div className="glass overflow-hidden rounded-[var(--radius)]" role="img" aria-label="등록, 개발, 리뷰, 배포, 검수, 보고 순서로 스킬이 이어지는 흐름 애니메이션">
-      <Player
-        component={FlowComposition}
-        inputProps={inputProps}
-        durationInFrames={flowDuration(skillStages.length)}
-        compositionWidth={FLOW_WIDTH}
-        compositionHeight={FLOW_HEIGHT}
-        fps={FLOW_FPS}
-        loop
-        autoPlay
-        acknowledgeRemotionLicense
-        style={{ width: "100%" }}
-      />
+    <div ref={box} className="glass w-full max-w-full overflow-hidden rounded-[var(--radius)]" role="img" aria-label={label}>
+      {width > 0 ? (
+        <Player
+          component={FlowComposition}
+          inputProps={inputProps}
+          durationInFrames={flowDuration(steps.length)}
+          compositionWidth={width}
+          compositionHeight={height}
+          fps={FLOW_FPS}
+          loop
+          autoPlay
+          acknowledgeRemotionLicense
+          style={{ width: "100%", height }}
+        />
+      ) : (
+        <div style={{ height: 160 }} />
+      )}
     </div>
   );
 }
