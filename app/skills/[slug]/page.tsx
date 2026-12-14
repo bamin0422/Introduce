@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { skillGroups, skillStages, stageIndexOf } from "@web/data/skills";
+import { iconOf, skillGroups, skillStages, stageIndexOf, variantOf } from "@web/data/skills";
 import { skillDetails } from "@web/data/skillDetails";
 import SkillFlow from "@web/components/SkillFlow";
 
@@ -54,11 +54,14 @@ export default function SkillDetailPage({ params }: { params: Params }) {
           {skill.group}
           {stage !== null && ` · ${skillStages[stage].title} 단계`}
         </p>
-        <h1 className="mt-1 font-mono text-3xl font-bold tracking-tight">{skill.name}</h1>
+        <div className="mt-2 flex items-center gap-4">
+          <img src={iconOf(skill.name)} alt="" width={64} height={64} className="h-14 w-14 shrink-0 rounded-2xl sm:h-16 sm:w-16" />
+          <h1 className="min-w-0 break-words font-mono text-2xl font-bold tracking-tight sm:text-3xl">{skill.name}</h1>
+        </div>
         {skill.description && <p className="mt-3 leading-relaxed text-muted-foreground">{skill.description}</p>}
 
         <div className="mt-8">
-          <SkillFlow steps={flowSteps} label={`${skill.name}의 단계가 차례로 켜지는 흐름 애니메이션`} />
+          <SkillFlow variant={variantOf(skill.name)} steps={flowSteps} label={`${skill.name}의 단계가 차례로 켜지는 흐름 애니메이션`} />
         </div>
 
         <div className="mt-12 space-y-12">

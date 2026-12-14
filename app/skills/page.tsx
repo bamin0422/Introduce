@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { commonFlow, skillGroups } from "@web/data/skills";
+import { commonFlow, groupIconOf, iconOf, skillGroups } from "@web/data/skills";
+import Reveal from "@web/components/motion/Reveal";
 import { skillDetails } from "@web/data/skillDetails";
 import SkillFlow from "@web/components/SkillFlow";
 
@@ -30,11 +31,16 @@ export default function SkillsPage() {
         </div>
         <div className="mt-12 space-y-10">
           {skillGroups.map((group) => (
-            <section key={group.title}>
-              <h2 className="mb-4 text-xl font-semibold tracking-tight">{group.title}</h2>
+            <Reveal key={group.title}>
+            <section>
+              <h2 className="mb-4 flex items-center gap-3 text-xl font-semibold tracking-tight">
+                <img src={groupIconOf(group.title)} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 rounded-xl" />
+                {group.title}
+              </h2>
               <ul className="glass divide-y divide-border overflow-hidden rounded-[var(--radius)]">
                 {group.skills.map((skill) => (
-                  <li key={skill.name} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:gap-6">
+                  <li key={skill.name} className="flex flex-col gap-1 px-5 py-4 transition-colors hover:bg-muted sm:flex-row sm:items-center sm:gap-6">
+                    <img src={iconOf(skill.name)} alt="" width={28} height={28} loading="lazy" className="hidden h-7 w-7 shrink-0 rounded-lg sm:block" />
                     {skillDetails[skill.detailSlug ?? skill.name] ? (
                       <Link
                         href={`/skills/${skill.detailSlug ?? skill.name}`}
@@ -52,6 +58,7 @@ export default function SkillsPage() {
                 ))}
               </ul>
             </section>
+            </Reveal>
           ))}
         </div>
       </div>

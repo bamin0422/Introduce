@@ -39,7 +39,7 @@ export const skillDetails: Record<string, SkillDetail> = {
         steps: ["질문 폼으로 요구사항, 구현, 제약, 인수 시험을 받아 적는다", "적은 스펙을 기준으로 구현한다"],
       },
     ],
-    parts: ["질문 폼으로 스펙 입력", "요구사항·구현·제약·인수 시험 기록", "구현"],
+    parts: ["질문 폼으로 스펙 입력", "요구사항, 구현, 제약, 인수 시험 기록", "구현"],
     tools: "대화형",
   },
   "resolve-and-pr": {
@@ -62,7 +62,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     examples: [
       {
         request: "리오픈된 이슈를 처리해 달라고 한다",
-        steps: ["리오픈 사유를 진단한다", "이전 수정이 머지·배포됐는지 가린다", "release 대상 PR까지 처리한다", "리뷰 요청 스킬을 마지막 단계로 부른다"],
+        steps: ["리오픈 사유를 진단한다", "이전 수정이 머지되고 배포됐는지 가린다", "release 대상 PR까지 처리한다", "리뷰 요청 스킬을 마지막 단계로 부른다"],
       },
       {
         request: "Claude Code에 \"퇴근했어\"라고 입력한다",
@@ -241,7 +241,7 @@ export const skillDetails: Record<string, SkillDetail> = {
         steps: ["PC 메신저에 붙어 내용을 보낸다", "AI가 보냈다는 태그가 붙는다"],
       },
     ],
-    parts: ["메신저 연결", "메시지·파일·캐릭터 그림 전송", "AI 전송 태그 부착"],
+    parts: ["메신저 연결", "메시지, 파일, 캐릭터 그림 전송", "AI 전송 태그 부착"],
     tools: "cua Space, CDP",
   },
   i18n: {
@@ -274,7 +274,7 @@ export const skillDetails: Record<string, SkillDetail> = {
       {
         request: "로그인에 비밀값이 필요하다",
         steps: ["대화창 대신 시스템 대화상자로 값을 받는다", "Keychain에 둔다", "로그인 화면에 대신 넣는다"],
-        result: "스크립트가 security 명령으로 값을 꺼내 쓰므로 비밀값이 파일이나 대화에 남지 않습니다.",
+        result: "스크립트가 security 명령으로 값을 꺼내 써서 비밀값이 파일이나 대화에 남지 않습니다.",
       },
     ],
     parts: ["시스템 대화상자로 입력", "Keychain 저장", "로그인 화면에 대신 입력"],
@@ -303,14 +303,14 @@ export const skillDetails: Record<string, SkillDetail> = {
     tools: "Sentry(REST·MCP), 웹메일 브라우저 자동화. 메일 클라이언트 호환을 위해 표 레이아웃과 인라인 스타일만 씁니다.",
   },
   "sentry-weekly-agent": {
-    situation: "주간 요약 메일을 받은 뒤 상위 결함 한 건을 Jira 등록과 수정 PR까지 끌고 갈 때 씁니다. 사람이 대화하며 진행하고, 목요일 10시에는 알림만 뜹니다.",
+    situation: "주간 요약 메일을 받은 뒤 상위 결함 한 건을 Jira 등록과 수정 PR까지 끌고 갈 때 씁니다. 사람이 대화하며 진행하고 목요일 10시에는 알림만 뜹니다.",
     examples: [
       {
         request: "주간 메일의 상위 결함 한 건을 처리한다",
         steps: [
           "원인 유형을 가린다",
           "프론트 저위험 런타임 가드(null 접근, typeof, optional chaining)면 수정을 진행한다",
-          "백엔드 계약·응답 문제면 PR 없이 분석과 Jira까지만 한다",
+          "백엔드 계약이나 응답 문제면 PR 없이 분석과 Jira까지만 한다",
           "UI·디자인 변경이 필요하면 시안 확인 전에는 PR을 만들지 않는다",
           "원인이 모호하거나 벤더 압축본이면 보류한다",
         ],
@@ -342,7 +342,7 @@ export const skillDetails: Record<string, SkillDetail> = {
     tools: "Sentry REST 이벤트 집계 API. 같은 API 오류가 요청마다 다른 이슈로 갈라져서 이슈 목록이 아니라 이벤트로 셉니다.",
   },
   "ask-gemini": {
-    situation: "다른 모델의 의견을 구하거나(교차검증), 이미지·영상을 만들거나, 문서를 근거로 답을 받고 싶을 때 씁니다. Gemini CLI와 API를 쓸 수 없는 환경이라 로그인된 브라우저를 직접 구동합니다.",
+    situation: "다른 모델의 의견을 구해 교차검증하거나, 이미지나 영상을 만들거나, 문서를 근거로 답을 받고 싶을 때 씁니다. Gemini CLI와 API를 쓸 수 없는 환경이라 로그인된 브라우저를 직접 구동합니다.",
     triggers: ["제미나이한테도 물어봐", "다른 모델 의견", "이미지 만들어줘", "영상 만들어줘", "이 문서 기준으로 물어봐"],
     examples: [
       {
@@ -360,7 +360,7 @@ export const skillDetails: Record<string, SkillDetail> = {
         steps: ["노트북을 만들고 문서를 소스로 올린다", "그 노트북 안에서 질문해 소스에 근거한 답을 받는다"],
       },
     ],
-    parts: ["브라우저 준비", "질문 입력", "전송", "응답 대기", "텍스트·이미지·영상 저장"],
+    parts: ["브라우저 준비", "질문 입력", "전송", "응답 대기", "텍스트, 이미지, 영상 저장"],
     tools: "Gemini 웹, Chrome 원격 디버깅(CDP), Node 스크립트. 동시에 요청하면 서로의 대화를 덮어써서 락으로 한 번에 하나씩 처리합니다.",
   },
   "clova-note": {
@@ -377,7 +377,7 @@ export const skillDetails: Record<string, SkillDetail> = {
         result: "발화자는 번호로만 구분되어, 짐작한 이름은 짐작이라고 밝힙니다. 뜻을 모르는 전사 오류는 원문 그대로 둡니다.",
       },
     ],
-    parts: ["전사 읽기", "결정·논의·일정 가리기", "회의록 HTML 작성", "드라이브 업로드", "전후 대조와 보고"],
+    parts: ["전사 읽기", "결정과 논의, 일정 가리기", "회의록 HTML 작성", "드라이브 업로드", "전후 대조와 보고"],
     tools: "ego-browser, 구글 드라이브",
   },
   "daoubuddy-schedule": {
@@ -398,11 +398,11 @@ export const skillDetails: Record<string, SkillDetail> = {
         steps: ["daoubuddy today로 일정을 읽어 전한다", "완료 처리 요청이 오면 목록에서 id를 찾아 daoubuddy done으로 닫는다"],
       },
     ],
-    parts: ["CLI 설치 확인", "날짜 해석", "등록·조회·완료 실행", "결과 보고"],
+    parts: ["CLI 설치 확인", "날짜 해석", "등록, 조회, 완료 실행", "결과 보고"],
     tools: "daoubuddy CLI(Mac 캘린더와 미리 알림). 시간을 말하지 않으면 일정이 아니라 할 일로 등록합니다.",
   },
   "ego-browser": {
-    situation: "브라우저가 필요한 모든 일에 먼저 읽는 스킬입니다. 사이트 열기, 폼 입력, 버튼 클릭, 스크린샷, 데이터 추출, 로그인, 웹앱 QA를 맡습니다.",
+    situation: "브라우저가 필요한 모든 일에 먼저 읽는 스킬입니다. 사이트를 열고 폼을 입력하고 버튼을 클릭하는 일부터 스크린샷, 데이터 추출, 로그인, 웹앱 QA까지 맡습니다.",
     examples: [
       {
         request: "브라우저로 사이트를 열어 폼을 채우고 제출해 달라고 한다",
@@ -412,11 +412,11 @@ export const skillDetails: Record<string, SkillDetail> = {
           "스냅샷으로 화면을 읽고 클릭과 입력을 한다",
           "결과 화면을 다시 읽어 확인한다",
         ],
-        result: "사용자의 로그인된 브라우저를 쓰므로 로그인된 상태 그대로 일합니다. 막혀도 새 작업 공간을 만들지 않고 같은 공간 안에서 복구합니다.",
+        result: "사용자의 로그인된 브라우저를 써서 로그인된 상태 그대로 일합니다. 막혀도 새 작업 공간을 만들지 않고 같은 공간 안에서 복구합니다.",
       },
     ],
     parts: ["사용 안내 읽기", "작업 공간 생성", "페이지 이동", "스냅샷으로 화면 읽기", "클릭·입력", "결과 확인"],
-    tools: "ego-browser(ego lite). clova-note, sentry-weekly-mail 같은 다른 스킬이 브라우저를 조작할 때도 이 스킬을 바탕으로 합니다.",
+    tools: "ego-browser(ego lite). clova-note, sentry-weekly-mail 같은 다른 스킬이 브라우저를 조작할 때도 이 스킬을 씁니다.",
   },
   "phone-harness": {
     situation: "휴대폰 화면을 직접 조작해야 할 때 씁니다. 폰 전용 앱, 전화번호나 2단계 인증에 묶인 일, 폰에서 어떻게 보이는지 확인하는 일이 해당합니다. Mac이나 웹에서 되는 일은 폰을 쓰지 않습니다.",
@@ -424,7 +424,7 @@ export const skillDetails: Record<string, SkillDetail> = {
       {
         request: "설정 앱에서 OS 버전과 모델명을 알려 달라고 한다",
         steps: ["설정 앱을 연다", "화면의 글자를 읽어 About 항목을 찾는다", "읽은 OS 버전과 모델명을 보고한다"],
-        result: "동작 하나마다 바뀔 화면을 먼저 정하고, 한 가지를 한 뒤 그것만 확인합니다. 검증된 순서는 한 스크립트로 묶습니다.",
+        result: "동작 하나마다 바뀔 화면을 먼저 정하고 한 가지를 한 뒤 그것만 확인합니다. 검증된 순서는 한 스크립트로 묶습니다.",
       },
     ],
     parts: ["연결 가능한 폰 확인", "폰 고르기", "동작 하나 실행", "화면을 읽어 확인", "검증된 순서 묶기"],
