@@ -130,6 +130,14 @@ html {
   border-bottom: 1px solid hsl(var(--border));
   background: hsl(var(--muted));
 }
+.project-thumb--square {
+  aspect-ratio: 1 / 1;
+}
+.project-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .project-thumb img {
   width: 100%;
   height: 100%;

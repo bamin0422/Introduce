@@ -13,6 +13,8 @@ export interface ProjectInfo {
   icon?: string;
   /** 본문 아래 도표 */
   visuals?: Visual[];
+  /** 썸네일 대신 쓰는 짧은 반복 영상 (정사각형) */
+  video?: { src: string; poster: string };
   image?: string;
   imageAlt?: string;
 }

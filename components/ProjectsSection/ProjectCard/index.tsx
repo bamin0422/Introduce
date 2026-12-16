@@ -19,6 +19,20 @@ export interface Props {
 export function ProjectCard({ projectInfo }: Props) {
   return (
     <Card className="flex flex-col h-full overflow-hidden">
+      {projectInfo.video && (
+        <div className="project-thumb project-thumb--square">
+          <video
+            src={projectInfo.video.src}
+            poster={projectInfo.video.poster}
+            aria-label={projectInfo.imageAlt ?? projectInfo.title}
+            muted
+            autoPlay
+            loop
+            playsInline
+            preload="metadata"
+          />
+        </div>
+      )}
       {projectInfo.image && (
         <a
           href={projectInfo.urlList?.[0]?.href}

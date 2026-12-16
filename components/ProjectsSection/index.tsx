@@ -3,7 +3,46 @@ import Reveal from "@web/components/motion/Reveal";
 import TiltCard from "@web/components/motion/TiltCard";
 import { ProjectInfo } from "./types";
 
+/** 쿠리만쥬 오피스 소개 영상. 영상을 바꿀 때는 이 경로만 고친다 (파일은 public/videos/). */
+const KURIMANJU_VIDEO = {
+  src: "/videos/kurimanju-office-flow.mp4",
+  poster: "/videos/kurimanju-office-flow-poster.webp",
+};
+
 const projects: ProjectInfo[] = [
+  {
+    title: "쿠리만쥬 오피스 — Orca 위에서 일하는 AI 봇 팀",
+    // TODO: Orca 앱에서 봇들이 그룹 방에서 대화하는 실제 화면 캡처를 받으면 image로 추가한다.
+    video: KURIMANJU_VIDEO,
+    imageAlt: "쿠리만쥬 오피스 소개 영상 — 봇 일곱 명의 역할과 하루 일정",
+    startDate: "2026.12",
+    endDate: "현재",
+    problem:
+      "에이전트를 터미널에서 그때그때 띄우면 세션을 닫는 순간 대화와 결정이 사라지고, 무엇을 어디까지 했는지 제가 기억해야 했습니다. 같은 일을 두 번 시키기도 쉬웠습니다.",
+    actions: [
+      "Orca 봇 일곱 명(개발자·테스터·보안관·집배원·기획자·사서·관리인)을 그룹 방 하나에 두었습니다. 방에 한 줄로 부탁하면 이름이 불린 봇이 받고, 코드 수정 같은 무거운 일은 별도 작업 공간의 워커에게 맡깁니다.",
+      "봇마다 SOUL.md에 역할을, MEMORY.md에 정한 규칙을 날짜와 함께 남겨 채팅을 새로 시작해도 다시 읽게 했습니다. 모델은 일에 맞춰 구현·보안은 opus, 문서·조회는 sonnet으로 나눴습니다.",
+      "정해진 시각에 봇을 깨우는 자동화를 8개 걸었습니다. 평일 09:15 아이디어, 09:40 통합 보고, 10:00 보안 점검이 대표적입니다. 시스템 설정은 관리인 한 명만 고치고, 외부로 나가는 글은 제 승인 뒤에만 보냅니다.",
+    ],
+    results: [
+      "매일 09:40 사서 만쥬의 통합 보고 하나로 전날 일을 확인합니다.",
+      "운영 수첩 규칙을 문제가 생길 때마다 고쳤습니다. 통합 보고가 방에 여섯 번 올라온 일 뒤에는 이미 올린 내용을 다시 쓰지 않게 했고, 방에 비밀번호가 평문으로 올라온 일 뒤에는 Keychain에 넣어 워커가 읽게 했습니다.",
+    ],
+    techStack: "Orca, Claude Code, Claude Opus, Claude Sonnet, 자동화 스케줄, 멀티 에이전트",
+    visuals: [
+      {
+        kind: "flow",
+        title: "요청 하나가 보고가 되기까지",
+        steps: [
+          { label: "그룹 방에 한 줄 요청" },
+          { label: "이름 불린 봇이 접수" },
+          { label: "내 몫인 일인가?", kind: "decision", branch: "맡은 봇에게 handoff" },
+          { label: "무거운 일은 워커가 처리" },
+          { label: "방과 아침 통합 보고로 회신", kind: "end" },
+        ],
+      },
+    ],
+  },
   {
     title: "Portfolio — 로컬 포트 관리 IDE형 데스크톱 앱",
     image: "/images/projects/portfolio-demo.gif",
