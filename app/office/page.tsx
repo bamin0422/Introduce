@@ -113,6 +113,18 @@ export default function OfficePage() {
               </p>
             ))}
           </div>
+          <div className="glass mt-6 overflow-hidden rounded-[var(--radius)]">
+            <video
+              className="aspect-video w-full bg-muted object-cover"
+              poster="/videos/office-office-poster.jpg"
+              controls
+              playsInline
+              preload="none"
+              aria-label="쿠리만쥬 오피스 그룹방과 봇 일곱의 전체 흐름 영상"
+            >
+              <source src="/videos/office-office.mp4" type="video/mp4" />
+            </video>
+          </div>
           <h3 className="mb-3 mt-8 text-lg font-semibold">일이 흘러가는 과정</h3>
           <SkillFlow variant={processFlow.variant} steps={processFlow.steps} label={processFlow.label} />
           <div className="glass mt-4 overflow-hidden rounded-[var(--radius)]">

@@ -235,6 +235,7 @@ export interface Automation {
 export const automations: Automation[] = [
   {
     id: "sentry",
+    video: { src: "/videos/office-sentry.mp4", poster: "/videos/office-sentry-poster.jpg", label: "Sentry 오류 처리와 주간 보고 흐름 영상" },
     title: "Sentry 주간 보고 자동화",
     problem:
       "모든 JS 오류를 수집하다 보니 고객에게 영향을 준 에러가 불필요한 오류에 묻혔고, 알림이 너무 많아 운영팀이 무엇부터 대응할지 판단하기 어려웠습니다.",
@@ -283,6 +284,7 @@ export const automations: Automation[] = [
   },
   {
     id: "review",
+    video: { src: "/videos/office-review.mp4", poster: "/videos/office-review-poster.jpg", label: "AI 코드리뷰 흐름 영상" },
     title: "AI 코드리뷰",
     problem: "리뷰어의 일정에 따라 PR 하나를 리뷰받는 데 4~8시간이 걸렸고, 리뷰어마다 피드백의 품질도 달랐습니다.",
     design: [
