@@ -10,6 +10,7 @@ import { ParLabel, ParList } from "@web/components/ui/par";
 import { Viz } from "@web/components/viz";
 import { Button } from "@web/components/ui/button";
 import { ExternalLink } from "lucide-react";
+import Link from "next/link";
 import { ProjectInfo } from "../types";
 
 export interface Props {
@@ -79,10 +80,14 @@ export function ProjectCard({ projectInfo }: Props) {
         <CardFooter className="flex-wrap gap-2">
           {projectInfo.urlList.map((link) => (
             <Button key={link.name} variant="outline" size="sm" asChild>
-              <a href={link.href} target="_blank" rel="noopener noreferrer">
-                {link.name}
-                <ExternalLink className="ml-1.5 h-3 w-3" />
-              </a>
+              {link.href.startsWith("/") ? (
+                <Link href={link.href}>{link.name}</Link>
+              ) : (
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.name}
+                  <ExternalLink className="ml-1.5 h-3 w-3" />
+                </a>
+              )}
             </Button>
           ))}
         </CardFooter>
