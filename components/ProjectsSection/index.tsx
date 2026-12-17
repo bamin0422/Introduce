@@ -5,6 +5,20 @@ import { ProjectInfo } from "./types";
 
 const projects: ProjectInfo[] = [
   {
+    title: "쿠리만쥬 오피스 — Orca 위의 AI 봇 팀",
+    urlList: [{ name: "자세히 보기", href: "/office" }],
+    startDate: "2026.12",
+    endDate: "현재",
+    problem: "담당이 다른 반복 업무(의존성 점검, 리오픈 이슈 처리, 통합 보고, 검증 전환)를 사람이 매번 직접 넘기고 확인했습니다.",
+    actions: [
+      "봇마다 SOUL.md로 정체성과 규칙을, MEMORY.md로 누적 기억을 주어 페르소나를 부여하고 프로젝트별 그룹방에서 일을 넘기게 했습니다.",
+      "Sentry 주간 보고, 취약점 감시 메일, AI 코드리뷰를 이 체계 위에서 자동화했습니다.",
+    ],
+    results: ["봇 일곱이 정해진 시각에 깨어나 일하고, 외부로 나가는 것은 승인 뒤에만 나갑니다.", "AI 코드리뷰로 리뷰 대기가 4~8시간에서 1~2분으로 줄었습니다."],
+    techStack: "Orca, Claude Code, Remotion, MCP",
+    icon: "automation",
+  },
+  {
     title: "Portfolio — 로컬 포트 관리 IDE형 데스크톱 앱",
     image: "/images/projects/portfolio-demo.gif",
     imageAlt: "Portfolio 앱에서 포트 목록과 미리보기, Claude 명령을 사용하는 데모",
