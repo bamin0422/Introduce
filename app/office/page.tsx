@@ -115,6 +115,18 @@ export default function OfficePage() {
           </div>
           <h3 className="mb-3 mt-8 text-lg font-semibold">일이 흘러가는 과정</h3>
           <SkillFlow variant={processFlow.variant} steps={processFlow.steps} label={processFlow.label} />
+          <div className="glass mt-4 overflow-hidden rounded-[var(--radius)]">
+            <video
+              className="aspect-video w-full bg-muted object-cover"
+              poster="/videos/office-request-poster.jpg"
+              controls
+              playsInline
+              preload="none"
+              aria-label="요청이 담당 봇, 워커, 검토를 거쳐 보고되는 과정 영상"
+            >
+              <source src="/videos/office-request.mp4" type="video/mp4" />
+            </video>
+          </div>
           <ul className="mt-5 space-y-2">
             {processNotes.map((n) => (
               <li key={n.slice(0, 12)} className="text-sm leading-relaxed text-muted-foreground">
@@ -173,6 +185,13 @@ export default function OfficePage() {
                 <div className="mt-4">
                   <SkillFlow variant={a.flow.variant} steps={a.flow.steps} label={a.flow.label} />
                 </div>
+                {a.video && (
+                  <div className="glass mt-4 overflow-hidden rounded-[var(--radius)]">
+                    <video className="aspect-video w-full bg-muted object-cover" poster={a.video.poster} controls playsInline preload="none" aria-label={a.video.label}>
+                      <source src={a.video.src} type="video/mp4" />
+                    </video>
+                  </div>
+                )}
                 <div className="glass mt-4 space-y-5 rounded-[var(--radius)] p-5">
                   <div>
                     <ParLabel kind="P" />

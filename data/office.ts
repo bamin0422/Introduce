@@ -117,7 +117,7 @@ export const bots: Bot[] = [
     role: "구현과 PR",
     frontend:
       "이슈와 PR, 리오픈 이슈 처리, 배포를 맡습니다. 리오픈된 이슈는 코드를 고치기 전에 이전 수정이 릴리스 브랜치에 머지됐는지, 서버가 내려주는 번들에 그 수정이 들어 있는지부터 확인해서 결함이 없는 코드를 다시 고치는 일을 막습니다. 근거가 확실한 건만 PR로 올립니다.",
-    schedule: "매일 10:00 리오픈 이슈 처리를 자동화로 설계해 운영한 사례",
+    schedule: "리오픈 이슈 처리 파이프라인을 설계한 사례",
   },
   {
     name: "테스터",
@@ -140,7 +140,7 @@ export const bots: Bot[] = [
     role: "보안 점검과 공개물 검수",
     frontend:
       "프론트엔드 저장소의 의존성을 매일 점검하고 버전을 올리면 해결되는 항목은 갱신 PR까지 올리도록 설계했습니다. 외부에 내보내는 글과 화면은 공개하기 전에 한 번 더 읽어 회사 안에서만 쓰는 이름이나 민감한 값이 섞이지 않았는지 검수합니다. 내부 취약점 자료는 외부로 보내지 않습니다.",
-    schedule: "매일 10:00 의존성 점검을 자동화로 설계해 운영한 사례",
+    schedule: "전날 대비 차이를 보고하는 의존성 점검 파이프라인을 설계·구현한 사례",
   },
   {
     name: "관리인",
@@ -229,6 +229,7 @@ export interface Automation {
   design: string[];
   result: string;
   flow: Flow;
+  video?: { src: string; poster: string; label: string };
 }
 
 export const automations: Automation[] = [
@@ -258,21 +259,22 @@ export const automations: Automation[] = [
   },
   {
     id: "cve",
-    title: "CVE 감시 메일 자동화",
+    video: { src: "/videos/office-cve.mp4", poster: "/videos/office-cve-poster.jpg", label: "CVE 점검 파이프라인이 동작하는 모습 영상" },
+    title: "CVE 점검 파이프라인",
     problem:
       "새 취약점은 매일 공개되는데 프론트엔드 저장소에는 설치된 구성요소가 2,000개 가까이 되어 사람이 일일이 확인하기 어려웠습니다.",
     design: [
-      "매일 오전 9시 이후 cve.org의 변경분을 받아 pnpm 잠금 파일의 설치 버전과 대조합니다. 결과는 영향 있음, 확인 필요, 범위 밖으로 나눕니다. 제품명 체계가 달라 이름만 같은 다른 생태계의 제품은 걸러 냅니다.",
-      "의존성 목록을 외부 조회 서비스에 보내지 않으려고 변경분을 내려받아 안에서 대조합니다. 하루를 건너뛰어도 마지막으로 확인한 시점부터 이어받아 누락되지 않습니다.",
+      "전날 대비 차이를 보고하는 점검 파이프라인을 설계하고 구현했습니다. cve.org의 변경분을 받아 pnpm 잠금 파일의 설치 버전과 대조하고, 결과는 영향 있음, 확인 필요, 범위 밖으로 나눕니다. 제품명 체계가 달라 이름만 같은 다른 생태계의 제품은 걸러 냅니다.",
+      "의존성 목록을 외부 조회 서비스에 보내지 않으려고 변경분을 내려받아 안에서 대조합니다. 하루를 건너뛰어도 마지막으로 확인한 시점부터 이어받아 누락되지 않게 설계했습니다.",
       "설치 버전이 해당돼도 취약한 기능을 쓰지 않으면 급하지 않습니다. 그래서 CVSS 7.0 이상이면 Claude가 읽기 전용으로 소스를 확인해 사용 여부와 근거를 적게 했습니다. 영향 판정은 AI에 맡기지 않고 버전 대조 결과만 따릅니다.",
       "처음에는 15건을 한 번에 맡겨 25분 제한을 넘겼습니다. 구성요소별로 나눠 병렬로 실행하자 40초 안팎으로 줄었습니다.",
     ],
-    result: "2026년 11월부터 운영합니다. 파트원은 메일에서 새로 해당하는 취약점과 사용 여부, 올려야 할 버전을 확인합니다. 이미 알린 취약점은 판정이 더 심각해졌을 때만 다시 알립니다.",
+    result: "파트원이 메일에서 새로 해당하는 취약점과 사용 여부, 올려야 할 버전을 확인하도록 만들었습니다. 이미 알린 취약점은 판정이 더 심각해졌을 때만 다시 알립니다. 정기 실행 등록은 아직 하지 않았습니다.",
     flow: {
       label: "취약점 변경분 수집에서 메일 발송까지 이어지는 감시 애니메이션",
       variant: "step",
       steps: [
-        { label: "변경분 수집", sub: "매일 09시 이후" },
+        { label: "변경분 수집", sub: "cve.org 공개 데이터" },
         { label: "설치 버전 대조", sub: "코드가 판정" },
         { label: "사용 여부 확인", sub: "CVSS 7.0 이상, 읽기 전용" },
         { label: "메일 발송", sub: "새로 해당하는 것만" },
@@ -305,3 +307,50 @@ export const automations: Automation[] = [
 /** 소개 영상 파일 경로. 영상이 준비되면 이 값만 채운다. */
 export const OFFICE_VIDEO: string | null = null;
 export const OFFICE_VIDEO_POSTER = "/videos/kurimanju-office-poster.webp";
+
+export interface HighlightCard {
+  title: string;
+  claim: string;
+  flow: Flow;
+  facts: string[];
+}
+
+/** 홈 2026 Highlights의 두 칸 카드. 자세한 내용은 /office */
+export const highlightCards: HighlightCard[] = [
+  {
+    title: "구성",
+    claim: "봇마다 페르소나를 주고, 프로젝트별 그룹방에서 일을 넘깁니다.",
+    flow: {
+      label: "페르소나 부여에서 그룹방 오케스트레이션까지 이어지는 구성 애니메이션",
+      variant: "step",
+      steps: [
+        { label: "SOUL.md", sub: "정체성과 규칙" },
+        { label: "MEMORY.md", sub: "누적 기억" },
+        { label: "그룹방", sub: "담당 봇 하나가 답함" },
+        { label: "검수와 보고", sub: "다른 봇이 확인" },
+      ],
+    },
+    facts: [
+      "봇 일곱: 사서, 기획자, 개발자, 테스터, 집배원, 보안관, 관리인",
+      "되돌리기 어려운 동작은 승인 뒤에만 실행",
+    ],
+  },
+  {
+    title: "운영 자동화",
+    claim: "보고와 점검을 파이프라인으로 설계하고 구현했습니다.",
+    flow: {
+      label: "아침 보고, Sentry 주간 보고, CVE 점검, AI 코드리뷰가 차례로 이어지는 운영 자동화 애니메이션",
+      variant: "report",
+      steps: [
+        { label: "아침 보고", sub: "봇별 산출물을 한 장으로" },
+        { label: "Sentry 주간 보고", sub: "P0~P3 등급" },
+        { label: "CVE 점검", sub: "전날 대비 차이 보고" },
+        { label: "AI 코드리뷰", sub: "4~8시간 → 1~2분" },
+      ],
+    },
+    facts: [
+      "Sentry 주간 보고는 구조를 바꾼 뒤 6주 연속 누락 없이 발송",
+      "PR 리뷰 응답 4~8시간에서 1~2분으로 단축",
+    ],
+  },
+];

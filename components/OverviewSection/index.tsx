@@ -1,4 +1,5 @@
 import Reveal from "@web/components/motion/Reveal";
+import OfficeCards from "./OfficeCards";
 import { Viz, type Visual } from "@web/components/viz";
 
 /**
@@ -165,6 +166,7 @@ export default function OverviewSection() {
           </Reveal>
         ))}
       </div>
+      <OfficeCards />
     </section>
   );
 }
