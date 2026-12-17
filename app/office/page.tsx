@@ -139,7 +139,7 @@ export default function OfficePage() {
               </li>
             ))}
           </ul>
-          <h3 className="mb-3 mt-8 text-lg font-semibold">지금 이렇게 돌아갑니다</h3>
+          <h3 className="mb-3 mt-8 text-lg font-semibold">설계가 운영으로 이어진 예</h3>
           <div className="grid gap-4 md:grid-cols-2">
             {practices.map((p) => (
               <div key={p.title} className="glass rounded-[var(--radius)] p-5">
