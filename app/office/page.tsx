@@ -10,6 +10,8 @@ import {
   bots,
   methodFlow,
   methodIntro,
+  OFFICE_VIDEO,
+  OFFICE_VIDEO_POSTER,
   officeIntro,
   persona,
   practices,
@@ -54,6 +56,19 @@ export default function OfficePage() {
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Orca 위에서 봇마다 페르소나를 부여하고, 프로젝트별 그룹 대화방으로 봇들을 오케스트레이션하는 업무 체계입니다.
         </p>
+
+        <div className="glass mt-8 overflow-hidden rounded-[var(--radius)]">
+          <video
+            className="aspect-video w-full bg-muted object-cover"
+            poster={OFFICE_VIDEO_POSTER}
+            controls
+            playsInline
+            preload="none"
+            aria-label="쿠리만쥬 오피스 소개 영상"
+          >
+            {OFFICE_VIDEO && <source src={OFFICE_VIDEO} type="video/mp4" />}
+          </video>
+        </div>
 
         <Section title="내가 이슈를 처리하는 방식">
           <p className="rounded-[var(--radius)] bg-secondary px-5 py-4 text-sm font-semibold leading-relaxed text-secondary-foreground">
