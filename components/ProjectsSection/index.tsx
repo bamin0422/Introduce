@@ -5,6 +5,28 @@ import { ProjectInfo } from "./types";
 
 const projects: ProjectInfo[] = [
   {
+    title: "쿠리만쥬 오피스 — Orca 위의 AI 봇 팀",
+    video: {
+      src: "/videos/kmo-office.mp4",
+      poster: "/videos/kmo-office-poster.jpg",
+      label: "그룹 방에서 요청이 담당 봇에게 가고 보고로 돌아오는 모션",
+    },
+    detailHref: "/projects/kurimanju-office",
+    startDate: "2026.12",
+    endDate: "현재",
+    problem:
+      "일회성 에이전트는 세션을 닫으면 결정이 사라지고, 사람이 불러야만 움직이고, 같은 일을 두 번 하기 쉬웠습니다.",
+    actions: [
+      "Orca 위에서 봇마다 SOUL.md와 MEMORY.md로 역할과 규칙을 주고, 프로젝트마다 그룹 대화방을 만들어 일을 주고받게 했습니다.",
+      "Sentry 오류 분석, CVE 점검, AI 코드리뷰를 정해진 시각이나 사건에 맞춰 자동으로 돌리고, 사람은 승인할 곳에서만 확인합니다.",
+    ],
+    results: [
+      "봇 8명이 한 방에서 일하고, 매일 09:40 통합 보고가 올라옵니다.",
+      "PR 리뷰 대기를 4~8시간에서 1~2분으로 줄였습니다.",
+    ],
+    techStack: "Orca, Claude Code, Remotion, Sentry, pnpm audit, Bitbucket 웹훅, NestJS",
+  },
+  {
     title: "Portfolio — 로컬 포트 관리 IDE형 데스크톱 앱",
     image: "/images/projects/portfolio-demo.gif",
     imageAlt: "Portfolio 앱에서 포트 목록과 미리보기, Claude 명령을 사용하는 데모",

@@ -1,0 +1,21 @@
+{
+  "name": "introduce-remotion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "포트폴리오 모션 영상 소스. 렌더 결과(mp4)만 ../public/videos에 둔다.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "node scripts/render.mjs",
+    "clean": "rm -rf node_modules/.cache out"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "typescript": "5.5.4"
+  }
+}

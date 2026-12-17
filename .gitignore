@@ -34,3 +34,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 _workspace/
+
+# remotion
+/remotion/node_modules
+/remotion/out

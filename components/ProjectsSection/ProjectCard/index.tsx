@@ -9,7 +9,9 @@ import { Badge } from "@web/components/ui/badge";
 import { ParLabel, ParList } from "@web/components/ui/par";
 import { Viz } from "@web/components/viz";
 import { Button } from "@web/components/ui/button";
-import { ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import Link from "next/link";
+import AutoVideo from "@web/components/AutoVideo";
 import { ProjectInfo } from "../types";
 
 export interface Props {
@@ -19,6 +21,9 @@ export interface Props {
 export function ProjectCard({ projectInfo }: Props) {
   return (
     <Card className="flex flex-col h-full overflow-hidden">
+      {projectInfo.video && (
+        <AutoVideo src={projectInfo.video.src} poster={projectInfo.video.poster} label={projectInfo.video.label} />
+      )}
       {projectInfo.image && (
         <a
           href={projectInfo.urlList?.[0]?.href}
@@ -75,9 +80,17 @@ export function ProjectCard({ projectInfo }: Props) {
           ))}
         </div>
       </CardContent>
-      {projectInfo.urlList && projectInfo.urlList.length > 0 && (
+      {((projectInfo.urlList && projectInfo.urlList.length > 0) || projectInfo.detailHref) && (
         <CardFooter className="flex-wrap gap-2">
-          {projectInfo.urlList.map((link) => (
+          {projectInfo.detailHref && (
+            <Button size="sm" asChild>
+              <Link href={projectInfo.detailHref}>
+                자세히 보기
+                <ArrowRight className="ml-1.5 h-3 w-3" />
+              </Link>
+            </Button>
+          )}
+          {projectInfo.urlList?.map((link) => (
             <Button key={link.name} variant="outline" size="sm" asChild>
               <a href={link.href} target="_blank" rel="noopener noreferrer">
                 {link.name}

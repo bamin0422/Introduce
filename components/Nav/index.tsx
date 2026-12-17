@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@web/lib/utils";
 
 const SECTIONS = [
+  { id: "approach", label: "이슈 처리" },
   { id: "overview", label: "2026" },
   { id: "skills", label: "Skills" },
   { id: "work", label: "Experience" },
@@ -42,7 +43,7 @@ export default function Nav() {
         <a href="#home" className="text-[17px] font-bold tracking-tight text-foreground">
           민대인
         </a>
-        <ul className="flex flex-1 gap-1 overflow-x-auto text-[15px] sm:gap-2">
+        <ul className="flex min-w-0 flex-1 gap-1 overflow-x-auto text-[15px] sm:gap-2">
           {SECTIONS.map((s) => (
             <li key={s.id} className="shrink-0">
               <a

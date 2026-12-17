@@ -15,6 +15,10 @@ export interface ProjectInfo {
   visuals?: Visual[];
   image?: string;
   imageAlt?: string;
+  /** 카드 맨 위에 반복 재생하는 모션 영상 */
+  video?: { src: string; poster: string; label: string };
+  /** 상세 페이지 경로 */
+  detailHref?: string;
 }
 
 export interface UrlInfo {
