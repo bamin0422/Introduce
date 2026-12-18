@@ -8,7 +8,11 @@ export interface WorkInfo {
   details: WorkDetailInfo[];
 }
 
+import type { Metric } from "@web/components/ui/metrics";
+
 export interface WorkDetailInfo {
+  keyword?: string;
+  metrics?: Metric[];
   title: string;
   problem: string;
   actions: string[];

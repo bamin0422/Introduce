@@ -6,7 +6,9 @@ import { OFFICE_VIDEO_POSTER } from "@web/data/office";
 
 const projects: ProjectInfo[] = [
   {
-    title: "쿠리만쥬 오피스 — Orca 위의 AI 봇 팀",
+    keyword: "Orca 업무 봇 팀",
+    metrics: [{"value": "7", "label": "역할별 봇"}, {"value": "1~2분", "label": "AI 코드리뷰 응답(기존 4~8시간)"}],
+    title: "쿠리만쥬 오피스(Orca 위의 AI 봇 팀)",
     href: "/office",
     image: OFFICE_VIDEO_POSTER,
     imageAlt: "쿠리만쥬 오피스 소개 영상의 정지 화면",
@@ -18,12 +20,14 @@ const projects: ProjectInfo[] = [
       "봇마다 SOUL.md로 정체성과 규칙을, MEMORY.md로 누적 기억을 주어 페르소나를 부여하고 프로젝트별 그룹방에서 일을 넘기게 했습니다.",
       "Sentry 주간 보고, 취약점 감시 메일, AI 코드리뷰를 이 체계 위에서 자동화했습니다.",
     ],
-    results: ["봇 일곱이 정해진 시각에 깨어나 일하고, 외부로 나가는 것은 승인 뒤에만 나갑니다.", "AI 코드리뷰로 리뷰 대기가 4~8시간에서 1~2분으로 줄었습니다."],
+    results: ["봇 일곱이 정해진 시각에 깨어나 일합니다. 외부로 나가는 것은 승인 뒤에만 나갑니다.", "AI 코드리뷰로 리뷰 대기가 4~8시간에서 1~2분으로 줄었습니다."],
     techStack: "Orca, Claude Code, Remotion, MCP",
     icon: "automation",
   },
   {
-    title: "Portfolio — 로컬 포트 관리 IDE형 데스크톱 앱",
+    keyword: "포트 관리 IDE",
+    metrics: [{"value": "3초", "label": "포트 감지 주기"}],
+    title: "Portfolio(로컬 포트 관리 IDE형 데스크톱 앱)",
     image: "/images/projects/portfolio-demo.gif",
     imageAlt: "Portfolio 앱에서 포트 목록과 미리보기, Claude 명령을 사용하는 데모",
     urlList: [
@@ -37,9 +41,9 @@ const projects: ProjectInfo[] = [
     startDate: "2026.07",
     endDate: "현재",
     problem:
-      "개발 서버를 여러 개 띄우면 어느 포트가 무엇인지 헷갈리고, 미리보기와 로그가 여기저기 흩어졌습니다. AI에게 화면을 조작시키려면 브라우저 자동화 도구를 따로 띄워야 했습니다.",
+      "개발 서버를 여러 개 띄우면 어느 포트가 무엇인지 헷갈렸습니다. 미리보기와 로그도 여기저기 흩어졌습니다. AI에게 화면을 조작시키려면 브라우저 자동화 도구를 따로 띄워야 했습니다.",
     actions: [
-      "열린 포트를 3초마다 감지해 프로세스·경로와 함께 보여 주고, 웹 포트는 앱 안에서 바로 미리보기, 직접 띄운 서버는 실시간 로그로 보여 줍니다.",
+      "열린 포트를 3초마다 감지해 프로세스와 경로를 보여 줍니다. 앱 안에서 웹 포트의 미리보기와 직접 띄운 서버의 실시간 로그를 함께 봅니다.",
       "앱에 MCP 서버를 내장해 Claude가 별도 브라우저 없이 앱 안 미리보기 화면을 직접 조작하게 했습니다.",
       "런타임 의존성 없이 만들고 macOS·Windows 빌드와 Homebrew 배포를 구성했습니다.",
     ],
@@ -53,9 +57,11 @@ const projects: ProjectInfo[] = [
     visuals: [{"kind": "flow", "title": "앱이 하는 일", "steps": [{"label": "포트 감지", "sub": "lsof, 3초마다"}, {"label": "웹 포트인가?", "kind": "decision", "branch": "서버 로그 보기"}, {"label": "앱 안 미리보기"}, {"label": "Claude가 MCP로 조작", "kind": "end"}]}],
   },
   {
+    keyword: "멀티 프로토콜 모니터",
+    metrics: [{"value": "4종", "label": "통신 프로토콜"}, {"value": "5종", "label": "연결 LLM"}],
     title: "Dr Serial (구 HW Monitor)",
     image: "/images/projects/hw-monitor.jpg",
-    imageAlt: "Dr Serial 소개 사이트 — 연결·분석·디버깅 히어로와 앱 화면",
+    imageAlt: "Dr Serial 소개 사이트의 연결, 분석, 디버깅 히어로와 앱 화면",
     urlList: [
       { name: "Website", href: "https://dr-serial-website.vercel.app" },
       { name: "GitHub", href: "https://github.com/bamin0422/dr-serial" },
@@ -83,6 +89,7 @@ const projects: ProjectInfo[] = [
     visuals: [{"kind": "bars", "title": "한 앱에서 다루는 범위", "items": [{"label": "연결 LLM", "value": 5, "display": "5종", "detail": "Anthropic, OpenAI, Gemini, Groq, Ollama"}, {"label": "통신 프로토콜", "value": 4, "display": "4종", "detail": "Serial, TCP, UDP, BLE"}, {"label": "빌드 대상 OS", "value": 3, "display": "3종", "detail": "macOS, Windows, Linux"}]}],
   },
   {
+    keyword: "사업자 조회 MCP",
     title: "사업자 등록번호 진위 여부 조회 MCP 서버",
     image: "/images/projects/mcp-business-check.jpg",
     imageAlt: "mcp_business_check_server GitHub 저장소 미리보기",
@@ -99,13 +106,13 @@ const projects: ProjectInfo[] = [
     startDate: "2024.07",
     endDate: "2024.09",
     problem:
-      "공공데이터포털의 사업자 조회 API를 AI 에이전트에서 바로 쓰려면 감싸 주는 서버가 필요했고, 누구나 설정 없이 띄울 수 있어야 했습니다.",
+      "공공데이터포털의 사업자 조회 API를 AI 에이전트에서 바로 쓰려면 감싸 주는 서버가 필요했습니다. 누구나 설정 없이 띄울 수 있어야 했습니다.",
     actions: [
       "MCP 규격으로 구현해 Claude 같은 MCP 클라이언트에 바로 붙게 했습니다.",
-      "REST API와 MCP 도구를 함께 제공하고, Docker로 한 번에 배포되게 했습니다.",
+      "REST API와 MCP 도구를 함께 제공합니다. Docker로 한 번에 배포되게 했습니다.",
     ],
     results: [
-      "자연어로 사업자 진위를 조회할 수 있고, Smithery 마켓플레이스에 공개했습니다.",
+      "자연어로 사업자 진위를 조회할 수 있습니다. Smithery 마켓플레이스에도 공개했습니다.",
     ],
     techStack:
       "TypeScript, Node.js, Express.js, Docker, MCP, REST API, 공공데이터포털 API",
@@ -113,17 +120,19 @@ const projects: ProjectInfo[] = [
     visuals: [{"kind": "flow", "title": "자연어 질문이 조회 결과가 되기까지", "steps": [{"label": "Claude에 질문"}, {"label": "MCP 도구 호출"}, {"label": "공공데이터포털 API"}, {"label": "진위 결과", "kind": "end"}]}],
   },
   {
-    title: "OTPBar — 메뉴바 일회용 코드 앱과 CLI",
+    keyword: "메뉴바 OTP",
+    title: "OTPBar(메뉴바 일회용 코드 앱과 CLI)",
     urlList: [{"name": "GitHub", "href": "https://github.com/bamin0422/otpbar"}],
     startDate: "2026.09",
     endDate: "2026.09",
-    problem: "일회용 로그인 코드를 메뉴바나 트레이에서 바로 쓰고, 자동화 도구가 로그인 폼을 채울 때도 쓸 수 있는 도구를 만들었습니다.",
+    problem: "일회용 로그인 코드를 메뉴바나 트레이에서 바로 쓰고 자동화 도구가 로그인 폼을 채울 때도 쓸 수 있는 도구를 만들었습니다.",
     actions: ["Google Authenticator 내보내기 QR을 가져와 계정별 코드를 macOS 메뉴바와 Windows 트레이에서 보여 줍니다.", "1.x는 비밀키를 운영체제 키체인에 두어 같은 사용자 권한의 프로그램이 읽을 수 있었습니다. 2.0에서 Rust와 Tauri 2로 다시 작성하면서 Argon2id와 XChaCha20-Poly1305로 봉인한 금고에 보관하게 했습니다."],
     results: ["CLI는 비밀키를 받지 않고 앱이 계산한 6자리 코드만 돌려받습니다."],
     techStack: "Rust, Tauri 2, Argon2id, XChaCha20-Poly1305, Homebrew",
   },
   {
-    title: "critical-inline — 번들러 중립 critical script 인라인",
+    keyword: "critical script 인라인",
+    title: "critical-inline(번들러 중립 critical script 인라인)",
     urlList: [{"name": "GitHub", "href": "https://github.com/bamin0422/critical-inline"}],
     startDate: "2026.08",
     endDate: "2026.08",
@@ -133,7 +142,8 @@ const projects: ProjectInfo[] = [
     techStack: "TypeScript, esbuild, unplugin, tsup, Vitest, changesets",
   },
   {
-    title: "notwork — 버그 구간 녹화 Chrome 확장",
+    keyword: "버그 구간 녹화",
+    title: "notwork(버그 구간 녹화 Chrome 확장)",
     urlList: [{"name": "Download", "href": "https://github.com/bamin0422/notwork-download"}],
     startDate: "2026.09",
     endDate: "2026.09",

@@ -54,7 +54,7 @@ export default function OfficePage() {
         </Link>
         <h1 className="mt-6 font-display text-3xl font-bold tracking-tight sm:text-4xl">쿠리만쥬 오피스</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Orca 위에서 봇마다 페르소나를 부여하고, 프로젝트별 그룹 대화방으로 봇들을 오케스트레이션하는 업무 체계입니다.
+          한 번 배운 기술을 여러 분야에 활용해 일을 자동화하고 사람들을 돕는 연결의 가치로 만든 업무 체계입니다. Orca 위에서 봇마다 페르소나를 부여하고 프로젝트별 그룹 대화방으로 봇들을 오케스트레이션합니다.
         </p>
 
         <div className="glass mt-8 overflow-hidden rounded-[var(--radius)]">
@@ -166,7 +166,7 @@ export default function OfficePage() {
           </ul>
         </Section>
 
-        <Section title="봇에게 역할을 부여하는 과정" lead="목표를 정하고, SOUL.md에 일하는 방식을 적고, 실제 운영에 붙여서 고칩니다.">
+        <Section title="봇에게 역할을 부여하는 과정" lead="목표를 정하고 SOUL.md에 일하는 방식을 적은 뒤 실제 운영에 붙여서 고칩니다.">
           <SkillFlow variant={setupSteps.variant} steps={setupSteps.steps} label={setupSteps.label} />
           <h3 className="mb-3 mt-8 text-lg font-semibold">SOUL.md에 넣는 기술</h3>
           <ul className="glass divide-y divide-border overflow-hidden rounded-[var(--radius)]">
