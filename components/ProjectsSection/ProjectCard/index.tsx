@@ -8,6 +8,7 @@ import {
 import { Badge } from "@web/components/ui/badge";
 import { ParLabel, ParList } from "@web/components/ui/par";
 import { Viz } from "@web/components/viz";
+import { Metrics } from "@web/components/ui/metrics";
 import { Button } from "@web/components/ui/button";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
@@ -46,20 +47,24 @@ export function ProjectCard({ projectInfo }: Props) {
           {projectInfo.icon && (
             <img src={`/images/icons/${projectInfo.icon}.webp`} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0" />
           )}
-          <CardTitle className="flex-1 text-base leading-snug">
-            {projectInfo.href ? (
-              <Link href={projectInfo.href} className="after:absolute after:inset-0 after:content-['']">
-                {projectInfo.title}
-              </Link>
-            ) : (
-              projectInfo.title
-            )}
-          </CardTitle>
+          <div className="min-w-0 flex-1">
+            <CardTitle className="text-xl font-bold leading-snug tracking-tight">
+              {projectInfo.href ? (
+                <Link href={projectInfo.href} className="after:absolute after:inset-0 after:content-['']">
+                  {projectInfo.keyword ?? projectInfo.title}
+                </Link>
+              ) : (
+                projectInfo.keyword ?? projectInfo.title
+              )}
+            </CardTitle>
+            {projectInfo.keyword && <p className="mt-0.5 text-[13px] text-muted-foreground">{projectInfo.title}</p>}
+          </div>
           <span className="text-xs text-muted-foreground whitespace-nowrap ml-2">
             {projectInfo.startDate}
             {projectInfo.endDate !== projectInfo.startDate && ` — ${projectInfo.endDate}`}
           </span>
         </div>
+        <Metrics items={projectInfo.metrics} />
       </CardHeader>
       <CardContent className="flex-1 space-y-5">
         <div>

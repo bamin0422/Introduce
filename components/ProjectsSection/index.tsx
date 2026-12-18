@@ -6,6 +6,8 @@ import { OFFICE_VIDEO_POSTER } from "@web/data/office";
 
 const projects: ProjectInfo[] = [
   {
+    keyword: "Orca 업무 봇 팀",
+    metrics: [{"value": "7", "label": "역할별 봇"}, {"value": "1~2분", "label": "AI 코드리뷰 응답(기존 4~8시간)"}],
     title: "쿠리만쥬 오피스(Orca 위의 AI 봇 팀)",
     href: "/office",
     image: OFFICE_VIDEO_POSTER,
@@ -23,6 +25,8 @@ const projects: ProjectInfo[] = [
     icon: "automation",
   },
   {
+    keyword: "포트 관리 IDE",
+    metrics: [{"value": "3초", "label": "포트 감지 주기"}],
     title: "Portfolio(로컬 포트 관리 IDE형 데스크톱 앱)",
     image: "/images/projects/portfolio-demo.gif",
     imageAlt: "Portfolio 앱에서 포트 목록과 미리보기, Claude 명령을 사용하는 데모",
@@ -53,6 +57,8 @@ const projects: ProjectInfo[] = [
     visuals: [{"kind": "flow", "title": "앱이 하는 일", "steps": [{"label": "포트 감지", "sub": "lsof, 3초마다"}, {"label": "웹 포트인가?", "kind": "decision", "branch": "서버 로그 보기"}, {"label": "앱 안 미리보기"}, {"label": "Claude가 MCP로 조작", "kind": "end"}]}],
   },
   {
+    keyword: "멀티 프로토콜 모니터",
+    metrics: [{"value": "4종", "label": "통신 프로토콜"}, {"value": "5종", "label": "연결 LLM"}],
     title: "Dr Serial (구 HW Monitor)",
     image: "/images/projects/hw-monitor.jpg",
     imageAlt: "Dr Serial 소개 사이트의 연결, 분석, 디버깅 히어로와 앱 화면",
@@ -83,6 +89,7 @@ const projects: ProjectInfo[] = [
     visuals: [{"kind": "bars", "title": "한 앱에서 다루는 범위", "items": [{"label": "연결 LLM", "value": 5, "display": "5종", "detail": "Anthropic, OpenAI, Gemini, Groq, Ollama"}, {"label": "통신 프로토콜", "value": 4, "display": "4종", "detail": "Serial, TCP, UDP, BLE"}, {"label": "빌드 대상 OS", "value": 3, "display": "3종", "detail": "macOS, Windows, Linux"}]}],
   },
   {
+    keyword: "사업자 조회 MCP",
     title: "사업자 등록번호 진위 여부 조회 MCP 서버",
     image: "/images/projects/mcp-business-check.jpg",
     imageAlt: "mcp_business_check_server GitHub 저장소 미리보기",
@@ -113,6 +120,7 @@ const projects: ProjectInfo[] = [
     visuals: [{"kind": "flow", "title": "자연어 질문이 조회 결과가 되기까지", "steps": [{"label": "Claude에 질문"}, {"label": "MCP 도구 호출"}, {"label": "공공데이터포털 API"}, {"label": "진위 결과", "kind": "end"}]}],
   },
   {
+    keyword: "메뉴바 OTP",
     title: "OTPBar(메뉴바 일회용 코드 앱과 CLI)",
     urlList: [{"name": "GitHub", "href": "https://github.com/bamin0422/otpbar"}],
     startDate: "2026.09",
@@ -123,6 +131,7 @@ const projects: ProjectInfo[] = [
     techStack: "Rust, Tauri 2, Argon2id, XChaCha20-Poly1305, Homebrew",
   },
   {
+    keyword: "critical script 인라인",
     title: "critical-inline(번들러 중립 critical script 인라인)",
     urlList: [{"name": "GitHub", "href": "https://github.com/bamin0422/critical-inline"}],
     startDate: "2026.08",
@@ -133,6 +142,7 @@ const projects: ProjectInfo[] = [
     techStack: "TypeScript, esbuild, unplugin, tsup, Vitest, changesets",
   },
   {
+    keyword: "버그 구간 녹화",
     title: "notwork(버그 구간 녹화 Chrome 확장)",
     urlList: [{"name": "Download", "href": "https://github.com/bamin0422/notwork-download"}],
     startDate: "2026.09",

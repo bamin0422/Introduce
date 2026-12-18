@@ -13,6 +13,7 @@ import Reveal from "@web/components/motion/Reveal";
 import TiltCard from "@web/components/motion/TiltCard";
 import DaouLogo from "@web/components/DaouLogo";
 import { Viz } from "@web/components/viz";
+import { Metrics } from "@web/components/ui/metrics";
 
 export interface Props {
   workInfo: WorkInfo;
@@ -45,7 +46,15 @@ export function WorkCard({ workInfo }: Props) {
           <TiltCard>
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">{detail.title}</CardTitle>
+              {detail.keyword ? (
+                <>
+                  <CardTitle className="text-xl font-bold tracking-tight">{detail.keyword}</CardTitle>
+                  <p className="text-[13px] text-muted-foreground">{detail.title}</p>
+                </>
+              ) : (
+                <CardTitle className="text-base">{detail.title}</CardTitle>
+              )}
+              <Metrics items={detail.metrics} />
             </CardHeader>
             <CardContent className="space-y-5">
               <div>

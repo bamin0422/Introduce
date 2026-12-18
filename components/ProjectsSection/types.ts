@@ -1,6 +1,10 @@
 import type { Visual } from "@web/components/viz";
 
+import type { Metric } from "@web/components/ui/metrics";
+
 export interface ProjectInfo {
+  keyword?: string;
+  metrics?: Metric[];
   title: string;
   urlList?: UrlInfo[];
   startDate: string;
