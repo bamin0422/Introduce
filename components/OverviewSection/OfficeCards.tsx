@@ -6,7 +6,7 @@ import { highlightCards } from "@web/data/office";
 /** Orca 봇 활용 AI Workflow 구성. 두 칸 카드, 좁은 화면에서는 한 칸으로 접힌다 */
 export default function OfficeCards() {
   return (
-    <div className="mt-10">
+    <div className="mb-10">
       <Reveal>
         <h3 className="text-xl font-bold tracking-tight">Orca 봇 활용 AI Workflow 구성 — 쿠리만쥬 오피스</h3>
       </Reveal>

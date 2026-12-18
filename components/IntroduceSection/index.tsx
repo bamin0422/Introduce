@@ -3,42 +3,42 @@ import { Card, CardContent, CardHeader, CardTitle } from "@web/components/ui/car
 import Reveal from "@web/components/motion/Reveal";
 import TiltCard from "@web/components/motion/TiltCard";
 
-const highlights = [
-  {
-    icon: "security",
-    title: "재현으로 원인 찾기",
-    description:
-      "보안 이슈 259건과 운영 로그 4xx 43,083건을 전부 들여다보고 위협 분석 보고서를 썼습니다. 140개사 장애와 하루 3,399건씩 뜨던 오류 화면도 Playwright로 재현하고 로그와 맞춰 보며 원인을 갈라냈습니다.",
-  },
-  {
-    icon: "automation",
-    title: "반복 업무 자동화",
-    description:
-      "Claude Code 스킬 28개를 만들었습니다. 퇴근 뒤 이슈를 처리하는 자동화는 지금까지 PR 11건을 올렸습니다. AI 코드리뷰 서버로 4~8시간 걸리던 리뷰 대기를 1~2분으로 줄였습니다.",
-  },
-  {
-    icon: "components",
-    title: "공통 컴포넌트 설계",
-    description:
-      "Radix UI 위에 Select, Dialog, DateField 같은 공통 컴포넌트를 올려 모노레포 공유 패키지로 관리합니다. Storybook stories는 코드 생성기로 찍어 냅니다.",
-  },
+type Axis = { icon: string; title: string; claim: string; items: string[] };
+
+const axes: Axis[] = [
   {
     icon: "layers",
-    title: "로직과 화면 분리",
-    description:
-      "안드로이드에서 ViewModel을 떼어 내던 습관을 웹에서도 유지합니다. 비즈니스 로직은 Jotai·TanStack Query와 커스텀 훅에 둡니다. 화면은 FSD 구조로 나눕니다.",
+    title: "프론트엔드 능력",
+    claim: "구조를 나누고 원인을 재현으로 확정해 고칩니다.",
+    items: [
+      "pnpm Workspace와 Turborepo 모노레포에서 가젯 40여 개를 독립 패키지로 나눠 바뀐 곳만 빌드되게 했습니다.",
+      "Radix UI 위에 Select, Dialog, DateField 같은 공통 컴포넌트를 올리고 Storybook stories는 코드 생성기로 만듭니다.",
+      "비즈니스 로직은 Jotai·TanStack Query와 커스텀 훅에 두고 화면은 FSD 구조로 나눕니다.",
+      "운영 이슈는 Playwright와 Chrome DevTools Protocol로 재현하고 Sentry와 Grafana Loki 로그를 맞춰 원인을 가립니다.",
+      "CSP, DOMPurify, 보안 헤더로 프론트의 방어선을 세웠습니다.",
+    ],
   },
   {
     icon: "multiplatform",
-    title: "웹 밖의 플랫폼",
-    description:
-      "Next.js SSR 서비스 말고도 Electron 데스크톱 앱, 모바일 WebView 브릿지, MCP 서버를 만들었습니다. 어느 플랫폼에서든 사용자가 같은 흐름으로 쓸 수 있게 맞췄습니다.",
+    title: "안드로이드 이해도",
+    claim: "앱 개발에서 시작해 웹과 앱이 만나는 곳을 압니다.",
+    items: [
+      "안드로이드 개발자로 입사해 삐약삐약 앱을 운영하고 2차 개발을 했습니다. Android·iOS 공통 로직은 KMM으로 모았습니다.",
+      "모바일 웹과 네이티브 화면을 WebBridge로 이었고 Enfax 앱에서는 WebView 캐시 문제를 풀었습니다.",
+      "구글플레이 트랙별 배포를 Jenkins로 자동화했습니다.",
+      "안드로이드에서 ViewModel을 떼어 내던 습관을 웹에서도 이어, 로직과 화면을 나눕니다.",
+    ],
   },
   {
-    icon: "admin",
-    title: "운영 도구",
-    description:
-      "관리자 설정 페이지 80여 개를 한 패턴으로 묶고 권한 관리와 로그 다운로드를 붙였습니다. 기획자용 디자인 MCP처럼 개발 밖의 직군이 바로 쓰는 도구도 만듭니다.",
+    icon: "automation",
+    title: "AI 활용 능력",
+    claim: "AI를 먼저 내 업무에 붙여 보고 팀의 도구로 남깁니다.",
+    items: [
+      "Claude Code 스킬 28개를 만들어 배포, 이슈 등록, PR, 보고 같은 반복 절차를 맡겼습니다.",
+      "AI 코드리뷰 서버를 구현해 리뷰 대기를 4~8시간에서 1~2분으로 줄였습니다.",
+      "Orca 봇 일곱으로 AI Workflow를 구성했습니다.",
+      "MCP 서버(기획자용 디자인 MCP, 사업자 조회 MCP)와 브라우저 자동화, 버그 구간 녹화 확장을 만들어 운영 이슈 파악에 씁니다.",
+    ],
   },
 ];
 
@@ -50,9 +50,9 @@ export default function IntroduceSection() {
         <h2 className="section-title">Skills</h2>
       </Reveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {highlights.map((item, i) => (
-          <Reveal key={item.title} delay={(i % 2) * 0.08}>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {axes.map((item, i) => (
+          <Reveal key={item.title} delay={i * 0.08}>
             <TiltCard className="h-full">
               <Card className="border-border/50 h-full">
                 <CardHeader className="pb-3">
@@ -64,14 +64,20 @@ export default function IntroduceSection() {
                     loading="lazy"
                     className="mb-3 h-14 w-14"
                   />
-                  <CardTitle className="text-base font-bold">
-                    {item.title}
-                  </CardTitle>
+                  <CardTitle className="text-base font-bold">{item.title}</CardTitle>
+                  <p className="text-[13px] text-muted-foreground">{item.claim}</p>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {item.description}
-                  </p>
+                  <ul className="space-y-2">
+                    {item.items.map((t) => (
+                      <li
+                        key={t}
+                        className="relative pl-4 text-[13px] leading-relaxed text-muted-foreground before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-muted-foreground/50"
+                      >
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
                 </CardContent>
               </Card>
             </TiltCard>

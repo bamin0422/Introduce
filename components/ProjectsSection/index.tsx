@@ -2,10 +2,14 @@ import ProjectCard from "./ProjectCard";
 import Reveal from "@web/components/motion/Reveal";
 import TiltCard from "@web/components/motion/TiltCard";
 import { ProjectInfo } from "./types";
+import { OFFICE_VIDEO_POSTER } from "@web/data/office";
 
 const projects: ProjectInfo[] = [
   {
     title: "쿠리만쥬 오피스 — Orca 위의 AI 봇 팀",
+    href: "/office",
+    image: OFFICE_VIDEO_POSTER,
+    imageAlt: "쿠리만쥬 오피스 소개 영상의 정지 화면",
     urlList: [{ name: "자세히 보기", href: "/office" }],
     startDate: "2026.12",
     endDate: "현재",
