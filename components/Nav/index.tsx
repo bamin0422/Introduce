@@ -4,10 +4,10 @@ import Link from "next/link";
 import { cn } from "@web/lib/utils";
 
 const SECTIONS: { id: string; label: string; desktopOnly?: boolean }[] = [
-  { id: "overview", label: "2026" },
-  { id: "skills", label: "Skills" },
+  { id: "summary", label: "About" },
   { id: "work", label: "Experience" },
   { id: "project", label: "Projects" },
+  { id: "skills", label: "Stack", desktopOnly: true },
   { id: "awards", label: "Awards", desktopOnly: true },
 ];
 

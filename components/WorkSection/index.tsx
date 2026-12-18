@@ -6,7 +6,7 @@ import { resumeData } from "@web/data/resume";
 
 const workCardList: WorkInfo[] = resumeData.experience.map((e) => {
   const [startDate, endDate] = e.period.split(" ~ ");
-  return { title: e.company, role: e.position, startDate, endDate, details: e.projects };
+  return { title: e.company, role: e.position, startDate, endDate, details: e.items };
 });
 
 export function WorkSection() {
@@ -34,8 +34,8 @@ export function WorkSection() {
           <div className="flex flex-col justify-center gap-3 p-6 md:p-8">
             <DaouLogo />
             <p className="text-sm leading-relaxed text-muted-foreground">
-              6년 만의 대규모 업데이트. 모노레포 아키텍처부터 대시보드 가젯·네비게이션까지
-              프론트엔드 핵심 축을 설계하고 v4.0.0 ~ v4.2.2를 릴리스했습니다.
+              6년 만의 대규모 업데이트. 모노레포 아키텍처부터 대시보드 가젯과 네비게이션까지
+              프론트엔드 핵심 축을 만들고 릴리스 41건을 맡았습니다.
             </p>
             <span className="text-sm font-semibold text-primary group-hover:underline">출시 안내 보기 →</span>
           </div>

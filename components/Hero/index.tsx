@@ -1,11 +1,12 @@
 import { ArrowDown, Download } from "lucide-react";
 import HeroDemo from "./HeroDemo";
+import { INTRO } from "@web/data/resume";
 
 /** 첫 화면. 글자는 JS 없이도 바로 보이게 정적으로 그리고, 오른쪽에는 코드로 그린 데모 UI를 둔다. */
 export default function Hero() {
   return (
     <section id="home" className="relative overflow-hidden" aria-label="소개">
-      <div className="mx-auto flex min-h-[100svh] max-w-5xl flex-col justify-center px-6 pb-16 pt-28 md:pt-20">
+      <div className="mx-auto flex md:min-h-[100svh] max-w-5xl flex-col justify-center px-6 pb-10 pt-24 md:pb-16 md:pt-20">
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
           <div>
             <div className="mb-6 inline-flex items-center gap-3 rounded-full bg-card py-1.5 pl-1.5 pr-4">
@@ -25,17 +26,19 @@ export default function Hero() {
             <h1 className="mt-2 text-[clamp(3rem,7vw,5.25rem)] font-extrabold leading-none tracking-[-0.04em] text-foreground">
               민대인
             </h1>
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
-              Learn Once, Write Anywhere를 모토로, 한 번 배운 기술을 여러 분야에 활용해 일을 자동화하고 사람들을 돕는 연결의 가치를 아는 개발자입니다.{" "}
-              <br className="hidden sm:block" />
-              안드로이드 개발자로 커리어를 시작해 지금은 그룹웨어 다우오피스의 프론트엔드를 개발하고 운영합니다.
-            </p>
+            <div className="mt-6 space-y-3 text-base leading-relaxed text-muted-foreground md:text-lg">
+              {INTRO.map((line, i) => (
+                <p key={line} className={i === 0 ? "font-semibold text-foreground" : undefined}>
+                  {line}
+                </p>
+              ))}
+            </div>
             <div className="mt-8 flex flex-wrap gap-2">
               <a
-                href="#work"
+                href="#summary"
                 className="rounded-xl bg-primary px-5 py-3 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-[#2272eb]"
               >
-                경력 보기
+                핵심 경력 보기
               </a>
               <a
                 href="#contact"
@@ -53,12 +56,14 @@ export default function Hero() {
               </a>
             </div>
           </div>
-          <HeroDemo />
+          <div className="hidden md:block">
+            <HeroDemo />
+          </div>
         </div>
 
         <a
           data-print-hide
-          href="#overview"
+          href="#summary"
           className="group mt-12 inline-flex w-fit items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-foreground"
         >
           <ArrowDown className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5 motion-safe:animate-bounce" />

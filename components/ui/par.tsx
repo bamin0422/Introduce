@@ -18,7 +18,7 @@ export function ParLabel({ kind }: { kind: keyof typeof LABEL }) {
 
 export function ParList({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-1.5">
+    <ul className="mt-1.5 space-y-1.5">
       {items.map((item, i) => (
         <li
           key={i}
