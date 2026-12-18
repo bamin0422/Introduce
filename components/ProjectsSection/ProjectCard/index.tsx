@@ -19,8 +19,13 @@ export interface Props {
 
 export function ProjectCard({ projectInfo }: Props) {
   return (
-    <Card className="flex flex-col h-full overflow-hidden">
-      {projectInfo.image && (
+    <Card className="relative flex flex-col h-full overflow-hidden">
+      {projectInfo.image && projectInfo.href && (
+        <div className="project-thumb">
+          <img src={projectInfo.image} alt={projectInfo.imageAlt ?? projectInfo.title} loading="lazy" />
+        </div>
+      )}
+      {projectInfo.image && !projectInfo.href && (
         <a
           href={projectInfo.urlList?.[0]?.href}
           target="_blank"
@@ -41,7 +46,15 @@ export function ProjectCard({ projectInfo }: Props) {
           {projectInfo.icon && (
             <img src={`/images/icons/${projectInfo.icon}.webp`} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0" />
           )}
-          <CardTitle className="flex-1 text-base leading-snug">{projectInfo.title}</CardTitle>
+          <CardTitle className="flex-1 text-base leading-snug">
+            {projectInfo.href ? (
+              <Link href={projectInfo.href} className="after:absolute after:inset-0 after:content-['']">
+                {projectInfo.title}
+              </Link>
+            ) : (
+              projectInfo.title
+            )}
+          </CardTitle>
           <span className="text-xs text-muted-foreground whitespace-nowrap ml-2">
             {projectInfo.startDate}
             {projectInfo.endDate !== projectInfo.startDate && ` — ${projectInfo.endDate}`}
@@ -77,7 +90,7 @@ export function ProjectCard({ projectInfo }: Props) {
         </div>
       </CardContent>
       {projectInfo.urlList && projectInfo.urlList.length > 0 && (
-        <CardFooter className="flex-wrap gap-2">
+        <CardFooter className="relative z-10 flex-wrap gap-2">
           {projectInfo.urlList.map((link) => (
             <Button key={link.name} variant="outline" size="sm" asChild>
               {link.href.startsWith("/") ? (

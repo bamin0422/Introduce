@@ -13,6 +13,8 @@ export interface ProjectInfo {
   icon?: string;
   /** 본문 아래 도표 */
   visuals?: Visual[];
+  /** 있으면 카드 전체가 이 사이트 안 경로로 이동한다 */
+  href?: string;
   image?: string;
   imageAlt?: string;
 }
