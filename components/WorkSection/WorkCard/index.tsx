@@ -7,13 +7,11 @@ import {
   CardTitle,
 } from "@web/components/ui/card";
 import { Badge } from "@web/components/ui/badge";
-import { ParLabel, ParList } from "@web/components/ui/par";
+import { ParList } from "@web/components/ui/par";
 import { WorkInfo } from "../types";
 import Reveal from "@web/components/motion/Reveal";
 import TiltCard from "@web/components/motion/TiltCard";
 import DaouLogo from "@web/components/DaouLogo";
-import { Viz } from "@web/components/viz";
-import { Metrics } from "@web/components/ui/metrics";
 
 export interface Props {
   workInfo: WorkInfo;
@@ -42,61 +40,42 @@ export function WorkCard({ workInfo }: Props) {
 
       <div className="timeline space-y-4">
         {workInfo.details.map((detail) => (
-          <Reveal key={detail.title} className="timeline-item">
-          <TiltCard>
-          <Card>
-            <CardHeader className="pb-3">
-              {detail.keyword ? (
-                <>
-                  <CardTitle className="text-xl font-bold tracking-tight">{detail.keyword}</CardTitle>
-                  <p className="text-[13px] text-muted-foreground">{detail.title}</p>
-                </>
-              ) : (
-                <CardTitle className="text-base">{detail.title}</CardTitle>
-              )}
-              <Metrics items={detail.metrics} />
-            </CardHeader>
-            <CardContent className="space-y-5">
-              <div>
-                <ParLabel kind="P" />
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {detail.problem}
-                </p>
-              </div>
-              <div>
-                <ParLabel kind="A" />
-                <ParList items={detail.actions} />
-              </div>
-              <div>
-                <ParLabel kind="R" />
-                <ParList items={detail.results} />
-              </div>
-              {detail.detailLink && (
-                <Link href={detail.detailLink.href} className="inline-block text-sm font-semibold text-primary hover:underline">
-                  {detail.detailLink.label} →
-                </Link>
-              )}
-              {detail.visuals && (
-                <div className="grid gap-3 md:grid-cols-2">
-                  {detail.visuals.map((v) => (
-                    <Viz key={v.title} v={v} className={detail.visuals!.length === 1 || v.kind === "flow" ? "md:col-span-2" : undefined} />
-                  ))}
-                </div>
-              )}
-            </CardContent>
-            <CardFooter className="flex-wrap gap-1.5">
-              {detail.techStack.split(", ").map((tech) => (
-                <Badge
-                  key={tech}
-                  variant="secondary"
-                  className="text-xs font-normal"
-                >
-                  {tech}
-                </Badge>
-              ))}
-            </CardFooter>
-          </Card>
-          </TiltCard>
+          <Reveal key={detail.id} className="timeline-item">
+            <div id={detail.id} className="scroll-mt-24">
+              <TiltCard>
+                <Card>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-xl font-bold tracking-tight">{detail.title}</CardTitle>
+                    <p className="text-[13px] text-muted-foreground">{detail.result}</p>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <ul className="space-y-2">
+                      {detail.bullets.map((b) => (
+                        <li
+                          key={b.text}
+                          className="relative pl-4 text-sm leading-relaxed text-muted-foreground before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-muted-foreground/50"
+                        >
+                          {b.text}
+                          {b.subs && <ParList items={b.subs} />}
+                        </li>
+                      ))}
+                    </ul>
+                    {detail.detailLink && (
+                      <Link href={detail.detailLink.href} className="inline-block text-sm font-semibold text-primary hover:underline">
+                        {detail.detailLink.label} →
+                      </Link>
+                    )}
+                  </CardContent>
+                  <CardFooter className="flex-wrap gap-1.5">
+                    {detail.stack.split(", ").map((tech) => (
+                      <Badge key={tech} variant="secondary" className="text-xs font-normal">
+                        {tech}
+                      </Badge>
+                    ))}
+                  </CardFooter>
+                </Card>
+              </TiltCard>
+            </div>
           </Reveal>
         ))}
       </div>
