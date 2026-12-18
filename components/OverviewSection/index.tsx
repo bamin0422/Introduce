@@ -9,6 +9,8 @@ import { Viz, type Visual } from "@web/components/viz";
 type Area = {
   icon: string;
   title: string;
+  headline: string;
+  metric: { value: string; label: string };
   claim: string;
   visual: Visual;
   facts: { label: string; value: string }[];
@@ -18,6 +20,8 @@ const AREAS: Area[] = [
   {
     icon: "layers",
     title: "성능",
+    headline: "리소스 크기 분해",
+    metric: { value: "6.35MB", label: "제거한 이중 로드" },
     claim: "\"느리다\"는 피드백을 번들과 리소스 크기 단위로 나눠 이중 로드부터 제거했습니다.",
     visual: {
       kind: "bars",
@@ -40,6 +44,8 @@ const AREAS: Area[] = [
   {
     icon: "security",
     title: "보안",
+    headline: "CVE 감시 리포트",
+    metric: { value: "259건", label: "대조한 보안 이슈" },
     claim: "CVE 감시 리포트를 구성해 새 취약점에 먼저 대응했습니다.",
     visual: {
       kind: "flow",
@@ -61,6 +67,8 @@ const AREAS: Area[] = [
   {
     icon: "multiplatform",
     title: "아키텍처",
+    headline: "모노레포 증분 빌드",
+    metric: { value: "40여 개", label: "독립 패키지로 분리한 가젯" },
     claim: "pnpm Workspace와 Turborepo로 바뀐 곳만 빌드되게 했습니다.",
     visual: {
       kind: "flow",
@@ -83,6 +91,8 @@ const AREAS: Area[] = [
   {
     icon: "automation",
     title: "개발 생산성",
+    headline: "AI 코드 리뷰",
+    metric: { value: "1~2분", label: "PR 리뷰 응답 시간" },
     claim: "AI 코드리뷰 서버를 구현해 리뷰 대기 시간을 줄였습니다.",
     visual: {
       kind: "compare",
@@ -101,6 +111,8 @@ const AREAS: Area[] = [
   {
     icon: "admin",
     title: "운영",
+    headline: "재현 기반 원인 분석",
+    metric: { value: "54곳", label: "먼저 확인한 위험 고객사" },
     claim: "재현으로 원인을 찾았고 고객사 단위로 위험한 곳부터 봤습니다.",
     visual: {
       kind: "flow",
@@ -134,11 +146,16 @@ export default function OverviewSection() {
         {AREAS.map((a, i) => (
           <Reveal key={a.title} className={`h-full${i === AREAS.length - 1 && AREAS.length % 2 === 1 ? " md:col-span-2" : ""}`}>
             <article className="glass flex h-full flex-col rounded-[var(--radius)] p-6">
-              <header className="mb-4 flex items-center gap-3">
+              <header className="mb-4 flex items-start gap-3">
                 <img src={`/images/icons/${a.icon}.webp`} alt="" width={44} height={44} loading="lazy" className="h-11 w-11" />
-                <div>
-                  <h3 className="text-[17px] font-bold tracking-tight text-foreground">{a.title}</h3>
-                  <p className="text-[13px] text-muted-foreground">{a.claim}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold text-muted-foreground">{a.title}</p>
+                  <h3 className="text-xl font-bold tracking-tight text-foreground">{a.headline}</h3>
+                  <p className="mt-1 text-[13px] text-muted-foreground">{a.claim}</p>
+                </div>
+                <div className="shrink-0 text-right">
+                  <p className="text-2xl font-extrabold leading-none tracking-tight text-primary">{a.metric.value}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{a.metric.label}</p>
                 </div>
               </header>
               <Viz v={a.visual} />

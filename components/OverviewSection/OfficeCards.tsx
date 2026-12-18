@@ -9,7 +9,8 @@ export default function OfficeCards() {
   return (
     <Reveal className="mb-4">
       <article className="glass rounded-[var(--radius)] p-6">
-        <h3 className="text-[17px] font-bold tracking-tight">{card.title}</h3>
+        <p className="text-xs font-semibold text-muted-foreground">{card.title}</p>
+        <h3 className="text-xl font-bold tracking-tight">Orca 업무 봇 팀</h3>
         <p className="mt-1 text-[13px] text-muted-foreground">{card.claim}</p>
         <div className="mt-4">
           <SkillFlow variant={card.flow.variant} steps={card.flow.steps} label={card.flow.label} />
@@ -25,7 +26,7 @@ export default function OfficeCards() {
           ))}
         </ul>
         <Link href="/office" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
-          자세히 보기 →
+          Workflow 전체 보기 →
         </Link>
       </article>
     </Reveal>

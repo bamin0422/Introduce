@@ -1,13 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { cn } from "@web/lib/utils";
 
-const SECTIONS = [
+const SECTIONS: { id: string; label: string; desktopOnly?: boolean }[] = [
   { id: "overview", label: "2026" },
   { id: "skills", label: "Skills" },
   { id: "work", label: "Experience" },
   { id: "project", label: "Projects" },
-  { id: "awards", label: "Awards" },
+  { id: "awards", label: "Awards", desktopOnly: true },
 ];
 
 /** 항상 보이는 상단 메뉴. 현재 보고 있는 섹션만 진하게 표시한다 */
@@ -44,11 +45,11 @@ export default function Nav() {
         </a>
         <ul className="flex min-w-0 flex-1 justify-end gap-0 text-[13px] sm:justify-start sm:gap-2 sm:text-[15px]">
           {SECTIONS.map((s) => (
-            <li key={s.id} className="shrink-0">
+            <li key={s.id} className={cn("shrink-0", s.desktopOnly && "hidden sm:block")}>
               <a
                 href={`#${s.id}`}
                 className={cn(
-                  "rounded-lg px-1.5 py-2 transition-colors hover:bg-muted sm:px-2.5",
+                  "rounded-lg px-1 py-2 transition-colors hover:bg-muted sm:px-2.5",
                   active === s.id ? "font-semibold text-foreground" : "text-muted-foreground"
                 )}
               >
@@ -56,6 +57,11 @@ export default function Nav() {
               </a>
             </li>
           ))}
+          <li className="shrink-0">
+            <Link href="/office" className="rounded-lg px-1 py-2 font-semibold text-primary transition-colors hover:bg-muted sm:px-2.5">
+              Office
+            </Link>
+          </li>
         </ul>
         <a
           href="#contact"
