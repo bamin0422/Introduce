@@ -112,7 +112,7 @@ export const resumeData: ResumeData = {
           problem: "의존성 점검, 리오픈 이슈 처리, 검증 완료 전환처럼 담당이 다른 반복 업무가 있었습니다.",
           actions: [
             "Orca 위에 개발자, 테스터, 보안 담당, 집배원, 사서, 관리인, 기획자 역할의 봇 일곱을 두고 그룹 대화방에서 서로 일을 넘기게 했습니다. 봇마다 일하는 방식과 기억, 산출물을 폴더 하나에 두고 정해진 시각에 자동으로 깨웁니다.",
-            "공용 설정은 관리인 봇만 고치고 남의 몫인 일은 맥락과 근거를 적어 넘깁니다. 외부로 나가는 것은 승인 뒤에만 보냅니다.",
+            "공용 설정은 관리인 봇만 고칩니다. 남의 몫인 일은 맥락과 근거를 적어 넘깁니다. 외부로 나가는 것은 승인 뒤에만 보냅니다.",
           ],
           results: ["2026년 12월에 일곱 역할을 확정했습니다."],
           techStack: "Orca, Claude Code",
@@ -174,7 +174,7 @@ export const resumeData: ResumeData = {
           ],
           results: [
             "서비스를 패키지 단위로 나누자 바뀐 곳만 빌드하고 검증하게 됐습니다.",
-            "성능과 안정적인 운영도 함께 챙겼습니다. 모든 화면에 실리던 이중 로드 6.35MB를 걷어냈고 리소스에 revision 버전을 붙이고 Nginx Cache-Control을 정리해 배포 뒤 구버전이 남는 문제를 없앴습니다.",
+            "성능과 안정적인 운영도 함께 챙겼습니다. 모든 화면에 실리던 이중 로드 6.35MB를 제거했습니다. 리소스에 revision 버전을 붙이고 Nginx Cache-Control을 정리해 배포할 때 캐시가 무효화되게 했습니다. 배포 뒤 구버전이 남는 문제도 사라졌습니다.",
             "새 설정 페이지를 만들면 권한 처리도 공통 패턴으로 함께 들어갑니다. 개발과 검증도 가젯 단위로 합니다.",
             "6년 만의 대규모 업데이트인 다우오피스 4.0의 릴리스 버전 작업도 맡아 4.0.3부터 4.5.6.2까지 41건을 처리했습니다.",
           ],
@@ -187,7 +187,7 @@ export const resumeData: ResumeData = {
           actions: [
             "빈 화면 판정이 깨지는 경로는 세 가지였습니다. 판정을 더 정교하게 고치기보다 자동 이동 경로 자체를 없애는 쪽으로 설계를 바꿨습니다.",
             "Playwright로 세션 응답 변조·청크 차단을 재현해 운영 로그와 맞춰 보며 겹쳐 있던 장애 원인을 하나씩 분리했습니다.",
-            "브라우저 자동화 도구 ego lite와 버그 구간의 요청·응답·콘솔을 녹화하는 확장 notwork를 AI와 함께 써서 운영 이슈의 원인을 더 빠르게 파악하고 해결합니다.",
+            "브라우저 자동화 도구 ego lite와 버그 구간의 요청과 응답, 콘솔 출력을 녹화하는 확장 notwork를 AI와 함께 써서 운영 이슈의 원인을 더 빠르게 파악하고 해결합니다.",
           ],
           results: [
             "핫픽스를 반영한 뒤 실앱 체크리스트 18건이 모두 통과했습니다.",
@@ -371,16 +371,16 @@ export const resumeData: ResumeData = {
       ],
     },
     {
-      title: "OTPBar — 메뉴바 일회용 코드 앱과 CLI",
+      title: "OTPBar(메뉴바 일회용 코드 앱과 CLI)",
       period: "2026.09",
-      problem: "일회용 로그인 코드를 메뉴바나 트레이에서 바로 쓰고, 자동화 도구가 로그인 폼을 채울 때도 쓸 수 있는 도구를 만들었습니다.",
+      problem: "일회용 로그인 코드를 메뉴바나 트레이에서 바로 쓰고 자동화 도구가 로그인 폼을 채울 때도 쓸 수 있는 도구를 만들었습니다.",
       actions: ["Google Authenticator 내보내기 QR을 가져와 계정별 코드를 macOS 메뉴바와 Windows 트레이에서 보여 줍니다.", "1.x는 비밀키를 운영체제 키체인에 두어 같은 사용자 권한의 프로그램이 읽을 수 있었습니다. 2.0에서 Rust와 Tauri 2로 다시 작성하면서 Argon2id와 XChaCha20-Poly1305로 봉인한 금고에 보관하게 했습니다."],
       results: ["CLI는 비밀키를 받지 않고 앱이 계산한 6자리 코드만 돌려받습니다."],
       techStack: "Rust, Tauri 2, Argon2id, XChaCha20-Poly1305, Homebrew",
       links: [{"name": "GitHub", "url": "https://github.com/bamin0422/otpbar"}],
     },
     {
-      title: "critical-inline — 번들러 중립 critical script 인라인",
+      title: "critical-inline(번들러 중립 critical script 인라인)",
       period: "2026.08",
       problem: "API 프리페치나 웹뷰 브릿지 초기화처럼 메인 번들보다 먼저 실행해야 하는 코드를 TypeScript로 쓸 수 있게 하려고 만들었습니다.",
       actions: ["작성한 코드를 빌드할 때 esbuild로 컴파일해 HTML head의 인라인 script로 넣습니다.", "우아한형제들의 Vite 전용 플러그인 아이디어를 Vite, webpack, Rollup, esbuild, Rspack, Next.js에서 함께 쓸 수 있게 넓혔습니다."],
@@ -389,7 +389,7 @@ export const resumeData: ResumeData = {
       links: [{"name": "GitHub", "url": "https://github.com/bamin0422/critical-inline"}],
     },
     {
-      title: "notwork — 버그 구간 녹화 Chrome 확장",
+      title: "notwork(버그 구간 녹화 Chrome 확장)",
       period: "2026.09",
       problem: "버그가 난 구간의 네트워크 요청과 응답 본문, 콘솔 출력을 통째로 증거로 남기려고 만들었습니다.",
       actions: ["같은 시간축에 기록한 자료를 zip 하나로 내려받게 했습니다.", "쿠키와 토큰은 마스킹한 뒤 가린 값이 남았는지 다시 검사하고서 zip을 만듭니다."],

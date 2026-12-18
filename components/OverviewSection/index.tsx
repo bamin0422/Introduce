@@ -18,7 +18,7 @@ const AREAS: Area[] = [
   {
     icon: "layers",
     title: "성능",
-    claim: "\"느리다\"는 피드백을 리소스 크기 단위로 나눠 이중 로드부터 걷어냈습니다.",
+    claim: "\"느리다\"는 피드백을 번들과 리소스 크기 단위로 나눠 이중 로드부터 제거했습니다.",
     visual: {
       kind: "bars",
       title: "모든 화면에 실리던 리소스",
@@ -33,8 +33,8 @@ const AREAS: Area[] = [
     facts: [
       { label: "이중 로드", value: "통합설정 iframe, 열지 않은 다이얼로그 청크 등 6.35MB 제거" },
       { label: "남은 리소스", value: "크기순 개선 목록으로 정리" },
-      { label: "배포 뒤 남는 구버전", value: "revision 버전과 Nginx Cache-Control 정리로 해결" },
-      { label: "메모리 누수", value: "10회 왕복 측정, 누수 없음" },
+      { label: "배포 뒤 남는 구버전", value: "revision 버전과 Nginx Cache-Control 정리로 캐시 무효화" },
+      { label: "메모리 누수", value: "10회 왕복 측정에서 누수가 없었습니다" },
     ],
   },
   {
@@ -91,7 +91,7 @@ const AREAS: Area[] = [
       after: { value: "1~2분", label: "AI 리뷰 서버" },
     },
     facts: [
-      { label: "서버", value: "NestJS, Bitbucket 웹훅으로 PR을 받음" },
+      { label: "서버", value: "NestJS 서버가 Bitbucket 웹훅으로 PR을 받습니다" },
       { label: "리뷰", value: "Claude Code CLI가 인라인 댓글로 남김, 두 번 실패하면 Ollama로 대체" },
       { label: "영향도 점수", value: "7가지 기준 100점, 70점 이상이면 NEEDS_WORK" },
       { label: "퇴근 뒤 무인 처리 PR", value: "11건" },
@@ -101,7 +101,7 @@ const AREAS: Area[] = [
   {
     icon: "admin",
     title: "운영",
-    claim: "재현으로 원인을 찾고, 고객사 단위로 위험한 곳부터 봤습니다.",
+    claim: "재현으로 원인을 찾았고 고객사 단위로 위험한 곳부터 봤습니다.",
     visual: {
       kind: "flow",
       title: "이슈에서 위험 고객사를 찾는 과정",
@@ -113,11 +113,11 @@ const AREAS: Area[] = [
       ],
     },
     facts: [
-      { label: "원인 찾기", value: "재현으로 확인한 뒤 고침. 오류 화면 하루 3,399건, 140개사 353명 장애의 원인을 분리" },
+      { label: "원인 찾기", value: "재현으로 확인한 뒤에 고쳤습니다. 오류 화면 하루 3,399건과 140개사 353명 장애의 원인을 분리했습니다" },
       { label: "위험한 곳부터", value: "이슈를 고객사 단위로 모아 위험 54곳을 먼저 확인" },
       { label: "리오픈", value: "수정이 머지됐는지와 배포 번들에 들어갔는지부터 확인" },
-      { label: "결함 판정", value: "웹메일 결함 44건, 결함 아님 10건 중 5건이 실제 결함" },
-      { label: "되살린 테스트", value: "메일 목록 테스트 126개" },
+      { label: "결함 판정", value: "웹메일 결함 44건, 결함 아님으로 제외된 10건 중 5건이 실제 결함이었습니다" },
+      { label: "되살린 회귀 테스트", value: "메일 목록 테스트 126개" },
     ],
   },
 ];

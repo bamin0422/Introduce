@@ -7,17 +7,21 @@ const WAYS = [
   {
     icon: "security",
     title: "실측으로 끝까지 팝니다",
-    facts: ["140개사 장애를 재현으로 원인 분리", "보안 이슈 259건 전수조사"],
+    facts: [
+      "ego lite와 Playwright 같은 E2E 테스트 도구로 140개사 장애를 재현해 원인을 분리했습니다.",
+      "Jest, Vitest 같은 테스트 코드로 고친 결과를 검증하고 회귀 테스트 126개를 되살렸습니다.",
+      "보안 이슈 259건을 전수조사했습니다.",
+    ],
   },
   {
     icon: "components",
     title: "고친 것을 쌓이는 속도로 바꿉니다",
-    facts: ["설정 페이지 80여 개를 공통 패턴으로", "스킬을 설치 패키지로 묶어 사내 공유"],
+    facts: ["설정 페이지 80여 개를 공통 패턴으로 묶었습니다.", "스킬을 설치 패키지로 묶어 사내에 공유했습니다."],
   },
   {
     icon: "automation",
     title: "AI를 먼저 일에 붙여 봅니다",
-    facts: ["AI 리뷰 대기 4~8시간에서 1~2분", "판정은 코드가 하고 승인은 사람이 함"],
+    facts: ["AI 리뷰로 대기 시간을 4~8시간에서 1~2분으로 줄였습니다.", "판정은 코드가 내립니다. 승인은 사람이 합니다."],
   },
 ];
 
@@ -27,6 +31,9 @@ export default function AboutMeSection() {
     <section id="about" className="scroll-mt-24">
       <Reveal>
         <h2 className="section-title">About me</h2>
+        <p className="mb-3 text-sm text-muted-foreground md:text-base">
+          기술을 서로 잇는 연결의 가치를 가장 중요하게 여깁니다. 저는 이런 개발자입니다.
+        </p>
         <p className="mb-8 max-w-3xl text-xl font-bold leading-relaxed tracking-tight text-foreground md:text-2xl">
           {DEFINITION}
         </p>

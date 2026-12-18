@@ -13,8 +13,8 @@ const axes: Axis[] = [
     items: [
       "pnpm Workspace와 Turborepo 모노레포에서 가젯 40여 개를 독립 패키지로 나눠 바뀐 곳만 빌드되게 했습니다.",
       "Radix UI 위에 Select, Dialog, DateField 같은 공통 컴포넌트를 올리고 Storybook stories는 코드 생성기로 만듭니다.",
-      "비즈니스 로직은 Jotai·TanStack Query와 커스텀 훅에 두고 화면은 FSD 구조로 나눕니다.",
-      "운영 이슈는 Playwright와 Chrome DevTools Protocol로 재현하고 Sentry와 Grafana Loki 로그를 맞춰 원인을 가립니다.",
+      "서버 상태는 TanStack Query로 관리합니다. 클라이언트 상태는 Jotai로 관리하고 비즈니스 로직은 커스텀 훅에 둡니다. 화면은 FSD 구조로 나눕니다.",
+      "Sentry와 Grafana Loki로 운영 관측성을 갖춥니다. 운영 이슈는 Playwright와 Chrome DevTools Protocol로 재현해 원인을 가립니다.",
       "CSP, DOMPurify, 보안 헤더로 프론트의 방어선을 세웠습니다.",
     ],
   },

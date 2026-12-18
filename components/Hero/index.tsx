@@ -26,9 +26,9 @@ export default function Hero() {
               민대인
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
-              안드로이드 개발자로 커리어를 시작해 지금은 그룹웨어 다우오피스의 프론트엔드를 개발하고 운영합니다.{" "}
+              Learn Once, Write Anywhere를 모토로, 한 번 배운 기술을 여러 분야에 활용해 일을 자동화하고 사람들을 돕는 연결의 가치를 아는 개발자입니다.{" "}
               <br className="hidden sm:block" />
-              안드로이드에서 익힌 것을 웹과 데스크톱 앱, MCP 서버, AI 도구로 이어 왔습니다.
+              안드로이드 개발자로 커리어를 시작해 지금은 그룹웨어 다우오피스의 프론트엔드를 개발하고 운영합니다.
             </p>
             <div className="mt-8 flex flex-wrap gap-2">
               <a
