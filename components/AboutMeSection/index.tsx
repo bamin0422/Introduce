@@ -12,6 +12,7 @@ export default function AboutMeSection() {
         <h2 className="section-title">About me</h2>
         <div className="mb-8 max-w-3xl">
           <p className="text-xl font-bold leading-relaxed tracking-tight text-foreground md:text-2xl">{INTRO[2]}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{INTRO[3]}</p>
         </div>
       </Reveal>
       <Reveal>
