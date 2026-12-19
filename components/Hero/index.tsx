@@ -17,7 +17,7 @@ export default function Hero() {
                 height={36}
                 className="h-9 w-9 rounded-full bg-white object-cover object-top"
               />
-              <span className="text-[13px] font-semibold text-foreground">다우기술 · Frontend Developer · 4년차</span>
+              <span className="text-[13px] font-semibold text-foreground">Frontend Developer · 4년차</span>
             </div>
 
             <p className="text-[clamp(1.25rem,2.6vw,1.75rem)] font-bold tracking-tight text-primary">

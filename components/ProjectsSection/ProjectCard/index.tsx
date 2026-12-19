@@ -6,7 +6,7 @@ import {
   CardTitle,
 } from "@web/components/ui/card";
 import { Badge } from "@web/components/ui/badge";
-import { ParLabel, ParList } from "@web/components/ui/par";
+import { ParList } from "@web/components/ui/par";
 import { Viz } from "@web/components/viz";
 import { Metrics } from "@web/components/ui/metrics";
 import { Button } from "@web/components/ui/button";
@@ -59,28 +59,15 @@ export function ProjectCard({ projectInfo }: Props) {
             </CardTitle>
             {projectInfo.keyword && <p className="mt-0.5 text-[13px] text-muted-foreground">{projectInfo.title}</p>}
           </div>
-          <span className="text-xs text-muted-foreground whitespace-nowrap ml-2">
-            {projectInfo.startDate}
-            {projectInfo.endDate !== projectInfo.startDate && ` — ${projectInfo.endDate}`}
-          </span>
+          {projectInfo.period && (
+            <span className="text-xs text-muted-foreground whitespace-nowrap ml-2">{projectInfo.period}</span>
+          )}
         </div>
         <Metrics items={projectInfo.metrics} />
       </CardHeader>
       <CardContent className="flex-1 space-y-5">
-        <div>
-          <ParLabel kind="P" />
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            {projectInfo.problem}
-          </p>
-        </div>
-        <div>
-          <ParLabel kind="A" />
-          <ParList items={projectInfo.actions} />
-        </div>
-        <div>
-          <ParLabel kind="R" />
-          <ParList items={projectInfo.results} />
-        </div>
+        <p className="text-sm leading-relaxed text-muted-foreground">{projectInfo.summary}</p>
+        <ParList items={projectInfo.points} />
         {projectInfo.visuals?.map((v) => <Viz key={v.title} v={v} />)}
         <div className="flex flex-wrap gap-1.5 pt-1">
           {projectInfo.techStack.split(", ").map((tech) => (
