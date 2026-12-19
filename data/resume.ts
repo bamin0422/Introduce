@@ -73,11 +73,11 @@ export const INTRO = [
 export const HOW_I_WORK: { label: string; text: string }[] = [
   {
     label: "재현부터 만듭니다",
-    text: "원인을 모르는 장애는 추측으로 고치기 전에 재현할 방법부터 만듭니다. 오류 화면은 Playwright로 세션 응답을 바꿔서, 첨부 드롭은 실제 Chrome 드래그 로그로, CSP 영향은 CDP로 응답 헤더를 주입해 배포 전에 재현했습니다.",
+    text: "원인을 모르는 장애는 추측으로 고치기 전에 재현할 방법부터 만듭니다. 오류 화면은 Playwright로 세션 응답을 바꿔서, CSP 영향은 Chrome DevTools Protocol로 응답 헤더를 주입해 배포 전에 재현했습니다.",
   },
   {
     label: "측정으로 가설을 가릅니다",
-    text: "느리다는 피드백은 홈과 메일함을 10회 오가며 힙을 재서 누수가 아님을 확인한 뒤 공통 리소스를 줄 단위로 봤습니다. 두 번 불러오던 6.35MB도 이렇게 찾았습니다.",
+    text: "느리다는 피드백은 홈과 메일함을 10회 오가며 힙 스냅샷을 비교해 누수가 아님을 확인한 뒤 공통 리소스를 줄 단위로 봤습니다. 두 번 불러오던 6.35MB도 이렇게 찾았습니다.",
   },
   {
     label: "배운 개념을 옮깁니다",
@@ -108,9 +108,9 @@ export const summaryCards: SummaryCard[] = [
   {
     id: "daouoffice",
     title: "다우오피스 3.0 → 4.0 프론트엔드 구축 및 운영",
-    stack: "Next.js, TypeScript, Jotai, TanStack Query, Turborepo, Playwright, Grafana",
+    stack: "Next.js, TypeScript, Jotai, TanStack Query, pnpm Workspace, Turborepo, Playwright, Grafana",
     result:
-      "Backbone 레거시 번들 233개를 모노레포로 단계 이관, 릴리스 41건, 담당 이슈 1,545건 중 1,497건 종결, 고객사 하루 3,399건 뜨던 오류 화면 제거, 웹메일 React 전환 결함 44건 처리",
+      "Backbone.js 레거시 번들 233개를 React 모노레포로 단계적으로 이관하고 릴리스 41건과 담당 이슈 1,545건 중 1,497건을 처리했습니다. 고객사 하루 3,399건 뜨던 오류 화면도 없앴습니다.",
     href: "#daouoffice",
   },
   {
@@ -131,22 +131,22 @@ export const summaryCards: SummaryCard[] = [
   {
     id: "cve",
     title: "취약점 감시와 AI 코드리뷰",
-    stack: "NestJS, Claude Code CLI, CVE JSON 5, pnpm, Dependency-Track",
-    result: "설치 구성요소 2,000개 가까이를 매일 새 CVE와 대조해 메일로 알립니다. Bitbucket 웹훅으로 받은 PR에는 AI가 인라인 댓글을 답니다. AI 리뷰 서버는 전사에서 쓰입니다.",
+    stack: "NestJS, Claude Code, CSP, CVE JSON 5, Dependency-Track",
+    result: "AI PR 리뷰 서버를 전사에 퍼뜨리고 설치 구성요소 2,000개 가까이를 매일 새 CVE와 대조하는 감시 메일을 만들었습니다.",
     href: "#cve",
   },
   {
     id: "notwork",
     title: "QC와 고객지원을 위한 버그 구간 녹화 Chrome 확장",
     stack: "WXT, Manifest V3, Chrome DevTools Protocol",
-    result: "고객 환경의 요청, 응답, 콘솔을 zip 하나로 남기는 원격 대응 도구. Chrome 웹 스토어에 공개했습니다.",
+    result: "고객 환경의 네트워크 요청과 콘솔 로그를 HAR와 zip 하나로 남기는 원격 대응 도구를 Chrome 웹 스토어에 공개했습니다.",
     href: "#project",
   },
   {
     id: "android-summary",
     title: "삐약삐약 안드로이드 앱 운영과 2차 개발",
     stack: "Kotlin, KMM, WebView, Jenkins",
-    result: "1.0.0.0부터 1.0.2.4까지 운영, 구글플레이 배포 자동화",
+    result: "1.0.0.0부터 1.0.2.4까지 운영하고 구글플레이 배포를 자동화했습니다.",
     href: "#android",
   },
 ];
@@ -210,8 +210,8 @@ export const experience: Experience[] = [
           {
             text: "새 취약점은 매일 공개되는데 프론트엔드 저장소에는 구성요소가 2,000개 가까이 설치돼 있어 사람이 일일이 확인하기 어려웠습니다. 우리 서비스에 해당하는 취약점만 골라 파트에 메일로 알리는 시스템을 설계했습니다. (2026.11~)",
             subs: [
-              "매일 cve.org의 변경분을 받아 pnpm 잠금 파일의 설치 버전과 대조합니다. 결과는 영향 있음, 확인 필요, 범위 밖으로 나눕니다. 이름만 같은 다른 생태계의 제품은 걸러 냅니다.",
-              "의존성 목록을 외부 조회 서비스로 보내지 않도록 변경분을 내려받아 사내에서 대조합니다. 하루를 건너뛰어도 마지막으로 확인한 시점부터 이어받습니다.",
+              "매일 cve.org의 CVE JSON 5 변경분을 받아 pnpm 잠금 파일의 설치 버전과 대조합니다. 결과는 영향 있음, 확인 필요, 범위 밖으로 나눕니다. 이름만 같은 다른 생태계의 제품은 걸러 냅니다.",
+              "의존성 목록을 외부 조회 서비스로 보내지 않도록 CVE 변경분을 내려받아 사내에서 버전을 대조합니다. 하루를 건너뛰어도 마지막으로 확인한 시점부터 이어받습니다.",
               "CVSS 7.0 이상은 Claude가 읽기 전용으로 소스를 확인해 실제 사용 여부와 근거를 적습니다. 영향 판정은 버전 대조 결과만 따릅니다.",
               "처음에는 15건을 한 번에 맡겨 25분 제한을 넘겼습니다. 구성요소별로 나눠 병렬로 실행하자 40초 안팎으로 줄었습니다.",
               "파트원은 메일에서 새로 해당하는 취약점과 사용 여부, 올려야 할 버전을 확인합니다. 이미 알린 취약점은 판정이 더 심각해졌을 때만 다시 알립니다.",
@@ -220,8 +220,8 @@ export const experience: Experience[] = [
           {
             text: "감시에 앞서 보안 이슈 259건을 소스와 대조하고 4xx 응답 43,083건을 전수조사해 우선순위 근거를 만들었습니다.",
             subs: [
-              "4xx의 80.5%가 스캐너의 404임을 밝혀 실제 계정 탈취 시도와 구분했습니다. 조직은 이 보고서로 보안 작업 순서를 정했습니다.",
-              "CSP Report-Only, nosniff, 리다이렉트 검증을 도입했습니다. CSP 영향은 배포 전에 Chrome DevTools Protocol로 응답 헤더를 주입해 확인했습니다. 이 방법은 팀 절차로 남겼습니다.",
+              "4xx의 80.5%가 취약점 스캐너의 404임을 밝혀 실제 계정 탈취 시도와 구분했습니다. 조직은 이 보고서로 보안 작업 순서를 정했습니다.",
+              "CSP Report-Only, X-Content-Type-Options: nosniff, 오픈 리다이렉트 검증을 도입했습니다. CSP 영향은 배포 전에 Chrome DevTools Protocol로 응답 헤더를 주입해 확인했습니다. 이 방법은 팀 절차로 남겼습니다.",
               "민감정보를 콘솔에 찍던 67개 파일은 하나씩 고치지 않고 빌드 단계에서 일괄 제거해 레거시 번들 233개에 적용했습니다.",
             ],
           },
@@ -233,12 +233,12 @@ export const experience: Experience[] = [
         stack: "NestJS, TypeScript, Claude Code CLI, Ollama, PostgreSQL, React 19, TanStack Query",
         result: "사내망 Bitbucket Server 9에 붙인 AI PR 리뷰 서버, 전사에서 사용",
         bullets: [
-          { text: "사내망 설치형 Bitbucket Server 9을 쓰고 있어 CodeRabbit 같은 외부 도구를 붙일 수 없었습니다. 10년 넘게 쌓인 서비스를 급히 이관한 뒤 결함 이슈가 수천 건 쌓였습니다. 리뷰 없이 승인만 누르고 머지되는 PR이 생겼습니다." },
+          { text: "사내망에 설치한 Bitbucket Server 9을 쓰고 있어 CodeRabbit이나 Dependabot 같은 외부 SaaS를 연동할 수 없었습니다. 그래서 필요한 도구를 사내망 안에서 직접 만들었습니다. 10년 넘게 쌓인 서비스를 급히 이관한 뒤 결함 이슈가 수천 건 쌓였습니다. 리뷰 없이 승인만 누르고 머지되는 PR이 생겼습니다." },
           {
             text: "리뷰 서버를 직접 구현했습니다.",
             subs: [
-              "Bitbucket Server 9 웹훅으로 PR 이벤트를 받는 NestJS 서버입니다. Claude Code CLI가 프로젝트 컨벤션 문서와 같은 저장소의 과거 리뷰를 참고해 인라인 댓글을 남깁니다.",
-              "변경 규모, 핵심 경로, 테스트 부재 등 7가지 위험 기준으로 영향도를 100점 만점으로 계산하고 기준(기본 70점) 이상이면 NEEDS_WORK로 표시합니다.",
+              "Bitbucket 웹훅으로 PR 이벤트를 받는 NestJS 서버입니다. Claude Code CLI가 팀 컨벤션 문서와 같은 저장소의 과거 리뷰를 참고해 인라인 코멘트를 남깁니다.",
+              "변경 규모, 핵심 경로, 테스트 부재 등 7가지 기준으로 위험한 PR을 가려 영향도를 100점 만점으로 계산하고 기준(기본 70점) 이상이면 NEEDS_WORK로 표시합니다.",
               "Claude 호출이 두 번 실패하면 Ollama 모델이 대신 리뷰합니다.",
             ],
           },
@@ -249,23 +249,23 @@ export const experience: Experience[] = [
         id: "daouoffice",
         title: "다우오피스 4.0 프론트엔드 아키텍처와 대시보드",
         stack: "Next.js(App Router), TypeScript, Jotai, TanStack Query, Turborepo, Storybook, ECharts",
-        result: "Backbone 레거시 번들 233개를 React 모노레포로 단계 이관, 릴리스 41건, 담당 이슈 1,545건 중 1,497건 종결",
+        result: "Backbone.js 레거시 번들 233개를 React 모노레포로 단계적으로 이관하고 릴리스 41건과 담당 이슈 1,545건 중 1,497건을 처리했습니다.",
         bullets: [
           {
-            text: "Backbone 기반 3.0에서 React 모노레포 4.0으로 옮기며 여러 서비스를 스크립트로 불러오는 구조가 됐습니다.",
+            text: "Backbone.js 기반 3.0에서 React 모노레포 4.0으로 옮기며 여러 서비스를 스크립트로 불러오는 구조가 됐습니다.",
             subs: [
               "3.0은 레거시 번들이 233개였습니다. 어드민 설정 페이지 80여 개와 대시보드 가젯이 번들 하나에 얽혀 의존성 충돌이 잦았습니다. 빌드도 오래 걸렸습니다. 권한을 페이지마다 따로 관리해 새 메뉴를 추가할 때마다 처리가 누락됐습니다.",
-              "전부 새로 쓰기는 어려워 기존 화면을 유지하면서 단계적으로 옮겼습니다. pnpm Workspace와 Turborepo로 모노레포를 구성하고 가젯 40여 개를 각각 독립 패키지로 분리했습니다. 설정 페이지의 레이아웃, 훅, 권한 처리는 한 패턴으로 통일했습니다.",
-              "수정한 패키지만 다시 빌드하고 가젯 단위로 개발하고 검증합니다. 새 설정 페이지를 만들면 권한 처리가 함께 붙습니다.",
+              "전부 새로 쓰기는 어려워 기존 화면을 유지하면서 단계적으로 옮겼습니다. pnpm Workspace와 Turborepo로 모노레포를 구성하고 가젯 40여 개를 각각 독립 패키지로 분리해 변경된 패키지만 다시 빌드하는 증분 빌드 구조를 만들었습니다. 설정 페이지의 레이아웃, 훅, 권한 처리는 한 패턴으로 통일했습니다.",
+              "가젯 단위로 개발하고 검증합니다. 새 설정 페이지를 만들면 권한 처리가 함께 붙습니다.",
             ],
           },
           { text: "사용자가 가젯을 드래그해서 배치하는 대시보드와 GNB, SNB 내비게이션을 새로 만들었습니다. 차트는 ECharts로 바꾸며 레거시 차트 로직을 함께 옮겼습니다. 여러 화면에서 쓰는 컴포넌트는 Radix UI 기반으로 공유 패키지에 모았습니다." },
           {
             text: "임직원포탈이 무겁다는 피드백은 측정으로 원인을 좁혔습니다.",
             subs: [
-              "메모리 누수인지 리소스 문제인지 알 수 없어 홈과 메일함을 10회 오가며 힙을 재 누수가 아님을 먼저 확인했습니다.",
+              "메모리 누수인지 리소스 문제인지 알 수 없어 홈과 메일함을 10회 오가며 힙 스냅샷을 비교해 누수가 아님을 먼저 확인했습니다.",
               "모든 화면의 공통 리소스를 줄 단위로 분석해 통합설정 iframe을 두 번 불러오던 6.35MB를 찾아 제거했습니다.",
-              "리소스에 revision 버전을 붙이고 Nginx Cache-Control을 정리해 배포 뒤 구버전이 남던 문제를 해결했습니다. 배포마다 캐시가 무효화됩니다.",
+              "리소스에 revision 버전을 붙이고 Nginx Cache-Control을 정리해 배포마다 캐시가 무효화되도록 바꿨습니다. 배포 뒤 구버전이 남던 문제를 해결했습니다.",
             ],
           },
           { text: "안드로이드에서 ViewModel로 화면과 로직을 나누던 기준을 웹에도 가져왔습니다. 로직은 커스텀 훅, Jotai, TanStack Query로 분리했습니다." },
@@ -282,7 +282,7 @@ export const experience: Experience[] = [
             text: "서버는 200으로 정상 응답하는데 고객사 4곳에서 하루 3,399건 오류 화면이 떴습니다. 같은 시기 이관 핫픽스 뒤에는 캘린더와 전자결재 장애로 140개사 353명이 영향을 받았습니다.",
             subs: [
               "오류 화면은 레거시 프론트에 추가한 렌더 가드가 띄우고 있었습니다. Playwright로 세션 응답을 바꾸고 청크 요청을 막아 증상을 하나씩 재현하고 Grafana 운영 로그와 비교해 원인을 분리했습니다.",
-              "렌더 가드가 정상 화면을 빈 화면으로 오판하는 경로가 세 가지였습니다. 판정을 다듬는 대신 오류 화면 자동 이동을 제거했고 실제 앱 점검 18건을 통과했습니다.",
+              "레거시 렌더 가드가 정상 화면을 빈 화면으로 오판하는 경로가 세 가지였습니다. 판정을 다듬는 대신 오류 화면 자동 이동을 제거했고 실제 앱 점검 18건을 통과했습니다.",
               "원인을 찾는 과정에서 데이터를 재직렬화할 때 19자리 숫자가 오염되는 잠복 결함도 발견했습니다.",
             ],
           },
@@ -290,39 +290,10 @@ export const experience: Experience[] = [
             text: "운영 이슈는 브라우저 자동화 도구 ego lite와 버그 구간을 녹화하는 Chrome 확장 Notwork를 AI와 함께 써서 원인을 더 빨리 찾습니다.",
           },
           {
-            text: "운영할 때 지키려는 방식은 세 가지입니다.",
+            text: "운영할 때 지키려는 방식은 두 가지입니다.",
             subs: [
-              "재현으로 원인을 찾습니다. 오류 화면은 세션 응답을 바꿔서, 첨부 드롭은 실제 Chrome 드래그 로그로 재현합니다.",
+              "재현으로 원인을 찾습니다. 오류 화면은 Playwright로 세션 응답을 바꾸고 청크 요청을 막아 재현합니다.",
               "고객사 단위로 이슈를 모읍니다. Sentry 이벤트마다 고객사 태그를 달아 CS 문의가 오면 그 고객사의 에러를 바로 찾습니다.",
-              "리오픈된 이슈는 코드를 고치기 전에 이전 수정이 릴리스 브랜치에 머지됐는지, 서버가 내려주는 번들에 들어 있는지부터 확인합니다. 번들이 구버전이면 코드를 고치지 않고 다시 배포합니다.",
-            ],
-          },
-        ],
-      },
-      {
-        id: "webmail",
-        title: "신규 웹메일 품질 안정화와 릴리스 QC",
-        stack: "React, TypeScript, Radix UI, TanStack Query, Vitest, Playwright",
-        result: "결함 44건 처리, 결함 아님 10건 중 5건이 실제 결함, 메일 목록 테스트 126개 복구",
-        bullets: [
-          {
-            text: "JSP 웹메일을 하네스 엔지니어링으로 React로 전환하면서 레거시에 있던 가드와 데이터 계약이 빠져 결함이 몰렸습니다. 일부는 테스트용 합성 이벤트로 재현되지 않아 여러 번 리오픈됐습니다.",
-          },
-          {
-            text: "첨부 드롭 오버레이가 사라지지 않는 결함은 실제 Chrome에서 드래그 로그를 남겨 추적했습니다.",
-            subs: [
-              "처음에는 유휴 타이머가 실행되지 않는 문제를 찾았습니다. 다음으로 레거시 코드가 drop 이벤트 전파를 막는다는 사실을, 마지막으로 Chrome에서 relatedTarget이 null로 들어오는 문제를 확인했습니다.",
-              "원인 세 가지를 PR 3건으로 나눠 고쳤습니다.",
-            ],
-          },
-          { text: "세 번 리오픈된 태그 패널 결함은 Radix 포털의 pointer-events에서 시작해 FocusScope, 초기 데이터를 참조하는 순서까지 차례로 추적해 해결했습니다." },
-          { text: "릴리스 QC는 4.5.5.0 버전 25건과 4.6.0.0 버전 38건을 이슈마다 브랜치와 PR을 나눠 처리했습니다. 반복되는 패턴은 후속 티켓으로 묶었습니다." },
-          {
-            text: "결과입니다.",
-            subs: [
-              "웹메일 결함 44건을 처리했습니다.",
-              "결함 아님으로 분류됐던 10건을 다시 확인해 그중 5건이 실제 결함임을 밝혔습니다.",
-              "develop 브랜치에서 깨져 있던 메일 목록 테스트 126개를 다시 실행되도록 복구했습니다.",
             ],
           },
         ],
@@ -338,9 +309,9 @@ export const experience: Experience[] = [
         id: "android",
         title: "삐약삐약 안드로이드 앱 운영과 2차 개발",
         stack: "Kotlin, KMM, WebView, Jenkins",
-        result: "1.0.0.0부터 1.0.2.4까지 운영, 구글플레이 배포 자동화",
+        result: "1.0.0.0부터 1.0.2.4까지 운영하고 구글플레이 배포를 자동화했습니다.",
         bullets: [
-          { text: "웹과 네이티브를 오가는 화면을 WebBridge로 연결했습니다. Android와 iOS에 따로 있던 비즈니스 로직은 KMM으로 통합했습니다." },
+          { text: "웹과 네이티브를 오가는 화면을 WebView 브리지로 연결했습니다. Android와 iOS에 따로 있던 비즈니스 로직은 KMM으로 통합했습니다." },
           { text: "구글플레이 배포를 Jenkins 파이프라인으로 자동화해 출시노트까지 트랙별로 올라가게 했습니다." },
         ],
       },
@@ -354,9 +325,9 @@ export const skillAxes: SkillAxis[] = [
   {
     label: "프론트엔드 능력",
     points: [
-      "Backbone 레거시를 React 모노레포로 단계 이관하고, 가젯 40여 개를 독립 패키지로 나눠 바뀐 곳만 빌드되게 했습니다.",
-      "느리다는 피드백은 힙을 10회 측정해 누수가 아님을 확인한 뒤 리소스를 줄 단위로 분석합니다. 운영 장애는 Playwright와 실제 Chrome 로그로 재현해서 원인을 가립니다.",
-      "Sentry와 Grafana로 고객사 단위 운영 이슈를 추적하고, 웹메일 같은 대형 전환의 결함을 PR 단위로 나눠 처리합니다.",
+      "Backbone 레거시를 React 모노레포로 단계 이관했습니다. 가젯 40여 개를 독립 패키지로 나눠 증분 빌드가 되게 했습니다.",
+      "느리다는 피드백은 힙 스냅샷을 10회 비교해 누수가 아님을 확인한 뒤 리소스를 줄 단위로 분석합니다. 운영 장애는 Playwright로 재현해서 원인을 가립니다.",
+      "Sentry와 Grafana로 고객사 단위 운영 이슈를 추적합니다.",
     ],
     tools: "TypeScript, React, Next.js(App Router), Jotai, TanStack Query, Radix UI, Storybook, ECharts, Backbone.js, Vitest, Jest, Playwright, ego lite, pnpm, Turborepo, Docker, Kubernetes, Nginx, Sentry, Grafana",
   },
@@ -364,7 +335,7 @@ export const skillAxes: SkillAxis[] = [
     label: "안드로이드 이해도",
     points: [
       "삐약삐약 안드로이드 앱을 1.0.0.0부터 1.0.2.4까지 운영하고 2차 개발을 했습니다.",
-      "웹과 네이티브를 오가는 화면을 WebBridge로 연결하고, Android와 iOS에 따로 있던 비즈니스 로직은 KMM으로 통합했습니다. 구글플레이 배포는 Jenkins로 자동화했습니다.",
+      "웹과 네이티브를 오가는 화면을 WebView 브리지로 연결했습니다. Android와 iOS에 따로 있던 비즈니스 로직은 KMM으로 통합했습니다. 구글플레이 배포는 Jenkins로 자동화했습니다.",
       "ViewModel로 화면과 로직을 나누던 기준을 웹의 커스텀 훅과 상태 관리로 이어 씁니다.",
     ],
     tools: "Android(Kotlin, KMM), WebView, Jenkins, Electron",

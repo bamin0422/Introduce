@@ -23,6 +23,24 @@ const projects: ProjectInfo[] = [
     techStack: "Orca, Claude Code, Sentry MCP, Jira REST API, ego-browser",
   },
   {
+    keyword: "Notwork",
+    title: "QC와 고객지원을 위한 버그 구간 녹화 Chrome 확장",
+    metrics: [{ value: "v1.0.0", label: "Chrome 웹 스토어 공개(2026.09)" }],
+    urlList: [
+      {
+        name: "Chrome 웹 스토어",
+        href: "https://chromewebstore.google.com/detail/notwork/gpfgnliedioiefhkgmjbdkmempmjkdfc",
+      },
+    ],
+    summary: "고른 창의 네트워크 요청과 콘솔 로그를 녹화해 HAR가 든 zip 파일 하나로 내보냅니다.",
+    points: [
+      "시작부터 정지까지의 구간만 기록합니다. 녹화 중에 마커를 추가할 수 있습니다.",
+      "zip에는 network.har, console.ndjson, timeline.ndjson, screenshots가 들어가고 화면 녹화 screen.webm은 선택입니다.",
+      "Chrome DevTools Protocol로 네트워크와 콘솔을 같은 시간축에 기록합니다. 쿠키와 토큰은 마스킹합니다.",
+    ],
+    techStack: "WXT, Manifest V3, Chrome DevTools Protocol",
+  },
+  {
     keyword: "Dr. Serial",
     title: "Serial, TCP, UDP, BLE 장비 통신을 보고 LLM이 분석하는 Electron 앱",
     metrics: [{ value: "v1.2.0", label: "최신 릴리스(2026.03)" }],
@@ -41,22 +59,23 @@ const projects: ProjectInfo[] = [
       "Electron, React, TypeScript, electron-vite, Tailwind CSS, Radix UI, Zustand, LangChain, serialport, Supabase, electron-updater",
   },
   {
-    keyword: "Notwork",
-    title: "QC와 고객지원을 위한 버그 구간 녹화 Chrome 확장",
-    metrics: [{ value: "v1.0.0", label: "Chrome 웹 스토어 공개(2026.09)" }],
+    keyword: "Portfolio",
+    title: "로컬 포트 관리 데스크톱 앱",
+    metrics: [{ value: "62~79ms", label: "포트 자동 스캔(기존 1,253ms)" }],
+    icon: "p-portfolio",
+    image: "/images/projects/portfolio-demo.gif",
+    imageAlt: "Portfolio 앱에서 포트 목록과 미리보기, Claude 명령을 사용하는 데모",
+    period: "2026.07 ~",
     urlList: [
-      {
-        name: "Chrome 웹 스토어",
-        href: "https://chromewebstore.google.com/detail/notwork/gpfgnliedioiefhkgmjbdkmempmjkdfc",
-      },
+      { name: "GitHub", href: "https://github.com/bamin0422/portfolio" },
+      { name: "Download", href: "https://github.com/bamin0422/portfolio/releases/latest" },
     ],
-    summary: "고른 창의 네트워크 요청과 콘솔 로그를 녹화해 zip 파일 하나로 내보냅니다.",
+    summary: "개발 서버를 여러 개 띄울 때 어느 포트가 무엇인지 보여 주는 Electron 데스크톱 앱입니다.",
     points: [
-      "시작부터 정지까지의 구간만 기록하고, 녹화 중에 마커를 추가할 수 있습니다.",
-      "zip에는 network.har, console.ndjson, timeline.ndjson, screenshots가 들어가고 화면 녹화 screen.webm은 선택입니다.",
-      "네트워크와 콘솔이 같은 시간축에 놓이고, 쿠키와 토큰은 마스킹합니다.",
+      "Electron 웹뷰를 Claude가 직접 조작하는 MCP 서버를 앱에 내장했습니다.",
+      "포트 자동 스캔을 1,253ms에서 62~79ms로 줄였습니다.",
     ],
-    techStack: "WXT, Manifest V3, Chrome DevTools Protocol",
+    techStack: "Electron, JavaScript, MCP, Claude Code CLI",
   },
 ];
 
@@ -66,9 +85,9 @@ export function ProjectsSection() {
       <Reveal>
         <h2 className="section-title">Projects</h2>
       </Reveal>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {projects.map((projectInfo, i) => (
-          <Reveal key={projectInfo.keyword} delay={(i % 3) * 0.08}>
+          <Reveal key={projectInfo.keyword} delay={(i % 2) * 0.08}>
             <TiltCard className="h-full">
               <ProjectCard projectInfo={projectInfo} />
             </TiltCard>
