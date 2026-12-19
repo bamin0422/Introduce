@@ -7,7 +7,7 @@ const SECTIONS: { id: string; label: string; desktopOnly?: boolean }[] = [
   { id: "summary", label: "About" },
   { id: "work", label: "Experience" },
   { id: "project", label: "Projects" },
-  { id: "skills", label: "Stack", desktopOnly: true },
+  { id: "skills", label: "Skills", desktopOnly: true },
   { id: "awards", label: "Awards", desktopOnly: true },
 ];
 

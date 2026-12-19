@@ -7,11 +7,12 @@ export interface ProjectInfo {
   metrics?: Metric[];
   title: string;
   urlList?: UrlInfo[];
-  startDate: string;
-  endDate: string;
-  problem: string;
-  actions: string[];
-  results: string[];
+  /** 제목 옆 기간·버전 표기 */
+  period?: string;
+  /** 무엇인지 한두 문장 */
+  summary: string;
+  /** 주요 기능 */
+  points: string[];
   techStack: string;
   /** 제목 옆 3D 아이콘 (public/images/icons/<icon>.webp) */
   icon?: string;
