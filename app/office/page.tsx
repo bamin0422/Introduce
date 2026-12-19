@@ -101,7 +101,7 @@ export default function OfficePage() {
             ))}
           </div>
           <div className="glass mt-6 overflow-hidden rounded-[var(--radius)]">
-            <GifVideo gif="/videos/office-office.gif" mp4="/videos/office-office.mp4" label="쿠리만쥬 오피스 그룹방과 봇 일곱의 전체 흐름 영상" />
+            <GifVideo gif="/videos/kurimanju-office-16x9-part2.gif" mp4="/videos/kurimanju-office-16x9-part2.mp4" label="쿠리만쥬 오피스 그룹방과 봇 일곱의 전체 흐름 영상" />
           </div>
           <h3 className="mb-3 mt-8 text-lg font-semibold">일이 흘러가는 과정</h3>
           <SkillFlow variant={processFlow.variant} steps={processFlow.steps} label={processFlow.label} />
