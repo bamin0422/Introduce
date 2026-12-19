@@ -304,6 +304,7 @@ export const automations: Automation[] = [
   },
 ];
 
-/** 소개 영상 파일 경로. 영상이 준비되면 이 값만 채운다. */
-export const OFFICE_VIDEO: string | null = null;
+/** 소개 영상(1080x1350 세로, 50초). 세로 포스터는 영상 첫 장면이다. */
+export const OFFICE_VIDEO: string | null = "/videos/kurimanju-office.mp4";
+export const OFFICE_VIDEO_VERTICAL_POSTER = "/videos/kurimanju-office-vertical-poster.jpg";
 export const OFFICE_VIDEO_POSTER = "/videos/kurimanju-office-poster.webp";

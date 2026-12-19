@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Nav from "@web/components/Nav";
 import type { ReactNode } from "react";
 import Reveal from "@web/components/motion/Reveal";
 import SkillFlow from "@web/components/SkillFlow";
@@ -11,7 +12,7 @@ import {
   methodFlow,
   methodIntro,
   OFFICE_VIDEO,
-  OFFICE_VIDEO_POSTER,
+  OFFICE_VIDEO_VERTICAL_POSTER,
   officeIntro,
   persona,
   practices,
@@ -41,14 +42,8 @@ function Section({ title, lead, children }: { title: string; lead?: string; chil
 export default function OfficePage() {
   return (
     <main className="min-h-screen">
-      <header className="bg-card">
-        <div className="mx-auto flex h-16 max-w-5xl items-center gap-6 px-6">
-          <Link href="/" className="text-[17px] font-bold tracking-tight text-foreground">
-            민대인
-          </Link>
-        </div>
-      </header>
-      <div className="mx-auto max-w-5xl px-6 pb-24 pt-16">
+      <Nav />
+      <div className="mx-auto max-w-5xl px-6 pb-24 pt-32">
         <Link href="/#project" className="text-sm text-muted-foreground hover:text-foreground">
           ← 포트폴리오로 돌아가기
         </Link>
@@ -57,13 +52,13 @@ export default function OfficePage() {
           한 번 배운 기술을 여러 분야에 활용해 일을 자동화하고 사람들을 돕는 연결의 가치로 만든 업무 체계입니다. Orca 위에서 봇마다 페르소나를 부여하고 프로젝트별 그룹 대화방으로 봇들을 오케스트레이션합니다.
         </p>
 
-        <div className="glass mt-8 overflow-hidden rounded-[var(--radius)]">
+        <div className="glass mx-auto mt-8 max-w-sm overflow-hidden rounded-[var(--radius)]">
           <video
-            className="aspect-video w-full bg-muted object-cover"
-            poster={OFFICE_VIDEO_POSTER}
+            className="aspect-[4/5] w-full bg-muted object-contain"
+            poster={OFFICE_VIDEO_VERTICAL_POSTER}
             controls
             playsInline
-            preload="none"
+            preload="metadata"
             aria-label="쿠리만쥬 오피스 소개 영상"
           >
             {OFFICE_VIDEO && <source src={OFFICE_VIDEO} type="video/mp4" />}
