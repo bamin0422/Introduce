@@ -305,6 +305,6 @@ export const automations: Automation[] = [
 ];
 
 /** 소개 영상(1080x1350 세로, 50초). 세로 포스터는 영상 첫 장면이다. */
-export const OFFICE_VIDEO: string | null = "/videos/kurimanju-office.mp4";
-export const OFFICE_VIDEO_VERTICAL_POSTER = "/videos/kurimanju-office-vertical-poster.jpg";
-export const OFFICE_VIDEO_POSTER = "/videos/kurimanju-office-poster.webp";
+/** 16:9 소개 영상과 같은 내용의 가벼운 GIF 미리보기 */
+export const OFFICE_VIDEO = "/videos/kurimanju-office-16x9.mp4";
+export const OFFICE_GIF = "/videos/kurimanju-office-16x9.gif";

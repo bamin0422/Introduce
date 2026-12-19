@@ -49,6 +49,11 @@ export function WorkCard({ workInfo }: Props) {
                     <p className="text-[13px] text-muted-foreground">{detail.result}</p>
                   </CardHeader>
                   <CardContent className="space-y-3">
+                    {detail.preview && detail.detailLink && (
+                      <Link href={detail.detailLink.href} className="block overflow-hidden rounded-xl border border-border">
+                        <img src={detail.preview.src} alt={detail.preview.alt} width={800} height={450} loading="lazy" className="aspect-video w-full object-cover" />
+                      </Link>
+                    )}
                     <ul className="space-y-2">
                       {detail.bullets.map((b) => (
                         <li
@@ -60,6 +65,13 @@ export function WorkCard({ workInfo }: Props) {
                         </li>
                       ))}
                     </ul>
+                    {detail.images && (
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        {detail.images.map((img) => (
+                          <img key={img.src} src={img.src} alt={img.alt} loading="lazy" className="w-full rounded-xl border border-border object-cover" />
+                        ))}
+                      </div>
+                    )}
                     {detail.detailLink && (
                       <Link href={detail.detailLink.href} className="inline-block text-sm font-semibold text-primary hover:underline">
                         {detail.detailLink.label} →

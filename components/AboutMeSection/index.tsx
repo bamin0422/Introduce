@@ -2,7 +2,7 @@ import Link from "next/link";
 import Reveal from "@web/components/motion/Reveal";
 import { Metrics } from "@web/components/ui/metrics";
 import { cn } from "@web/lib/utils";
-import { HOW_I_WORK, INTRO, summaryCards, type SummaryCard } from "@web/data/resume";
+import { HOW_I_WORK, HOW_I_WORK_TITLE, INTRO, summaryCards, type SummaryCard } from "@web/data/resume";
 
 /** About me. 소개 문장 아래에 핵심 카드를 한눈에 보여 준다. 첫 카드는 /office로, 나머지는 아래 상세로 이동한다. */
 export default function AboutMeSection() {
@@ -17,7 +17,7 @@ export default function AboutMeSection() {
       </Reveal>
       <Reveal>
         <div className="mb-8 rounded-[var(--radius)] bg-card p-6">
-          <h3 className="mb-3 text-sm font-bold text-foreground">이렇게 배우고 일합니다</h3>
+          <h3 className="mb-3 text-sm font-bold text-foreground">{HOW_I_WORK_TITLE}</h3>
           <dl className="space-y-3">
             {HOW_I_WORK.map((w) => (
               <div key={w.label} className="grid gap-1 text-[13px] leading-relaxed sm:grid-cols-[11rem_1fr] sm:gap-4">
