@@ -13,8 +13,8 @@ const projects: ProjectInfo[] = [
       { value: "9", label: "정기 자동화" },
     ],
     href: "/office",
-    image: "/videos/kurimanju-office-poster.webp",
-    imageAlt: "쿠리만쥬 오피스 소개 영상의 정지 화면. 누르면 /office로 이동합니다.",
+    image: "/videos/kurimanju-office-16x9.gif",
+    imageAlt: "쿠리만쥬 오피스 소개 영상의 미리보기 GIF. 누르면 /office로 이동합니다.",
     summary: "이슈 처리, 검수, 의존성 점검, 리뷰 요청, 보고를 역할이 다른 봇 일곱이 나눠 맡습니다. 소개 영상과 사례는 /office에서 볼 수 있습니다.",
     points: [
       "봇마다 SOUL.md에 정체와 일하는 방식을, MEMORY.md에 누적 기억을 둡니다.",
@@ -32,6 +32,8 @@ const projects: ProjectInfo[] = [
         href: "https://chromewebstore.google.com/detail/notwork/gpfgnliedioiefhkgmjbdkmempmjkdfc",
       },
     ],
+    image: "/images/work/notwork-popup.webp",
+    imageAlt: "Notwork 팝업 화면. 녹화할 탭을 고르고 녹화 시작을 누릅니다.",
     summary: "고른 창의 네트워크 요청과 콘솔 로그를 녹화해 HAR가 든 zip 파일 하나로 내보냅니다.",
     points: [
       "시작부터 정지까지의 구간만 기록합니다. 녹화 중에 마커를 추가할 수 있습니다.",

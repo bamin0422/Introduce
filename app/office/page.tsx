@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GifVideo } from "@web/components/ui/gif-video";
 import Link from "next/link";
 import Nav from "@web/components/Nav";
 import type { ReactNode } from "react";
@@ -11,8 +12,8 @@ import {
   bots,
   methodFlow,
   methodIntro,
+  OFFICE_GIF,
   OFFICE_VIDEO,
-  OFFICE_VIDEO_VERTICAL_POSTER,
   officeIntro,
   persona,
   practices,
@@ -52,17 +53,8 @@ export default function OfficePage() {
           한 번 배운 기술을 여러 분야에 활용해 일을 자동화하고 사람들을 돕는 연결의 가치로 만든 업무 체계입니다. Orca 위에서 봇마다 페르소나를 부여하고 프로젝트별 그룹 대화방으로 봇들을 오케스트레이션합니다.
         </p>
 
-        <div className="glass mx-auto mt-8 max-w-sm overflow-hidden rounded-[var(--radius)]">
-          <video
-            className="aspect-[4/5] w-full bg-muted object-contain"
-            poster={OFFICE_VIDEO_VERTICAL_POSTER}
-            controls
-            playsInline
-            preload="metadata"
-            aria-label="쿠리만쥬 오피스 소개 영상"
-          >
-            {OFFICE_VIDEO && <source src={OFFICE_VIDEO} type="video/mp4" />}
-          </video>
+        <div className="glass mt-8 overflow-hidden rounded-[var(--radius)]">
+          <GifVideo gif={OFFICE_GIF} mp4={OFFICE_VIDEO} label="쿠리만쥬 오피스 소개 영상" />
         </div>
 
         <Section title="내가 이슈를 처리하는 방식">
@@ -109,16 +101,7 @@ export default function OfficePage() {
             ))}
           </div>
           <div className="glass mt-6 overflow-hidden rounded-[var(--radius)]">
-            <video
-              className="aspect-video w-full bg-muted object-cover"
-              poster="/videos/office-office-poster.jpg"
-              controls
-              playsInline
-              preload="none"
-              aria-label="쿠리만쥬 오피스 그룹방과 봇 일곱의 전체 흐름 영상"
-            >
-              <source src="/videos/office-office.mp4" type="video/mp4" />
-            </video>
+            <GifVideo gif="/videos/office-office.gif" mp4="/videos/office-office.mp4" label="쿠리만쥬 오피스 그룹방과 봇 일곱의 전체 흐름 영상" />
           </div>
           <h3 className="mb-3 mt-8 text-lg font-semibold">일이 흘러가는 과정</h3>
           <SkillFlow variant={processFlow.variant} steps={processFlow.steps} label={processFlow.label} />

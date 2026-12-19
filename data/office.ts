@@ -243,7 +243,7 @@ export const automations: Automation[] = [
       "Sentry의 발생 횟수가 누적값이라 일별 데이터를 합산하고 진행 중인 당일을 빼서, 매주 약 14% 적게 집계되던 편향을 막았습니다.",
       "초기에 요약 호출이 멈춰 메일이 여러 번 빠졌습니다. 요약 호출에 제한 시간을 두고 수집과 발송을 분리해, 보고서가 준비되지 않으면 발송 작업이 실패로 끝나 별도 경로로 알림이 오게 고쳤습니다.",
     ],
-    result: "대시보드에는 실제 장애에 해당하는 이슈만 남았습니다. 주간 보고는 구조를 바꾼 뒤 6주 연속 누락 없이 발송됐습니다.",
+    result: "대시보드에는 실제 장애에 해당하는 이슈만 남았습니다. 주간 보고는 구조를 바꾼 뒤 2026년 8월 말부터 사람 손을 거치지 않고 매주 발송됩니다.",
     flow: {
       label: "에러 수집에서 주간 메일 발송까지 이어지는 보고 애니메이션",
       variant: "report",
@@ -261,7 +261,7 @@ export const automations: Automation[] = [
     video: { src: "/videos/office-cve.mp4", poster: "/videos/office-cve-poster.jpg", label: "CVE 점검 파이프라인이 동작하는 모습 영상" },
     title: "CVE 점검 파이프라인",
     problem:
-      "새 취약점은 매일 공개되는데 프론트엔드 저장소에는 설치된 구성요소가 2,000개 가까이 되어 사람이 일일이 확인하기 어려웠습니다.",
+      "새 취약점은 매일 공개되는데 프론트엔드 앱 4개에 설치된 구성요소가 앱마다 1,879~2,293개라 사람이 일일이 확인하기 어려웠습니다.",
     design: [
       "전날 대비 차이를 보고하는 점검 파이프라인을 설계하고 구현했습니다. cve.org의 변경분을 받아 pnpm 잠금 파일의 설치 버전과 대조합니다. 결과는 영향 있음, 확인 필요, 범위 밖으로 나눕니다. 제품명 체계가 달라 이름만 같은 다른 생태계의 제품은 걸러 냅니다.",
       "의존성 목록을 외부 조회 서비스에 보내지 않으려고 변경분을 내려받아 안에서 대조합니다. 하루를 건너뛰어도 마지막으로 확인한 시점부터 이어받아 누락되지 않게 설계했습니다.",
@@ -305,6 +305,6 @@ export const automations: Automation[] = [
 ];
 
 /** 소개 영상(1080x1350 세로, 50초). 세로 포스터는 영상 첫 장면이다. */
-export const OFFICE_VIDEO: string | null = "/videos/kurimanju-office.mp4";
-export const OFFICE_VIDEO_VERTICAL_POSTER = "/videos/kurimanju-office-vertical-poster.jpg";
-export const OFFICE_VIDEO_POSTER = "/videos/kurimanju-office-poster.webp";
+/** 16:9 소개 영상과 같은 내용의 가벼운 GIF 미리보기 */
+export const OFFICE_VIDEO = "/videos/kurimanju-office-16x9.mp4";
+export const OFFICE_GIF = "/videos/kurimanju-office-16x9.gif";
