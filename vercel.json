@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/notwork",
+      "destination": "https://chromewebstore.google.com/detail/notwork/gpfgnliedioiefhkgmjbdkmempmjkdfc",
+      "permanent": true
+    }
+  ]
+}
