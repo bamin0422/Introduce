@@ -179,10 +179,6 @@ export const experience: Experience[] = [
       {
         id: "orca",
         preview: { src: "/videos/kurimanju-office-16x9.gif", alt: "쿠리만쥬 오피스 소개 영상의 미리보기 GIF. 누르면 /office로 이동합니다." },
-        images: [
-          { src: "/images/work/orca-handbook.webp", alt: "쿠리만쥬 오피스 운영 수첩. 봇별 담당과 같이 일하는 규칙, 자동화 일정을 한 장에 정리했습니다." },
-          { src: "/images/work/orca-library.webp", alt: "봇들이 만든 보고서를 모아 둔 만쥬 도서관 화면" },
-        ],
         title: "Orca 봇을 활용한 AI Workflow 구성",
         stack: "Orca, Claude Code(Skills), Sentry MCP, Jira REST API, pnpm audit, ego-browser",
         result: "역할별 봇이 그룹 대화방 4곳에서 일하고 정기 자동화 9개가 봇을 깨웁니다",
