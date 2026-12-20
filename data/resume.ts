@@ -215,9 +215,6 @@ export const experience: Experience[] = [
       },
       {
         id: "sentry",
-        images: [
-          { src: "/images/work/sentry-weekly.webp", alt: "Sentry 주간 요약 메일. 에러를 P0부터 P3까지 등급으로 나눠 보여 줍니다." },
-        ],
         title: "Sentry 수집 기준 재설계와 에러 트리아지 자동화",
         stack: "@sentry/nextjs, @sentry/react, React ErrorBoundary, Python, Claude API",
         result: "앱 3개에 수집 기준 적용, 2026.08 말부터 주간 보고를 사람 손 없이 발송, 집계 편향 약 14% 보정",
@@ -235,10 +232,6 @@ export const experience: Experience[] = [
       },
       {
         id: "cve",
-        images: [
-          { src: "/images/work/cve-report.webp", alt: "CVE 감시 보고 메일. 새로 해당하는 취약점과 판정을 구성요소별로 보여 줍니다." },
-          { src: "/images/work/sbom-report.webp", alt: "SBOM 도입 보고서. 앱 4개의 구성요소 수와 생성 방식을 정리했습니다." },
-        ],
         title: "매일 새 CVE를 확인해 메일로 알리는 취약점 감시 시스템",
         stack: "Python, CVE JSON 5, pnpm, Claude Code CLI, Dependency-Track, GitHub Actions",
         result: "앱 4개의 SBOM을 만들고 매일 새 CVE와 대조, 2026.11부터 운영",
@@ -295,10 +288,6 @@ export const experience: Experience[] = [
       },
       {
         id: "daouoffice",
-        images: [
-          { src: "/images/work/daou-approval.webp", alt: "다우오피스 4.0 전자결재 문서 작성 화면" },
-          { src: "/images/work/daou-board.webp", alt: "다우오피스 4.0 게시판 글쓰기 화면" },
-        ],
         title: "다우오피스 4.0 프론트엔드 아키텍처와 대시보드",
         stack: "Next.js(App Router), TypeScript, Jotai, TanStack Query, Turborepo, Storybook, ECharts",
         result: "Backbone.js 레거시 번들 233개를 React 모노레포로 단계적으로 이관하고 릴리스 41건과 담당 이슈 1,545건 중 1,497건을 처리했습니다.",

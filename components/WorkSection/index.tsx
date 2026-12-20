@@ -21,16 +21,8 @@ export function WorkSection() {
           href="https://daouoffice.gitbook.io/4.0"
           target="_blank"
           rel="noopener noreferrer"
-          className="glass group mb-12 grid overflow-hidden rounded-[var(--radius)] md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
+          className="glass group mb-12 block overflow-hidden rounded-[var(--radius)]"
         >
-          <img
-            src="/images/daouoffice-40-banner.png"
-            alt="다우오피스 4.0 출시"
-            width={1200}
-            height={630}
-            loading="lazy"
-            className="aspect-[1200/630] h-auto w-full object-cover"
-          />
           <div className="flex flex-col justify-center gap-3 p-6 md:p-8">
             <DaouLogo />
             <p className="text-sm leading-relaxed text-muted-foreground">
