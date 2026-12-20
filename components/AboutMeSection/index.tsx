@@ -2,18 +2,14 @@ import Link from "next/link";
 import Reveal from "@web/components/motion/Reveal";
 import { Metrics } from "@web/components/ui/metrics";
 import { cn } from "@web/lib/utils";
-import { HOW_I_WORK, HOW_I_WORK_TITLE, INTRO, summaryCards, type SummaryCard } from "@web/data/resume";
+import { HOW_I_WORK, HOW_I_WORK_TITLE, summaryCards, type SummaryCard } from "@web/data/resume";
 
-/** About me. 소개 문장 아래에 핵심 카드를 한눈에 보여 준다. 첫 카드는 /office로, 나머지는 아래 상세로 이동한다. */
+/** About me. 핵심 카드를 한눈에 보여 준다(소개 문장은 첫 화면에 있다). 첫 카드는 /office로, 나머지는 아래 상세로 이동한다. */
 export default function AboutMeSection() {
   return (
     <section id="summary" className="scroll-mt-24">
       <Reveal>
         <h2 className="section-title">About me</h2>
-        <div className="mb-8 max-w-3xl">
-          <p className="text-xl font-bold leading-relaxed tracking-tight text-foreground md:text-2xl">{INTRO[2]}</p>
-          <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{INTRO[3]}</p>
-        </div>
       </Reveal>
       <Reveal>
         <div className="mb-8 rounded-[var(--radius)] bg-card p-6">

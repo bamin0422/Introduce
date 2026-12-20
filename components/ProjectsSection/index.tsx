@@ -6,7 +6,7 @@ import { ProjectInfo } from "./types";
 const projects: ProjectInfo[] = [
   {
     keyword: "쿠리만쥬 오피스",
-    title: "Orca 위에 역할별 AI 봇 팀을 꾸린 업무 체계",
+    title: "AI 에이전트 팀 운영",
     metrics: [
       { value: "7", label: "역할별 봇" },
       { value: "4", label: "그룹 대화방" },
@@ -24,7 +24,7 @@ const projects: ProjectInfo[] = [
   },
   {
     keyword: "Notwork",
-    title: "QC와 고객지원을 위한 버그 구간 녹화 Chrome 확장",
+    title: "버그 재현 및 원인 분석을 위한 Chrome 확장 프로그램",
     metrics: [{ value: "v1.0.0", label: "Chrome 웹 스토어 공개(2026.09)" }],
     urlList: [
       {
@@ -34,11 +34,11 @@ const projects: ProjectInfo[] = [
     ],
     image: "/images/work/notwork-popup.webp",
     imageAlt: "Notwork 팝업 화면. 녹화할 탭을 고르고 녹화 시작을 누릅니다.",
-    summary: "고른 창의 네트워크 요청과 콘솔 로그를 녹화해 HAR가 든 zip 파일 하나로 내보냅니다.",
+    summary: "고객 화면을 녹화하며 HAR와 네트워크, 콘솔 로그를 함께 캡처해 전달하는 도구입니다. 직접 만들어 Chrome 웹 스토어에 배포했고, 지금은 운영 이슈 원인 분석에 직접 활용합니다.",
     points: [
-      "시작부터 정지까지의 구간만 기록합니다. 녹화 중에 마커를 추가할 수 있습니다.",
-      "zip에는 network.har, console.ndjson, timeline.ndjson, screenshots가 들어가고 화면 녹화 screen.webm은 선택입니다.",
-      "Chrome DevTools Protocol로 네트워크와 콘솔을 같은 시간축에 기록합니다. 쿠키와 토큰은 마스킹합니다.",
+      "문제: 고객은 개발자 도구를 열 수 없어 원격 대응 때 재현 근거 부족. Sentry는 비용 때문에 필요한 로그만 수집합니다.",
+      "해결: Chrome DevTools Protocol로 버그 구간의 네트워크 요청과 콘솔 로그를 한 타임라인에 기록하고 쿠키와 토큰을 마스킹합니다. HAR 포함 zip 하나로 내보냅니다.",
+      "배포: 사내 보안 프로그램의 설치 차단, 2026년 9월 Chrome 웹 스토어 공개",
     ],
     techStack: "WXT, Manifest V3, Chrome DevTools Protocol",
   },
@@ -72,10 +72,10 @@ const projects: ProjectInfo[] = [
       { name: "GitHub", href: "https://github.com/bamin0422/portfolio" },
       { name: "Download", href: "https://github.com/bamin0422/portfolio/releases/latest" },
     ],
-    summary: "개발 서버를 여러 개 띄울 때 어느 포트가 무엇인지 보여 주는 Electron 데스크톱 앱입니다.",
+    summary: "로컬 포트 관리 데스크톱 앱입니다. 개발 서버를 여러 개 띄울 때 어느 포트가 무엇인지 보여 줍니다.",
     points: [
       "Electron 웹뷰를 Claude가 직접 조작하는 MCP 서버를 앱에 내장했습니다.",
-      "포트 자동 스캔을 1,253ms에서 62~79ms로 줄였습니다.",
+      "포트 자동 스캔은 약 16~20배 빨라졌습니다. 1,253ms에서 62~79ms로 줄었습니다.",
     ],
     techStack: "Electron, JavaScript, MCP, Claude Code CLI",
   },
