@@ -24,7 +24,7 @@ const projects: ProjectInfo[] = [
   },
   {
     keyword: "Notwork",
-    title: "버그 재현 및 원인 분석을 위한 Chrome 확장 프로그램",
+    title: "QC와 고객지원을 위한 버그 재현 Chrome 확장 프로그램",
     metrics: [{ value: "v1.0.0", label: "Chrome 웹 스토어 공개(2026.09)" }],
     urlList: [
       {
@@ -34,11 +34,11 @@ const projects: ProjectInfo[] = [
     ],
     image: "/images/work/notwork-popup.webp",
     imageAlt: "Notwork 팝업 화면. 녹화할 탭을 고르고 녹화 시작을 누릅니다.",
-    summary: "고객 화면을 녹화하며 HAR와 네트워크, 콘솔 로그를 함께 캡처해 전달하는 도구입니다. 직접 만들어 Chrome 웹 스토어에 배포했고, 지금은 운영 이슈 원인 분석에 직접 활용합니다.",
+    summary: "고객은 개발자 도구를 열 수 없어 원격 대응에 쓸 재현 근거가 부족했습니다. 그래서 QC와 고객지원이 쓸 Chrome 확장 프로그램 Notwork를 만들었습니다.",
     points: [
-      "문제: 고객은 개발자 도구를 열 수 없어 원격 대응 때 재현 근거 부족. Sentry는 비용 때문에 필요한 로그만 수집합니다.",
-      "해결: Chrome DevTools Protocol로 버그 구간의 네트워크 요청과 콘솔 로그를 한 타임라인에 기록하고 쿠키와 토큰을 마스킹합니다. HAR 포함 zip 하나로 내보냅니다.",
-      "배포: 사내 보안 프로그램의 설치 차단, 2026년 9월 Chrome 웹 스토어 공개",
+      "화면 녹화와 HAR, 네트워크 로그, 콘솔 로그를 한 타임라인에 기록합니다.",
+      "기록은 쿠키와 토큰을 마스킹해 zip으로 내려받습니다.",
+      "2026년 9월 Chrome 웹 스토어에 공개했고 운영 이슈 원인 분석에 쓰고 있습니다.",
     ],
     techStack: "WXT, Manifest V3, Chrome DevTools Protocol",
   },
@@ -52,10 +52,11 @@ const projects: ProjectInfo[] = [
       { name: "Website", href: "https://dr-serial-website.vercel.app" },
       { name: "GitHub", href: "https://github.com/bamin0422/dr-serial" },
     ],
-    summary: "Serial, TCP, UDP, BLE 장비 통신을 Electron 앱 하나에서 보고, 연결한 LLM이 받은 데이터를 분석합니다.",
+    summary: "Serial, TCP, UDP, BLE 통신을 한 앱에서 확인하려고 React와 TypeScript 기반 Electron 앱을 만들었습니다.",
     points: [
-      "Anthropic, OpenAI, Gemini, Ollama 등 LLM을 연결해 씁니다.",
-      "Google 로그인, 설정 동기화, 자동 업데이트를 갖췄고 3개 OS 빌드를 자동화했습니다.",
+      "수신 데이터는 LangChain으로 연동한 Anthropic, OpenAI, Gemini, Ollama의 LLM이 분석합니다.",
+      "설정은 Supabase로 동기화합니다. macOS, Windows, Linux 빌드는 GitHub Actions로 자동화했습니다.",
+      "프로토콜별 실시간 통신 동작과 LLM 기반 이상 패턴 탐지를 직접 검증하고 있습니다.",
     ],
     techStack:
       "Electron, React, TypeScript, electron-vite, Tailwind CSS, Radix UI, Zustand, LangChain, serialport, Supabase, electron-updater",
@@ -63,7 +64,7 @@ const projects: ProjectInfo[] = [
   {
     keyword: "Portfolio",
     title: "로컬 포트 관리 데스크톱 앱",
-    metrics: [{ value: "62~79ms", label: "포트 자동 스캔(기존 1,253ms)" }],
+    metrics: [{ value: "62~79ms", label: "포트 자동 스캔(기존 1,253ms, 약 94~95% 감소)" }],
     icon: "p-portfolio",
     image: "/images/projects/portfolio-demo.gif",
     imageAlt: "Portfolio 앱에서 포트 목록과 미리보기, Claude 명령을 사용하는 데모",
@@ -72,10 +73,11 @@ const projects: ProjectInfo[] = [
       { name: "GitHub", href: "https://github.com/bamin0422/portfolio" },
       { name: "Download", href: "https://github.com/bamin0422/portfolio/releases/latest" },
     ],
-    summary: "로컬 포트 관리 데스크톱 앱입니다. 개발 서버를 여러 개 띄울 때 어느 포트가 무엇인지 보여 줍니다.",
+    summary: "개발 서버를 여러 개 띄우면 포트별 실행 내용과 미리보기, 로그를 한곳에서 보기 어려웠습니다. 그래서 열린 포트를 감지하는 Electron 앱을 만들었습니다.",
     points: [
-      "Electron 웹뷰를 Claude가 직접 조작하는 MCP 서버를 앱에 내장했습니다.",
-      "포트 자동 스캔은 약 16~20배 빨라졌습니다. 1,253ms에서 62~79ms로 줄었습니다.",
+      "Playwright로 조작할 수 없는 웹뷰에는 webContents 제어용 MCP 서버를 내장해 Claude가 미리보기를 직접 조작합니다.",
+      "로그 추가를 프레임당 한 번으로 제한하고 포트 확인 결과를 캐시해 자동 스캔 시간을 1,253ms에서 62~79ms로 약 94~95% 줄였습니다.",
+      "로그가 몰려도 응답 지연은 35ms였습니다.",
     ],
     techStack: "Electron, JavaScript, MCP, Claude Code CLI",
   },
