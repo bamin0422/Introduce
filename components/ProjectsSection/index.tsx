@@ -5,26 +5,33 @@ import { ProjectInfo } from "./types";
 
 const projects: ProjectInfo[] = [
   {
-    keyword: "쿠리만쥬 오피스",
-    title: "Orca 위에 역할별 AI 봇 팀을 꾸린 업무 체계",
-    metrics: [
-      { value: "7", label: "역할별 봇" },
-      { value: "4", label: "그룹 대화방" },
-      { value: "9", label: "정기 자동화" },
+    keyword: "Portfolio",
+    title: "포트가 너무 많을 때: 로컬 포트 관리 데스크톱 앱",
+    icon: "p-portfolio",
+    image: "/images/projects/portfolio-demo.gif",
+    imageAlt: "Portfolio 앱에서 포트 목록과 미리보기, Claude 명령을 사용하는 데모",
+    period: "2026.07 ~",
+    urlList: [
+      { name: "GitHub", href: "https://github.com/bamin0422/portfolio" },
+      { name: "Download", href: "https://github.com/bamin0422/portfolio/releases/latest" },
     ],
+    summary: "개발 서버를 여러 개 띄워 두면 포트마다 실행 중인 항목과 미리보기, 로그를 한곳에서 보기 어려웠습니다. 그래서 열린 포트를 감지하는 Electron 앱을 만들었고 Playwright로 조작할 수 없는 웹뷰에는 webContents 제어용 MCP 서버를 내장해 Claude가 미리보기를 직접 조작하도록 했습니다.",
+    points: [],
+    techStack: "Electron, JavaScript, MCP, Claude Code CLI",
+  },
+  {
+    keyword: "Orca 멀티 에이전트 팀",
+    title: "똑똑한 팀원들과 일하기",
     href: "/office",
     image: "/videos/kurimanju-office-16x9.gif",
-    imageAlt: "쿠리만쥬 오피스 소개 영상의 미리보기 GIF. 누르면 /office로 이동합니다.",
-    summary: "이슈 처리, 검수, 의존성 점검, 리뷰 요청, 보고를 역할이 다른 봇 일곱이 나눠 맡습니다. 소개 영상과 사례는 /office에서 볼 수 있습니다.",
-    points: [
-      "봇마다 SOUL.md에 정체와 일하는 방식을, MEMORY.md에 누적 기억을 둡니다.",
-      "삭제, 외부 게시, 운영 배포처럼 되돌리기 어려운 일만 사람이 승인합니다.",
-    ],
+    imageAlt: "AI 에이전트 팀 소개 영상의 미리보기 GIF. 누르면 /office로 이동합니다.",
+    summary: "AI의 고도화로 맡는 업무가 많아지면서 가끔 이슈나 일정을 놓칠 때가 생겼습니다. 이를 보완해 줄 저만의 에이전트를 꾸준히 고민한 끝에 Orca의 Bot으로 멀티 에이전트 팀을 구성했습니다.",
+    points: [],
     techStack: "Orca, Claude Code, Sentry MCP, Jira REST API, ego-browser",
   },
   {
     keyword: "Notwork",
-    title: "QC와 고객지원을 위한 버그 구간 녹화 Chrome 확장",
+    title: "개발자 도구를 열 수 없는 고객을 위한 Chrome 확장 프로그램",
     metrics: [{ value: "v1.0.0", label: "Chrome 웹 스토어 공개(2026.09)" }],
     urlList: [
       {
@@ -34,11 +41,11 @@ const projects: ProjectInfo[] = [
     ],
     image: "/images/work/notwork-popup.webp",
     imageAlt: "Notwork 팝업 화면. 녹화할 탭을 고르고 녹화 시작을 누릅니다.",
-    summary: "고른 창의 네트워크 요청과 콘솔 로그를 녹화해 HAR가 든 zip 파일 하나로 내보냅니다.",
+    summary: "Sentry에는 비용 때문에 30만 건 정도만 쌓을 수 있었고 고객사에서는 개발자 도구를 열 수 없어 원격 대응에 필요한 재현 근거가 부족했습니다. 그래서 재현 과정을 파일 하나로 남기는 Notwork를 개발했습니다.",
     points: [
-      "시작부터 정지까지의 구간만 기록합니다. 녹화 중에 마커를 추가할 수 있습니다.",
-      "zip에는 network.har, console.ndjson, timeline.ndjson, screenshots가 들어가고 화면 녹화 screen.webm은 선택입니다.",
-      "Chrome DevTools Protocol로 네트워크와 콘솔을 같은 시간축에 기록합니다. 쿠키와 토큰은 마스킹합니다.",
+      "화면 녹화와 HAR, 네트워크 로그, 콘솔 로그를 한 타임라인에 기록합니다.",
+      "쿠키와 토큰은 마스킹한 뒤 zip으로 내려받습니다.",
+      "2026년 9월 Chrome 웹 스토어에 공개했습니다.",
     ],
     techStack: "WXT, Manifest V3, Chrome DevTools Protocol",
   },
@@ -52,32 +59,14 @@ const projects: ProjectInfo[] = [
       { name: "Website", href: "https://dr-serial-website.vercel.app" },
       { name: "GitHub", href: "https://github.com/bamin0422/dr-serial" },
     ],
-    summary: "Serial, TCP, UDP, BLE 장비 통신을 Electron 앱 하나에서 보고, 연결한 LLM이 받은 데이터를 분석합니다.",
+    summary: "Serial, TCP, UDP, BLE 통신을 한 앱에서 확인하려고 React와 TypeScript 기반 Electron 앱을 만들었습니다.",
     points: [
-      "Anthropic, OpenAI, Gemini, Ollama 등 LLM을 연결해 씁니다.",
-      "Google 로그인, 설정 동기화, 자동 업데이트를 갖췄고 3개 OS 빌드를 자동화했습니다.",
+      "수신 데이터는 LangChain으로 연동한 Anthropic, OpenAI, Gemini, Ollama의 LLM이 분석합니다.",
+      "설정은 Supabase로 동기화합니다. macOS, Windows, Linux 빌드는 GitHub Actions로 자동화했습니다.",
+      "프로토콜별 실시간 통신 동작과 LLM 기반 이상 패턴 탐지를 직접 검증하고 있습니다.",
     ],
     techStack:
       "Electron, React, TypeScript, electron-vite, Tailwind CSS, Radix UI, Zustand, LangChain, serialport, Supabase, electron-updater",
-  },
-  {
-    keyword: "Portfolio",
-    title: "로컬 포트 관리 데스크톱 앱",
-    metrics: [{ value: "62~79ms", label: "포트 자동 스캔(기존 1,253ms)" }],
-    icon: "p-portfolio",
-    image: "/images/projects/portfolio-demo.gif",
-    imageAlt: "Portfolio 앱에서 포트 목록과 미리보기, Claude 명령을 사용하는 데모",
-    period: "2026.07 ~",
-    urlList: [
-      { name: "GitHub", href: "https://github.com/bamin0422/portfolio" },
-      { name: "Download", href: "https://github.com/bamin0422/portfolio/releases/latest" },
-    ],
-    summary: "개발 서버를 여러 개 띄울 때 어느 포트가 무엇인지 보여 주는 Electron 데스크톱 앱입니다.",
-    points: [
-      "Electron 웹뷰를 Claude가 직접 조작하는 MCP 서버를 앱에 내장했습니다.",
-      "포트 자동 스캔을 1,253ms에서 62~79ms로 줄였습니다.",
-    ],
-    techStack: "Electron, JavaScript, MCP, Claude Code CLI",
   },
 ];
 

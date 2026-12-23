@@ -232,7 +232,7 @@ function Flow({ v }: { v: Extract<Visual, { kind: "flow" }> }) {
             >
               <span className="block font-semibold">{s.label}</span>
               {s.sub && (
-                <span className={cn("mt-0.5 block text-[11px]", s.kind === "end" ? "text-white/80" : "text-muted-foreground")}>
+                <span className={cn("mt-0.5 block text-xs", s.kind === "end" ? "text-white/80" : "text-muted-foreground")}>
                   {s.sub}
                 </span>
               )}
