@@ -227,9 +227,6 @@ export const experience: Experience[] = [
         title: "사내망 환경을 위한 AI 개발 도구와 사내 전파",
         stack: "NestJS, Claude Code, Bitbucket 웹훅, RAG, MCP SDK, Orca, CVE JSON 5, CycloneDX, Dependency-Track, Grafana",
         result: "AI 코드 리뷰, 보안 취약점 매일 감시와 메일 알림",
-        images: [
-          { src: "/images/work/review-architecture.webp", alt: "AI PR 코드리뷰 서버의 구성도. Bitbucket 웹훅을 받아 Claude CLI가 리뷰하고 실패하면 Ollama가 대신합니다." },
-        ],
         detailLink: { label: "AI 에이전트 팀 소개 영상 보기", href: "/office" },
         sections: [
           {
