@@ -67,7 +67,7 @@ export function ProjectCard({ projectInfo }: Props) {
       </CardHeader>
       <CardContent className="flex-1 space-y-5">
         <p className="text-sm leading-relaxed text-muted-foreground">{projectInfo.summary}</p>
-        <ParList items={projectInfo.points} />
+        {projectInfo.points.length > 0 && <ParList items={projectInfo.points} />}
         {projectInfo.visuals?.map((v) => <Viz key={v.title} v={v} />)}
         <div className="flex flex-wrap gap-1.5 pt-1">
           {projectInfo.techStack.split(", ").map((tech) => (

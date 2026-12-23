@@ -1,7 +1,7 @@
 import Reveal from "@web/components/motion/Reveal";
 import { resumeData } from "@web/data/resume";
 
-/** 수상 이력과 논문을 날짜와 함께 한 줄씩 나열한다 */
+/** 수상 이력, 논문, 외부에 실은 글을 날짜와 함께 한 줄씩 나열한다 */
 export default function AwardsSection() {
   return (
     <section id="awards" className="scroll-mt-24">
@@ -32,6 +32,17 @@ export default function AwardsSection() {
               <li key={p.title} className="py-4">
                 <p>{p.title}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{p.date}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal className="md:col-span-2">
+          <h3 className="mb-4 text-sm font-semibold text-muted-foreground">글</h3>
+          <ul className="divide-y divide-border/60 border-y border-border/60">
+            {resumeData.articles.map((a) => (
+              <li key={a.url} className="py-4">
+                <a href={a.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">{a.title}</a>
+                <p className="mt-1 text-sm text-muted-foreground">{a.venue} · {a.date}</p>
               </li>
             ))}
           </ul>
