@@ -49,7 +49,7 @@ export const axes: Axis[] = [
     facts: [
       "설정 페이지 80여 개에 권한 처리까지 포함한 공통 패턴을 적용",
       "업무 흐름의 단계마다 Claude Code 스킬을 만들어 설치 패키지로 팀에 공유",
-      "사내망 Bitbucket Server 9에 붙일 AI PR 리뷰 서버를 만들어 전사로 퍼뜨림",
+      "사내망 Bitbucket Server 9에 붙일 AI PR 리뷰 서버를 만들어 부서 단위로 확산",
     ],
   },
   {
@@ -261,7 +261,7 @@ export const automations: Automation[] = [
     video: { src: "/videos/office-cve.mp4", poster: "/videos/office-cve-poster.jpg", label: "CVE 점검 파이프라인이 동작하는 모습 영상" },
     title: "CVE 점검 파이프라인",
     problem:
-      "새 취약점은 매일 공개되는데 프론트엔드 앱 4개에 설치된 구성요소가 앱마다 1,879~2,293개라 사람이 일일이 확인하기 어려웠습니다.",
+      "사내망이라 Dependabot 같은 의존성 취약점 알림 도구를 쓸 수 없었습니다. 새 취약점은 매일 공개되는데 프론트엔드 앱 4개에 설치된 구성요소가 앱마다 1,879~2,293개라 사람이 일일이 확인하기 어려웠습니다.",
     design: [
       "전날 대비 차이를 보고하는 점검 파이프라인을 설계하고 구현했습니다. cve.org의 변경분을 받아 pnpm 잠금 파일의 설치 버전과 대조합니다. 결과는 영향 있음, 확인 필요, 범위 밖으로 나눕니다. 제품명 체계가 달라 이름만 같은 다른 생태계의 제품은 걸러 냅니다.",
       "의존성 목록을 외부 조회 서비스에 보내지 않으려고 변경분을 내려받아 안에서 대조합니다. 하루를 건너뛰어도 마지막으로 확인한 시점부터 이어받아 누락되지 않게 설계했습니다.",
@@ -284,13 +284,13 @@ export const automations: Automation[] = [
     id: "review",
     video: { src: "/videos/office-review.mp4", poster: "/videos/office-review-poster.jpg", label: "AI 코드리뷰 흐름 영상" },
     title: "AI 코드리뷰",
-    problem: "10년 넘게 쌓인 서비스를 급히 이관한 뒤 결함 이슈가 수천 건 쌓였습니다. 리뷰 없이 승인만 누르고 머지되는 PR이 생겼습니다. 사내망 설치형 Bitbucket Server 9을 써서 CodeRabbit이나 Dependabot 같은 외부 도구를 붙일 수 없어 직접 만들었습니다.",
+    problem: "10년 넘게 쌓인 서비스를 급히 이관한 뒤 결함 이슈가 수천 건 쌓였습니다. 리뷰 없이 승인만 누르고 머지되는 PR이 생겼습니다. 사내망 설치형 Bitbucket Server 9을 써서 CodeRabbit 같은 외부 도구를 붙일 수 없어 직접 만들었습니다.",
     design: [
       "코드 저장소의 웹훅으로 PR 이벤트를 받아 Claude Code CLI로 리뷰하고 인라인 댓글을 남기는 NestJS 서버를 만들었습니다.",
       "코드베이스의 맥락을 반영하도록 프로젝트 컨벤션 문서와 같은 저장소의 과거 리뷰를 골라 함께 전달했습니다. Claude 호출이 두 번 실패하면 Ollama 모델이 대신 리뷰합니다.",
       "위험한 PR을 가려내려고 변경 규모, 핵심 경로, 테스트 부재 등 7가지 기준으로 영향도를 100점 만점으로 계산했습니다. 기준(기본 70점) 이상이면 NEEDS_WORK로 표시했습니다.",
     ],
-    result: "전사로 퍼져 쓰였습니다. 반복되던 컨벤션 지적은 자동 리뷰가 맡습니다. 리뷰어는 로직 검토에 집중합니다.",
+    result: "팀에서 시작해 부서 단위로 확산되었습니다. 반복되던 컨벤션 지적은 자동 리뷰가 맡습니다. 리뷰어는 로직 검토에 집중합니다.",
     flow: {
       label: "PR 등록에서 인라인 댓글까지 이어지는 리뷰 애니메이션",
       variant: "review",

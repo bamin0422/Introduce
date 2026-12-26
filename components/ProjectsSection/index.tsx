@@ -6,7 +6,7 @@ import { ProjectInfo } from "./types";
 const projects: ProjectInfo[] = [
   {
     keyword: "Portfolio",
-    title: "포트가 너무 많을 때: 로컬 포트 관리 데스크톱 앱",
+    title: "Portfolio, 로컬 포트 관리 데스크톱 앱",
     icon: "p-portfolio",
     image: "/images/projects/portfolio-demo.gif",
     imageAlt: "Portfolio 앱에서 포트 목록과 미리보기, Claude 명령을 사용하는 데모",
@@ -21,17 +21,17 @@ const projects: ProjectInfo[] = [
   },
   {
     keyword: "Orca 멀티 에이전트 팀",
-    title: "똑똑한 팀원들과 일하기",
+    title: "Orca 멀티 에이전트 팀 구성과 사내 전파",
     href: "/office",
     image: "/videos/kurimanju-office-16x9.gif",
     imageAlt: "AI 에이전트 팀 소개 영상의 미리보기 GIF. 누르면 /office로 이동합니다.",
-    summary: "AI의 고도화로 맡는 업무가 많아지면서 가끔 이슈나 일정을 놓칠 때가 생겼습니다. 이를 보완해 줄 저만의 에이전트를 꾸준히 고민한 끝에 Orca의 Bot으로 멀티 에이전트 팀을 구성했습니다.",
+    summary: "AI의 고도화로 맡는 업무가 많아지면서 가끔 이슈나 일정을 놓칠 때가 생겼습니다. 이를 보완해 줄 저만의 에이전트를 꾸준히 고민한 끝에 Orca의 Bot으로 멀티 에이전트 팀을 구성했습니다. Orca 봇 활용을 회사에서 처음 도입해 사내 팀에 전파했습니다.",
     points: [],
     techStack: "Orca, Claude Code, Sentry MCP, Jira REST API, ego-browser",
   },
   {
     keyword: "Notwork",
-    title: "개발자 도구를 열 수 없는 고객을 위한 Chrome 확장 프로그램",
+    title: "버그 재현 근거를 남기는 Chrome 확장 프로그램 Notwork",
     metrics: [{ value: "v1.0.0", label: "Chrome 웹 스토어 공개(2026.09)" }],
     urlList: [
       {
