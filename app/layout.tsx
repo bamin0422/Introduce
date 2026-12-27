@@ -10,7 +10,7 @@ const mono = JetBrains_Mono({
 });
 
 const ogImage = {
-  url: "/images/og-20261227.jpg",
+  url: "/images/og-20261228.jpg",
   width: 1200,
   height: 630,
   alt: "민대인, Frontend Developer",
