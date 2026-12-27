@@ -47,7 +47,7 @@ function Monorepo() {
       </div>
       <p className="mb-2 mt-3 text-xs font-semibold text-muted-foreground">함께 운영하는 레거시 서비스</p>
       <div className="grid gap-2 sm:grid-cols-3">
-        <Box title="그룹웨어">Backbone.js</Box>
+        <Box title="그룹웨어">Backbone.js를 콘텐츠 영역에 마운트하는 런타임 통합</Box>
         <Box title="경리회계">Ext.js. React 화면이 마운트된 뒤 마이크로로더를 불러옵니다.</Box>
         <Box title="메일">JSP 기반 iframe</Box>
       </div>
@@ -92,8 +92,8 @@ function Performance() {
   return (
     <Figure title="첫 방문과 재방문을 나눈 개선">
       <div className="rounded-xl bg-card p-3">
-        <p className="text-xs font-semibold text-primary">첫 방문: Brotli 사전 압축</p>
-        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">빌드할 때 .br과 .gz 파일을 만들고 nginx의 brotli_static으로 보냅니다.</p>
+        <p className="text-xs font-semibold text-primary">첫 방문: Brotli 도입 진행 중</p>
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">gzip(압축 레벨 9)과 Brotli를 비교한 테스트 결과입니다.</p>
         <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
           {[["17~26%", "LCP 감소"], ["22~24%", "전송량 감소"]].map(([v, l]) => (
             <div key={l}>
@@ -164,9 +164,9 @@ function Sentry() {
         kind: "flow",
         title: "에러 수집에서 수정 PR까지",
         steps: [
-          { label: "수집", sub: "화면 렌더링 오류와 처리되지 않은 오류" },
-          { label: "필터와 태그", sub: "beforeSend, 고객사 태그" },
-          { label: "주간 리포트", sub: "목요일, 7일치, P0~P3" },
+          { label: "수집", sub: "White Page를 일으키는 오류와 API 5xx" },
+          { label: "필터와 태그", sub: "beforeSend, companyId와 userId" },
+          { label: "주간 리포트", sub: "매주 자동 발송, P0~P3" },
           { label: "원인 분석", sub: "직접 만든 스킬" },
           { label: "조치", sub: "Jira 이슈와 수정 PR", kind: "end" },
         ],

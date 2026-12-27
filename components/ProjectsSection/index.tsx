@@ -25,7 +25,7 @@ const projects: ProjectInfo[] = [
     href: "/office",
     image: "/videos/kurimanju-office-16x9.gif",
     imageAlt: "AI 에이전트 팀 소개 영상의 미리보기 GIF. 누르면 /office로 이동합니다.",
-    summary: "AI의 고도화로 맡는 업무가 많아지면서 가끔 이슈나 일정을 놓칠 때가 생겼습니다. 이를 보완해 줄 저만의 에이전트를 꾸준히 고민한 끝에 Orca의 Bot으로 멀티 에이전트 팀을 구성했습니다. Orca 봇 활용을 회사에서 처음 도입해 사내 팀에 전파했습니다.",
+    summary: "맡는 업무가 넓어지면서 늘어난 이슈와 일정을 제때 챙기고자 멀티 에이전트 팀을 구성해 정해진 시간에 이슈 점검과 해결을 자동화했습니다. Orca 봇을 회사에 처음 도입해 팀에 전파했습니다.",
     points: [],
     techStack: "Orca, Claude Code, Sentry MCP, Jira REST API, ego-browser",
   },
@@ -41,7 +41,7 @@ const projects: ProjectInfo[] = [
     ],
     image: "/images/work/notwork-popup.webp",
     imageAlt: "Notwork 팝업 화면. 녹화할 탭을 고르고 녹화 시작을 누릅니다.",
-    summary: "Sentry에는 비용 때문에 30만 건 정도만 쌓을 수 있었고 고객사에서는 개발자 도구를 열 수 없어 원격 대응에 필요한 재현 근거가 부족했습니다. 그래서 재현 과정을 파일 하나로 남기는 Notwork를 개발했습니다.",
+    summary: "고객사에서 개발자 도구를 확인할 수 없어, QC팀과 고객지원팀이 재현 근거를 남길 수 있도록 Notwork를 개발했습니다.",
     points: [
       "화면 녹화와 HAR, 네트워크 로그, 콘솔 로그를 한 타임라인에 기록합니다.",
       "쿠키와 토큰은 마스킹한 뒤 zip으로 내려받습니다.",

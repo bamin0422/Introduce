@@ -50,7 +50,7 @@ export default function OfficePage() {
         </Link>
         <h1 className="mt-6 font-display text-3xl font-bold tracking-tight sm:text-4xl">쿠리만쥬 오피스</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          한 번 배운 기술을 여러 분야에 활용해 일을 자동화하고 사람들을 돕는 연결의 가치로 만든 업무 체계입니다. Orca 위에서 봇마다 페르소나를 부여하고 프로젝트별 그룹 대화방으로 봇들을 오케스트레이션합니다.
+          한 번 배운 기술을 여러 분야에 적용해 업무를 자동화하고 사람들에게 도움을 주려고 만든 업무 체계입니다. Orca 위에서 봇마다 페르소나를 부여하고 프로젝트별 그룹 대화방으로 봇들을 오케스트레이션합니다.
         </p>
 
         <div className="glass mt-8 overflow-hidden rounded-[var(--radius)]">

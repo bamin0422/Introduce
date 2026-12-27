@@ -1,4 +1,4 @@
-/** 사이트 내용의 기준은 이력서 v41(2026-12-26)입니다. 여기에 없는 사실과 숫자는 넣지 않습니다. */
+/** 사이트 내용의 기준은 이력서 v51(2026-12-27)입니다. 여기에 없는 사실과 숫자는 넣지 않습니다. */
 
 export interface Award {
   title: string;
@@ -82,7 +82,7 @@ export interface SkillAxis {
 }
 
 export const INTRO = [
-  "Learn Once, Write Anywhere를 모토로 삼고 있습니다. 한 번 배운 기술을 여러 분야에 적용해 업무를 자동화하고 사람들에게 도움을 주는 연결의 가치를 아는 프론트엔드 개발자를 꿈꾸고 있습니다.",
+  "Learn Once, Write Anywhere를 모토로, 한 번 배운 기술을 여러 분야에 적용해 업무를 자동화하고 사람들에게 도움을 주는 프론트엔드 개발자를 지향합니다.",
 ];
 
 /** About me 아래 "일하는 방식" 블록. 문안은 대인님이 확정했으므로 고치지 않는다. */
@@ -113,11 +113,11 @@ export const summaryCards: SummaryCard[] = [
     id: "daouoffice",
     title: "다우오피스 3.0에서 4.0으로 옮긴 프론트엔드 구축과 운영, 사용자 경험 개선",
     stack: "Next.js, TypeScript, Jotai, TanStack Query, Turborepo",
-    result: "JSP 웹메일의 React 전환, Web Vitals 측정과 캐시·압축 개선, 전환 과정의 트러블슈팅",
+    result: "마이크로 프론트엔드 전환, JSP 웹메일의 React 전환, Web Vitals 측정과 캐싱 정책 수립",
     href: "#daouoffice",
     metrics: [
-      { value: "17~26%", label: "LCP 감소(로컬 nginx 비교)" },
-      { value: "22~24%", label: "전송량 감소(로컬 nginx 비교)" },
+      { value: "17~26%", label: "LCP 감소(Brotli 테스트 결과)" },
+      { value: "22~24%", label: "전송량 감소(Brotli 테스트 결과)" },
     ],
   },
   {
@@ -131,12 +131,12 @@ export const summaryCards: SummaryCard[] = [
   {
     id: "ai-tools",
     title: "사내망 환경을 위한 AI 개발 도구와 사내 전파",
-    stack: "NestJS, Claude Code, RAG, MCP, Orca, Dependency-Track",
+    stack: "NestJS, Claude Code, RAG, Orca, Dependency-Track",
     result: "AI 코드 리뷰, 보안 취약점 매일 감시와 메일 알림",
     href: "#ai-tools",
     metrics: [
       { value: "약 4,800건", label: "18개 레포에서 남긴 리뷰 코멘트" },
-      { value: "약 83.33%", label: "부서 설문에서 만족하며 사용" },
+      { value: "83.33%", label: "부서 설문 만족도" },
     ],
   },
   {
@@ -158,32 +158,32 @@ export const experience: Experience[] = [
         id: "daouoffice",
         title: "다우오피스 3.0에서 4.0으로 옮긴 프론트엔드 구축과 운영, 사용자 경험 개선",
         stack: "Next.js, TypeScript, Jotai, TanStack Query, pnpm Workspace, Turborepo, Playwright, Jenkins, Grafana, Skeleton UI",
-        result: "JSP 웹메일의 React 전환, Web Vitals 측정과 캐시·압축 개선, 전환 과정의 트러블슈팅",
+        result: "마이크로 프론트엔드 전환, JSP 웹메일의 React 전환, Web Vitals 측정과 캐싱 정책 수립",
         sections: [
           {
-            heading: "3.0 → 4.0 전환 과정의 트러블슈팅",
+            heading: "3.0 → 4.0 마이크로 프론트엔드 전환",
             paragraphs: [
-              "다우오피스 3.0은 Backbone.js와 여러 서비스가 결합된 형태로 10년 동안 유지보수되어 전체를 한 번에 4.0으로 통합하고 현대적인 프론트엔드 환경을 도입하기에는 무리가 있었습니다. 그룹웨어는 Backbone.js, 경리회계는 Ext.js, 메일은 JSP 기반 iframe으로 구성되어 있어 모든 서비스를 Next.js로 새로 만들기 어려웠기 때문입니다.",
-              "그래서 관리자 사이트와 시스템 관리자 사이트는 통합설정으로 합치고 경영업무포털에서는 경리회계와 일부 시스템 관리자 서비스를 불러오도록 마이크로 프론트엔드를 구성했습니다. 또한 각 프레임워크의 특성에 맞춰 연동 문제를 해결하려고 노력했습니다. 경영업무포털에서는 경리회계의 Ext.js 로더인 마이크로로더와 React 화면이 뜨는 순서가 엇갈릴 때 흰 화면이 나오는 경쟁 상태가 있어 React 화면이 마운트된 뒤 마이크로로더를 불러오도록 로드 시점을 조정해 해결했습니다.",
+              "10년간 유지보수된 다우오피스 3.0은 Backbone.js, Ext.js, JSP가 섞여 있었습니다. 그래서 전체를 Next.js로 옮기는 대신 여러 유관 부서와 기존 프레임워크를 함께 쓰는 마이크로 프론트엔드 구조로 전환했습니다.",
+              "그룹웨어는 Backbone.js를 콘텐츠 영역에 마운트하는 런타임 통합으로, 관리자 사이트는 Next.js 통합설정으로, 경영업무포털은 경리회계 Ext.js 등을 불러오는 마이크로 프론트엔드로 구성했습니다. 경영업무포털에서는 Ext.js 로더인 마이크로로더와 React 화면이 뜨는 순서가 엇갈릴 때 흰 화면이 나오는 경쟁 상태가 있어, React 화면이 마운트된 뒤 마이크로로더를 불러오도록 로드 시점을 조정해 해결했습니다.",
+              "공통 영역은 layout.tsx에 두어 화면 속도를 유지했고 Turborepo 태스크 캐싱으로 바뀐 패키지만 다시 빌드해 빌드 시간 단축을 추진했습니다. 현재 여러 프레임워크를 결합한 구조로 운영하고 있습니다.",
             ],
             diagram: "monorepo",
           },
           {
             heading: "다우오피스 JSP 웹메일 React 전환",
             paragraphs: [
-              "웹메일도 마찬가지로 오래 유지되어 온 JSP 기반 서비스였고 iframe으로 띄우다 보니 화면마다 URL이 따로 없었습니다. 커뮤니티에서 멤버에게 메일을 보내려 할 때 메일 쓰기 화면 대신 메일 홈이 열리는 것처럼, 다른 서비스에서 메일의 특정 화면으로 바로 이동하기 어려웠습니다.",
-              "그래서 프론트엔드파트는 React로 옮기기로 결정했고 하네스 엔지니어링을 도입해 동료들과 SDD(스펙 주도 개발)로 진행했습니다. 스펙 단위로 일을 나눴고 저는 주로 메일 쓰기와 메일 환경설정 기능 개발에 참여했습니다. 처음에는 AI가 기존 웹메일의 컨텍스트를 모른 채 화면을 옮겨 문제가 있었습니다.",
-              "이후 JSP 레포부터 분석하게 해 서버에서 내려주는 값과 조건 분기, 화면 스크립트의 이벤트와 요청 파라미터를 기능별 스펙 문서로 정리했습니다. 작업 전에는 이 문서와 팀 컨벤션을 컨텍스트로 넣었습니다. JSP의 화면 로직과 API 호출부는 기존 FSD 아키텍처에 맞춰 분리해 옮기도록 구성했습니다. 컨텍스트 범위가 넓어지면서 AI가 화면을 추정해 그리는 문제가 생겨 추정하지 않도록 지침을 두었습니다.",
-              "기획서와 기능별로 대조한 뒤 테스트 코드와 E2E 테스트로 검증해 오래 옮기지 못했던 웹메일을 팀의 자산으로 만들었습니다.",
+              "JSP 레거시를 계속 유지하는 대신 여러 서비스 중 처음으로 웹메일을 React로 시범 전환했습니다. 기존에는 iframe으로 띄우다 보니 화면마다 URL이 따로 없어 다른 서비스에서 메일의 특정 화면으로 바로 이동하기 어려웠습니다.",
+              "하네스 엔지니어링과 SDD(스펙 주도 개발)를 도입해 스펙 단위로 일을 나눴고 저는 메일 쓰기와 환경설정 개발을 담당했습니다. 초기에는 AI가 기존 웹메일의 맥락을 모른 채 화면을 옮기는 문제가 있어, JSP 레포부터 분석하고 화면 로직과 API 호출부를 FSD 아키텍처에 맞춰 분리하도록 개선했습니다.",
+              "JSP의 응답 값과 조건 분기, 이벤트를 기능별 스펙 문서로 정리해 AI가 화면을 추정하지 않게 했습니다. 테스트 코드와 E2E 테스트로 검증해 화면 이동과 이벤트를 프론트엔드 파트에서 직접 처리할 기반을 마련했습니다.",
             ],
             diagram: "webmail",
           },
           {
             heading: "Web Vitals 측정과 성능 개선",
             paragraphs: [
-              "운영 중 화면이 무겁다는 피드백을 받아 먼저 메모리 누수를 의심했습니다. 앱별로 화면을 10회씩 오가며 Chrome 개발자 도구로 힙 스냅샷을 찍고 전후에 남은 객체를 비교했지만 누수는 아니었습니다. 그래서 화면을 불러오는 과정에 원인이 있는지 확인하려고 Lighthouse로 화면별 LCP, FCP, CLS, TBT를 측정했고, 리소스를 새로 받는 첫 방문과 캐시를 쓰는 재방문으로 나눠 개선했습니다.",
-              "먼저 첫 방문에서는 용량이 큰 레거시 JS와 CSS가 부담이었기 때문에 gzip보다 파일이 21.8% 작아지는 Brotli를 적용했습니다. 요청마다 압축하지 않도록 빌드할 때 .br과 .gz 파일을 미리 만들고 nginx가 brotli_static으로 보내도록 구성했습니다. 그 결과 운영 파일을 로컬 nginx에 올려 홈, 결재, Works 화면을 비교했을 때 LCP는 17~26%, 전송량은 22~24% 줄었습니다.",
-              "이어서 재방문에서는 이미 받은 파일을 다시 받지 않으면서도 배포한 내용은 바로 보이도록 파일이 바뀌는 시점에 맞춰 캐시 정책을 나눴습니다. HTML은 5분만 캐시한 뒤 서버에 다시 확인하고(max-age=300, must-revalidate), /_next/static의 JS와 CSS는 내용이 바뀌면 파일 이름의 해시도 바뀌므로 1년 immutable로 캐시했습니다. 해시가 없는 레거시 파일은 주소의 ?rev= 값을 릴리스 버전에 맞춰 버전이 바뀔 때만 새로 받게 했습니다. 이렇게 정책을 나눈 뒤로 배포 후 구버전이 남는 문제는 다시 생기지 않았습니다.",
+              "화면이 무겁다는 피드백을 받고 메모리 누수부터 의심했으나 힙 스냅샷에서 이상이 없었습니다. 그래서 Lighthouse로 첫 방문과 재방문의 로딩 속도를 측정해 비교 분석했습니다.",
+              "첫 방문 로딩을 줄이고자 gzip(압축 레벨 9)과 Brotli를 비교 검토했습니다. 운영 파일을 로컬 Nginx에 올려 홈, 결재, Works 화면을 테스트한 결과 Brotli에서 LCP는 17~26%, 전송량은 22~24% 감소했습니다. IE는 Brotli를 지원하지 않지만 고객사 대상 IE 지원이 끝나 적용에 제약이 없음을 확인했고 현재 도입을 진행 중입니다.",
+              "재방문 로딩을 줄이고자 해시가 붙은 정적 리소스를 1년 immutable로 캐싱해, 서버에 다시 요청하지 않고 브라우저 캐시에서 바로 불러오도록 개선했습니다. HTML은 max-age 5분, 레거시 파일은 rev 쿼리로 버전을 구분해 배포 후 예전 화면이 남는 문제도 방지했습니다.",
             ],
             diagram: "performance",
           },
@@ -206,16 +206,17 @@ export const experience: Experience[] = [
           {
             heading: "에러 수집 기준과 주간 보고 자동 발송",
             paragraphs: [
-              "고객사에서는 콘솔을 확인할 수 없어 흰 화면이 왜 나왔는지 알기 어려웠습니다. 그래서 Sentry를 흰 화면을 일으킨 콘솔 에러를 찾는 수단으로 삼았습니다. 처음에는 모든 JS 오류를 수집해 알림이 너무 많았으므로 beforeSend에서 화면 렌더링 오류와 처리되지 않은 오류만 남겼습니다. 에러마다 고객사 태그를 달아 어느 고객사에서 발생했는지 찾을 수 있게 하고 개인정보를 자동으로 수집하지 않도록 설정했습니다.",
-              "또한 신고되지 않은 이슈까지 먼저 해결하려고 2026년 8월 말부터 매주 목요일에 7일치 에러를 모은 주간 리포트를 메일로 자동 발송합니다. 중요도는 P0~P3 등급으로 정하고 Claude에게는 원인 추정 문장만 맡겼습니다. 리포트에서 우선순위가 높은 에러는 직접 만든 스킬로 원인을 분석하고 Jira 이슈 등록과 수정 PR까지 진행합니다. 에러 원인의 단서를 찾는 수단이던 Sentry를 고객이 신고하기 전에 먼저 조치하는 워크플로로 발전시켰습니다.",
+              "고객사 계정으로 로그인할 수 없어 White Page가 생겨도 콘솔 오류를 볼 수 없었습니다. 고객 화면의 오류와 발생 위치를 원격으로 확인하고자 Sentry를 도입했습니다.",
+              "원인이 불필요한 오류에 묻히지 않도록 beforeSend에서 White Page를 일으키는 오류와 API 5xx만 남기고, 렌더링 오류에는 componentStack을 함께 기록해 원인 컴포넌트를 파악했습니다. 개인정보 없이 companyId와 userId를 커스텀 태그로 붙여 고객사별로 추적합니다.",
+              "매주 P0~P3 등급 리포트를 자동 발송하고 우선순위 높은 에러는 원인을 찾아 수정 PR까지 진행해, White Page 관련 이슈가 더 이상 접수되지 않도록 개선했습니다.",
             ],
             diagram: "sentry",
           },
           {
             heading: "버그 재현 근거를 남기는 Chrome 확장 프로그램 Notwork",
             paragraphs: [
-              "Sentry에는 비용 때문에 30만 건 정도만 쌓을 수 있었고 고객사에서는 개발자 도구를 열 수 없어 원격 대응에 필요한 재현 근거가 부족했습니다.",
-              "재현 과정을 파일 하나로 남길 수 있으면 QC팀은 테스트 중에 결함을 찾기 쉬워지고 고객지원팀은 고객 지원이 편리해질 것이라고 생각해 Chrome 확장 프로그램 Notwork를 개발했습니다. 화면 녹화와 HAR, 네트워크 로그, 콘솔 로그를 한 타임라인에 기록하고 쿠키와 토큰은 마스킹한 뒤 zip으로 내려받게 했습니다. 이후 2026년 9월 {{Chrome 웹 스토어|https://chromewebstore.google.com/detail/notwork/gpfgnliedioiefhkgmjbdkmempmjkdfc}}에 공개했습니다.",
+              "고객사에서 개발자 도구를 확인할 수 없어, QC팀과 고객지원팀이 재현 근거를 남길 확장 프로그램을 계획했습니다.",
+              "화면 녹화, HAR, 네트워크·콘솔 로그를 한 타임라인에 기록하고 쿠키와 토큰을 마스킹해 zip으로 내려받는 기능을 개발했고, 2026년 9월 {{Chrome 웹 스토어|https://chromewebstore.google.com/detail/notwork/gpfgnliedioiefhkgmjbdkmempmjkdfc}}에 공개했습니다.",
             ],
           },
         ],
@@ -230,9 +231,9 @@ export const experience: Experience[] = [
           {
             heading: "AI 코드 리뷰 서버 구축",
             paragraphs: [
-              "사내망 Bitbucket Server에는 CodeRabbit 같은 외부 리뷰 SaaS를 붙일 수 없었고, 리뷰 없이 승인만 받아 머지되는 PR이 나왔습니다. 그래서 AI-driven Code Review 서버를 만들어 팀에 공유했습니다.",
-              "Bitbucket 웹훅으로 PR이 들어오면 Claude Code CLI가 변경 코드를 팀 컨벤션, RAG로 찾은 과거 리뷰, 레포별 요약에 비춰 보고 문제가 있는 줄에 인라인 코멘트를 남깁니다. 큰 PR은 패키지 단위로 나눠 검토하게 했습니다.",
-              "팀에서 시작해 부서 단위로 확산되어 18개 레포에서 약 4,800건의 리뷰 코멘트를 남겼고, 부서 설문에서 약 83.33%가 만족한다고 답했습니다.",
+              "사내망이라 CodeRabbit 같은 외부 리뷰 SaaS를 붙일 수 없었고 리뷰 없이 승인만 받아 머지되는 PR도 발생해 AI 코드 리뷰 서버를 직접 구축했습니다.",
+              "대시보드에 레포를 등록하면 Claude Code가 레포를 분석해 리뷰에 참고할 프롬프트를 자동 생성합니다. PR이 올라오면 팀 컨벤션과 RAG로 찾은 과거 리뷰에 비춰 해당 줄에 인라인 코멘트를 자동으로 작성합니다.",
+              "동료들의 피드백으로 리뷰 품질을 개선하며 팀에서 부서 단위로 확산했습니다. 18개 레포에서 약 4,800건의 리뷰 코멘트를 작성했고 부서 설문 만족도는 83.33%였습니다.",
               "2025년 11월 프로토타입 단계의 도입 이야기는 다우기술 TECH STORY에 {{LLM과 함께하는 코드리뷰 도입|https://blog.naver.com/daoustory/224087156631}}이라는 글로 실렸습니다.",
             ],
             diagram: "codereview",
@@ -249,17 +250,17 @@ export const experience: Experience[] = [
           {
             heading: "Orca 멀티 에이전트 팀 구성과 사내 전파",
             paragraphs: [
-              "AI의 고도화로 맡는 업무가 많아지면서 가끔 이슈나 일정을 놓칠 때가 생겼습니다. 이를 보완해 줄 저만의 에이전트를 꾸준히 고민한 끝에 Orca의 Bot으로 개발자, 테스터, 보안전문가, 전산관리자, 메신저, 보고자 페르소나를 봇마다 맡겨 멀티 에이전트 팀을 구성했습니다. 봇마다 SOUL.md에 페르소나와 일하는 방식을, MEMORY.md에 역할과 장기 기억을 넣어 대화가 새로 시작돼도 같은 기준으로 일합니다.",
-              "봇별로 자동화를 걸어 이슈를 처리하고 놓치기 쉬운 일정은 장기 기억에 남겨 미리 알리게 했습니다. Orca 봇 활용을 회사에서 처음 도입해 사내 팀에 전파했고, 놓치는 일을 자동화로 보완하면서 업무 효율과 생산성을 높일 수 있었습니다.",
+              "맡는 업무가 넓어지면서 늘어난 이슈와 일정을 제때 챙기고자, SOUL.md에 페르소나를, MEMORY.md에 장기 기억을 넣은 멀티 에이전트 팀을 구성해 정해진 시간에 이슈 점검과 해결을 자동화했습니다.",
+              "Orca 봇을 회사에 처음 도입해 팀에 전파했고, 팀원들도 각자의 업무에 맞게 봇별 자동화를 구성해 이슈 처리와 일정 알림에 활용합니다.",
             ],
             diagram: "orca",
           },
           {
             heading: "일일 보안 취약점 감시 메일 자동 발송",
             paragraphs: [
-              "사내망이라 Dependabot 같은 의존성 취약점 알림 도구를 쓸 수 없었습니다. 새로 공개되는 보안 취약점이 빠르게 늘어 다우오피스에 해당하는 취약점을 모두 대응하기 어려운 시기가 있었습니다. 사내망에 구축된 Dependency-Track으로 취약점을 확인하며 조치했지만 레거시 그룹웨어는 라이브러리 버전이 낮아 버전을 올릴 때마다 사이드 이펙트가 생겼습니다. 그래서 위험도가 높고 바로 해결할 수 있는 취약점부터 매일 찾아 없애야 한다고 판단했습니다.",
-              "먼저 CVE 공식 저장소에 올라온 변경분을 받아 pnpm-lock.yaml에 적힌 실제 설치 버전, 레거시 라이브러리 목록과 대조하고 라이브러리 이름과 취약 버전 범위로 영향 여부를 가립니다. 이후 CVSS 7.0 이상인 신규 취약점만 고르고 Claude가 소스에서 실제로 사용하는지 확인해 요약합니다. 해당하는 취약점이 있으면 매일 오전 9시 이후 프론트엔드파트에 메일로 자동 발송합니다.",
-              "새로운 취약점이 발견된 뒤 빠르게 대응할 수 있어 파트원들에게 편리하다는 평가를 받았습니다.",
+              "사내망이라 Dependabot 같은 알림 도구를 쓸 수 없어 CVE에 신속히 대응하지 못하는 경우가 있었습니다.",
+              "CVE 변경분을 pnpm-lock.yaml의 설치 버전과 매일 대조하고, CVSS 7.0 이상인 취약점만 Claude가 실제 사용 여부를 확인해 오전에 메일로 자동 발송합니다.",
+              "설치 구성요소 약 2,000개를 하루 주기로 점검하고, 프론트엔드 파트가 영향 여부를 메일로 확인해 심각도가 높은 취약점부터 바로 대응합니다.",
             ],
             diagram: "security",
           },
@@ -284,8 +285,8 @@ export const experience: Experience[] = [
           {
             heading: "KMM·WebView 개발",
             paragraphs: [
-              "KMM으로 공통 비즈니스 로직을 Kotlin으로 작성하고 Android와 iOS 화면은 각각 네이티브로 개발했습니다. 모바일 웹 화면은 WebView 브리지를 직접 구축해 네이티브와 연결했고, 이 경험으로 전향 후에도 모바일개발팀과 막힘없이 소통했습니다.",
-              "이 경험을 계기로 Frontend Engineer로 전향했습니다.",
+              "안드로이드 개발자로서 2차 개발에서 Kotlin과 KMM 기반의 공통 비즈니스 로직과 Android UI를 구현했습니다. 2차 개발 전에는 앱 운영을 6개월간 담당했습니다.",
+              "WebView 브리지를 직접 구축해 웹 화면과 네이티브를 연결했고, 프론트엔드 전향 후에도 이 경험을 바탕으로 모바일개발팀과 브리지 설계를 협업합니다.",
             ],
           },
         ],
@@ -294,12 +295,12 @@ export const experience: Experience[] = [
   },
 ];
 
-/** 기술 세 축. 근거는 이력서 v40 확정본의 경험 기술이다. */
+/** 기술 세 축. 근거는 이력서 v51의 경험 기술이다. */
 export const skillAxes: SkillAxis[] = [
   {
     label: "프론트엔드 능력",
     points: [
-      "Backbone.js 3.0에서 React 모노레포 4.0으로 이전했습니다. Android ViewModel 방식을 커스텀 훅과 Jotai, TanStack Query로 전환했습니다.",
+      "Backbone.js를 쓰던 3.0에서 4.0 마이크로 프론트엔드로 옮기는 구축과 운영을 맡았습니다. Android ViewModel 방식을 커스텀 훅과 Jotai, TanStack Query로 전환했습니다.",
       "Playwright로 세션 응답 모킹과 청크 차단을 재현했습니다. 지금은 ego lite로 브라우저에서 재현과 수정 결과를 확인합니다.",
       "pnpm Workspace와 Turborepo로 가젯을 패키지화하고 Nginx Cache-Control을 정리했습니다. Sentry와 Grafana로 고객사별 운영 이슈를 추적합니다.",
     ],
@@ -311,7 +312,7 @@ export const skillAxes: SkillAxis[] = [
       "삐약삐약에서 WebView 브리지를 만들고 KMM으로 로직을 통합했습니다.",
       "Electron Portfolio 앱과 NestJS AI 코드리뷰 서버를 개발했습니다.",
     ],
-    tools: "Android, Kotlin, KMM, WebView, Electron, NestJS, Spring Boot",
+    tools: "Android, Kotlin, KMM, WebView, Electron, NestJS, Spring Boot, Chrome DevTools(CDP)",
   },
   {
     label: "AI 활용 능력",
@@ -323,8 +324,9 @@ export const skillAxes: SkillAxis[] = [
   },
 ];
 
-/** 외부에 실은 글 */
-export const articles = [
+/** 기타 활동 */
+export const articles: { title: string; venue: string; date: string; url?: string }[] = [
+  { title: "사내 AI 에반젤리스트", venue: "사내 포털에 AI 관련 글 게시, AI 경진대회 참가", date: "2026 ~" },
   { title: "LLM과 함께하는 코드리뷰 도입", venue: "다우기술 TECH STORY 게재", date: "2025.11", url: "https://blog.naver.com/daoustory/224087156631" },
 ];
 
@@ -334,7 +336,6 @@ export const awards: Award[] = [
     prize: "우수상",
     issuer: "씨엔시티에너지",
     date: "2021.12",
-    note: "팀 KOBOTBOARD",
   },
   {
     title: "정보통신 공공데이터 활용 아이디어 경진대회",
