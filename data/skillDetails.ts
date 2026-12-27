@@ -317,7 +317,7 @@ export const skillDetails: Record<string, SkillDetail> = {
       },
       {
         request: "플랫폼 세션 전역 값의 경쟁 조건으로 결재 화면이 백지가 되는 오류",
-        steps: ["상위 결함으로 골라 DOP-25632로 처리했다"],
+        steps: ["상위 결함으로 골라 Jira 등록과 수정까지 처리했다"],
         result: "7개 그룹에서 23,595건이 쌓이던 오류였습니다.",
       },
     ],
