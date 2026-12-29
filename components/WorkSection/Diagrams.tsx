@@ -83,8 +83,8 @@ function Webmail() {
 }
 
 const CACHE = [
-  ["HTML", "max-age=300, must-revalidate", "5분 뒤 서버에 다시 확인"],
-  ["/_next/static의 JS·CSS", "1년 immutable", "내용이 바뀌어 파일 이름의 해시가 바뀔 때"],
+  ["HTML", "max-age, must-revalidate", "max-age가 지나면 서버에 다시 확인"],
+  ["/_next/static의 JS·CSS", "immutable", "내용이 바뀌어 파일 이름의 해시가 바뀔 때"],
   ["해시가 없는 레거시 파일", "?rev=릴리스 버전", "버전이 바뀔 때"],
 ];
 
@@ -164,7 +164,7 @@ function Sentry() {
         kind: "flow",
         title: "에러 수집에서 수정 PR까지",
         steps: [
-          { label: "수집", sub: "White Page를 일으키는 오류와 API 5xx" },
+          { label: "수집", sub: "흰 화면(White Screen)을 일으키는 오류와 API 5xx" },
           { label: "필터와 태그", sub: "beforeSend, companyId와 userId" },
           { label: "주간 리포트", sub: "매주 자동 발송, P0~P3" },
           { label: "원인 분석", sub: "직접 만든 스킬" },
