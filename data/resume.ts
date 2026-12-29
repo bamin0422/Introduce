@@ -1,4 +1,4 @@
-/** 사이트 내용의 기준은 이력서 v51(2026-12-27)입니다. 여기에 없는 사실과 숫자는 넣지 않습니다. */
+/** 사이트 내용의 기준은 이력서 v53(2026-12-29)입니다. 여기에 없는 사실과 숫자는 넣지 않습니다. */
 
 export interface Award {
   title: string;
@@ -95,7 +95,7 @@ export const HOW_I_WORK: { label: string; text: string }[] = [
   },
   {
     label: "성능 측정",
-    text: "운영 중 화면이 무겁다는 피드백을 받아 먼저 메모리 누수를 의심했습니다. 앱별로 화면을 10회씩 오가며 힙 스냅샷을 비교했지만 누수는 아니었습니다. 그래서 Lighthouse로 화면별 LCP, FCP, CLS, TBT를 측정해 첫 방문과 재방문을 나눠 개선했습니다.",
+    text: "운영 중 화면 로딩이 느리다는 피드백을 받아 먼저 메모리 누수를 의심했습니다. 앱별로 화면을 10회씩 오가며 힙 스냅샷을 비교했지만 누수는 아니었습니다. 그래서 Lighthouse로 화면별 LCP, FCP, CLS, TBT를 측정해 첫 방문과 재방문을 나눠 개선했습니다.",
   },
   {
     label: "안드로이드 경험을 웹으로",
@@ -130,7 +130,7 @@ export const summaryCards: SummaryCard[] = [
   },
   {
     id: "ai-tools",
-    title: "사내망 환경을 위한 AI 개발 도구와 사내 전파",
+    title: "사내망 환경을 위한 AI 개발 도구 개발 및 사내 전파",
     stack: "NestJS, Claude Code, RAG, Orca, Dependency-Track",
     result: "AI 코드 리뷰, 보안 취약점 매일 감시와 메일 알림",
     href: "#ai-tools",
@@ -181,9 +181,9 @@ export const experience: Experience[] = [
           {
             heading: "Web Vitals 측정과 성능 개선",
             paragraphs: [
-              "화면이 무겁다는 피드백을 받고 메모리 누수부터 의심했으나 힙 스냅샷에서 이상이 없었습니다. 그래서 Lighthouse로 첫 방문과 재방문의 로딩 속도를 측정해 비교 분석했습니다.",
+              "화면 로딩이 느리다는 피드백을 받고 메모리 누수부터 의심했으나 힙 스냅샷에서 이상이 없었습니다. 그래서 Lighthouse로 첫 방문과 재방문의 로딩 속도를 측정해 비교 분석했습니다.",
               "첫 방문 로딩을 줄이고자 gzip(압축 레벨 9)과 Brotli를 비교 검토했습니다. 운영 파일을 로컬 Nginx에 올려 홈, 결재, Works 화면을 테스트한 결과 Brotli에서 LCP는 17~26%, 전송량은 22~24% 감소했습니다. IE는 Brotli를 지원하지 않지만 고객사 대상 IE 지원이 끝나 적용에 제약이 없음을 확인했고 현재 도입을 진행 중입니다.",
-              "재방문 로딩을 줄이고자 해시가 붙은 정적 리소스를 1년 immutable로 캐싱해, 서버에 다시 요청하지 않고 브라우저 캐시에서 바로 불러오도록 개선했습니다. HTML은 max-age 5분, 레거시 파일은 rev 쿼리로 버전을 구분해 배포 후 예전 화면이 남는 문제도 방지했습니다.",
+              "재방문 로딩을 줄이고자 해시가 붙은 정적 리소스는 immutable 캐싱으로 브라우저의 불필요한 재요청을 제거하고, HTML max-age와 레거시 파일 rev 쿼리 버전 구분으로 배포 시 예전 화면이 남지 않게 갱신 처리했습니다.",
             ],
             diagram: "performance",
           },
@@ -206,9 +206,9 @@ export const experience: Experience[] = [
           {
             heading: "에러 수집 기준과 주간 보고 자동 발송",
             paragraphs: [
-              "고객사 계정으로 로그인할 수 없어 White Page가 생겨도 콘솔 오류를 볼 수 없었습니다. 고객 화면의 오류와 발생 위치를 원격으로 확인하고자 Sentry를 도입했습니다.",
-              "원인이 불필요한 오류에 묻히지 않도록 beforeSend에서 White Page를 일으키는 오류와 API 5xx만 남기고, 렌더링 오류에는 componentStack을 함께 기록해 원인 컴포넌트를 파악했습니다. 개인정보 없이 companyId와 userId를 커스텀 태그로 붙여 고객사별로 추적합니다.",
-              "매주 P0~P3 등급 리포트를 자동 발송하고 우선순위 높은 에러는 원인을 찾아 수정 PR까지 진행해, White Page 관련 이슈가 더 이상 접수되지 않도록 개선했습니다.",
+              "고객사 계정으로 로그인할 수 없어 흰 화면(White Screen)이 생겨도 콘솔 오류를 볼 수 없었습니다. 고객 화면의 오류와 발생 위치를 원격으로 확인하고자 Sentry를 도입했습니다.",
+              "원인이 불필요한 오류에 묻히지 않도록 beforeSend에서 흰 화면(White Screen)을 일으키는 오류와 API 5xx만 남기고, 렌더링 오류에는 componentStack을 함께 기록해 원인 컴포넌트를 파악했습니다. 개인정보 없이 companyId와 userId를 커스텀 태그로 붙여 고객사별로 추적합니다.",
+              "매주 P0~P3 등급 리포트를 자동 발송하고 우선순위 높은 에러는 원인을 찾아 수정 PR까지 진행해, 흰 화면(White Screen) 관련 이슈가 더 이상 접수되지 않도록 개선했습니다.",
             ],
             diagram: "sentry",
           },
@@ -223,7 +223,7 @@ export const experience: Experience[] = [
       },
       {
         id: "ai-tools",
-        title: "사내망 환경을 위한 AI 개발 도구와 사내 전파",
+        title: "사내망 환경을 위한 AI 개발 도구 개발 및 사내 전파",
         stack: "NestJS, Claude Code, Bitbucket 웹훅, RAG, MCP SDK, Orca, CVE JSON 5, CycloneDX, Dependency-Track, Grafana",
         result: "AI 코드 리뷰, 보안 취약점 매일 감시와 메일 알림",
         detailLink: { label: "AI 에이전트 팀 소개 영상 보기", href: "/office" },
@@ -233,7 +233,7 @@ export const experience: Experience[] = [
             paragraphs: [
               "사내망이라 CodeRabbit 같은 외부 리뷰 SaaS를 붙일 수 없었고 리뷰 없이 승인만 받아 머지되는 PR도 발생해 AI 코드 리뷰 서버를 직접 구축했습니다.",
               "대시보드에 레포를 등록하면 Claude Code가 레포를 분석해 리뷰에 참고할 프롬프트를 자동 생성합니다. PR이 올라오면 팀 컨벤션과 RAG로 찾은 과거 리뷰에 비춰 해당 줄에 인라인 코멘트를 자동으로 작성합니다.",
-              "동료들의 피드백으로 리뷰 품질을 개선하며 팀에서 부서 단위로 확산했습니다. 18개 레포에서 약 4,800건의 리뷰 코멘트를 작성했고 부서 설문 만족도는 83.33%였습니다.",
+              "동료들의 피드백으로 리뷰 품질을 개선하며 팀에서 부서 단위로 확산했습니다. 18개 레포에서 약 4,800건의 리뷰 코멘트를 작성했고 부서 설문 만족도 83.33%를 달성했습니다.",
               "2025년 11월 프로토타입 단계의 도입 이야기는 다우기술 TECH STORY에 {{LLM과 함께하는 코드리뷰 도입|https://blog.naver.com/daoustory/224087156631}}이라는 글로 실렸습니다.",
             ],
             diagram: "codereview",
@@ -260,7 +260,7 @@ export const experience: Experience[] = [
             paragraphs: [
               "사내망이라 Dependabot 같은 알림 도구를 쓸 수 없어 CVE에 신속히 대응하지 못하는 경우가 있었습니다.",
               "CVE 변경분을 pnpm-lock.yaml의 설치 버전과 매일 대조하고, CVSS 7.0 이상인 취약점만 Claude가 실제 사용 여부를 확인해 오전에 메일로 자동 발송합니다.",
-              "설치 구성요소 약 2,000개를 하루 주기로 점검하고, 프론트엔드 파트가 영향 여부를 메일로 확인해 심각도가 높은 취약점부터 바로 대응합니다.",
+              "설치 구성요소 약 2,000개를 하루 주기로 점검하고, 프론트엔드 파트가 영향 여부를 메일로 확인해 심각도가 높은 취약점부터 바로 대응 가능한 환경을 구성했습니다.",
             ],
             diagram: "security",
           },
@@ -326,7 +326,7 @@ export const skillAxes: SkillAxis[] = [
 
 /** 기타 활동 */
 export const articles: { title: string; venue: string; date: string; url?: string }[] = [
-  { title: "사내 AI 에반젤리스트", venue: "사내 포털에 AI 관련 글 게시, AI 경진대회 참가", date: "2026 ~" },
+  { title: "사내 AI 에반젤리스트 선정", venue: "사내 포털에 AI 관련 글 게시, AI 경진대회 참가", date: "2026 ~" },
   { title: "LLM과 함께하는 코드리뷰 도입", venue: "다우기술 TECH STORY 게재", date: "2025.11", url: "https://blog.naver.com/daoustory/224087156631" },
 ];
 
