@@ -1,4 +1,4 @@
-/** 사이트 내용의 기준은 이력서 v53(2026-12-29)입니다. 여기에 없는 사실과 숫자는 넣지 않습니다. */
+/** 사이트 내용의 기준은 이력서 v55(2026-12-30)입니다. 여기에 없는 사실과 숫자는 넣지 않습니다. */
 
 export interface Award {
   title: string;
@@ -327,6 +327,7 @@ export const skillAxes: SkillAxis[] = [
 /** 기타 활동 */
 export const articles: { title: string; venue: string; date: string; url?: string }[] = [
   { title: "사내 AI 에반젤리스트 선정", venue: "사내 포털에 AI 관련 글 게시, AI 경진대회 참가", date: "2026 ~" },
+  { title: "react-hook-form 오픈소스 기여, resetField로 바꾼 기본값이 구독 중인 화면에 반영되지 않던 버그 수정", venue: "PR #14293 병합", date: "2026.12", url: "https://github.com/react-hook-form/react-hook-form/pull/14293" },
   { title: "LLM과 함께하는 코드리뷰 도입", venue: "다우기술 TECH STORY 게재", date: "2025.11", url: "https://blog.naver.com/daoustory/224087156631" },
 ];
 
