@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { commonFlow, groupIconOf, iconOf, skillGroups } from "@web/data/skills";
-import Reveal from "@web/components/motion/Reveal";
 import { skillDetails } from "@web/data/skillDetails";
 import SkillFlow from "@web/components/SkillFlow";
 
@@ -31,8 +30,7 @@ export default function SkillsPage() {
         </div>
         <div className="mt-12 space-y-10">
           {skillGroups.map((group) => (
-            <Reveal key={group.title}>
-            <section>
+            <section key={group.title}>
               <h2 className="mb-4 flex items-center gap-3 text-xl font-semibold tracking-tight">
                 <img src={groupIconOf(group.title)} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 rounded-xl" />
                 {group.title}
@@ -58,7 +56,6 @@ export default function SkillsPage() {
                 ))}
               </ul>
             </section>
-            </Reveal>
           ))}
         </div>
       </div>

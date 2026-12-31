@@ -70,7 +70,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "i18n", description: "다국어 키를 4개 언어로 번역합니다." },
       { name: "i18n-sheet-sync", description: "번역을 사내 번역 시트에 반영합니다." },
       { name: "secure-secret", description: "비밀값을 대화창 대신 시스템 대화상자로 받아 Keychain에 두고 로그인 화면에 대신 넣습니다." },
-      { name: "ego-browser", description: "브라우저 조작." },
+      { name: "ego-lite", description: "브라우저 조작." },
       { name: "ask-gemini", description: "이미지 생성과 Gemini 질문." },
       { name: "daoubuddy-schedule", description: "Daou 버디 일정과 할 일 등록." },
       { name: "clova-note", description: "클로바노트 전사를 회의록 HTML로 만들어 드라이브에 업로드." },

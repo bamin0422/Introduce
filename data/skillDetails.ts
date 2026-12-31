@@ -378,7 +378,7 @@ export const skillDetails: Record<string, SkillDetail> = {
       },
     ],
     parts: ["전사 읽기", "결정과 논의, 일정 가리기", "회의록 HTML 작성", "드라이브 업로드", "전후 대조와 보고"],
-    tools: "ego-browser, 구글 드라이브",
+    tools: "ego lite, 구글 드라이브",
   },
   "daoubuddy-schedule": {
     situation: "일정이나 할 일을 Daou 버디에 등록하거나 오늘 일정을 확인하거나 할 일을 완료 처리할 때 씁니다.",
@@ -401,13 +401,13 @@ export const skillDetails: Record<string, SkillDetail> = {
     parts: ["CLI 설치 확인", "날짜 해석", "등록, 조회, 완료 실행", "결과 보고"],
     tools: "daoubuddy CLI(Mac 캘린더와 미리 알림). 시간을 말하지 않으면 일정이 아니라 할 일로 등록합니다.",
   },
-  "ego-browser": {
+  "ego-lite": {
     situation: "브라우저가 필요한 모든 일에 먼저 읽는 스킬입니다. 사이트를 열고 폼을 입력하고 버튼을 클릭하는 일부터 스크린샷, 데이터 추출, 로그인, 웹앱 QA까지 맡습니다.",
     examples: [
       {
         request: "브라우저로 사이트를 열어 폼을 채우고 제출해 달라고 한다",
         steps: [
-          "ego-browser skill로 설치된 버전의 사용 안내를 읽는다",
+          "설치된 ego lite 버전의 사용 안내를 읽는다",
           "작업 공간(TaskSpace)을 하나 만들고 페이지로 이동한다",
           "스냅샷으로 화면을 읽고 클릭과 입력을 한다",
           "결과 화면을 다시 읽어 확인한다",
@@ -416,7 +416,7 @@ export const skillDetails: Record<string, SkillDetail> = {
       },
     ],
     parts: ["사용 안내 읽기", "작업 공간 생성", "페이지 이동", "스냅샷으로 화면 읽기", "클릭·입력", "결과 확인"],
-    tools: "ego-browser(ego lite). clova-note, sentry-weekly-mail 같은 다른 스킬이 브라우저를 조작할 때도 이 스킬을 씁니다.",
+    tools: "ego lite. clova-note, sentry-weekly-mail 같은 다른 스킬이 브라우저를 조작할 때도 이 스킬을 씁니다.",
   },
   "phone-harness": {
     situation: "휴대폰 화면을 직접 조작해야 할 때 씁니다. 폰 전용 앱, 전화번호나 2단계 인증에 묶인 일, 폰에서 어떻게 보이는지 확인하는 일이 해당합니다. Mac이나 웹에서 되는 일은 폰을 쓰지 않습니다.",

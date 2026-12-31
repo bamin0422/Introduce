@@ -15,18 +15,3 @@ export function ParLabel({ kind }: { kind: keyof typeof LABEL }) {
     </span>
   );
 }
-
-export function ParList({ items }: { items: string[] }) {
-  return (
-    <ul className="mt-1.5 space-y-1.5">
-      {items.map((item, i) => (
-        <li
-          key={i}
-          className="relative pl-4 text-sm leading-relaxed text-muted-foreground before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-muted-foreground/50"
-        >
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}

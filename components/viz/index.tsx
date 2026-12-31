@@ -4,7 +4,7 @@ import { cn } from "@web/lib/utils";
 
 /**
  * 경력·요약에 붙는 작은 도표들. 라이브러리 없이 CSS로 그린다.
- * - 처음 화면에 들어오면 막대가 차오르고 흐름도가 순서대로 나타난다(.viz[data-in], globals.css)
+ * - 내용은 처음부터 모두 보인다. 흐름도 위의 점만 화면에 들어온 뒤 움직인다(.viz[data-in], globals.css)
  * - 마우스를 올리거나 키보드로 포커스하면 정확한 수치를 말풍선으로 보여 준다
  */
 export type Visual =
@@ -20,8 +20,6 @@ type Tile = { value: string; label: string };
 
 /** 누적 막대 조각 색. 큰 조각부터 진하게 */
 const RAMP = ["#1b64da", "#3182f6", "#90c2ff", "#c9e2ff"];
-
-const delay = (k: number, step = 70): CSSProperties => ({ transitionDelay: `${k * step}ms` });
 
 /** 처음 화면에 들어온 순간 data-in을 붙인다(한 번만) */
 function useInView<T extends Element>() {
@@ -86,8 +84,8 @@ function Bars({ v }: { v: Extract<Visual, { kind: "bars" }> }) {
               <span className="truncate text-muted-foreground">{i.label}</span>
               <span className="relative h-2.5 rounded-full bg-card">
                 <span
-                  data-grow-x
-                  style={{ width: `${Math.max(3, (i.value / max) * 100)}%`, ...delay(k) }}
+                 
+                  style={{ width: `${Math.max(3, (i.value / max) * 100)}%` }}
                   className="block h-full rounded-full bg-primary transition-colors group-hover:bg-[#1b64da]"
                 />
                 <Tip>
@@ -116,16 +114,16 @@ function Columns({ v }: { v: Extract<Visual, { kind: "columns" }> }) {
             tabIndex={0}
             className="group relative flex h-full flex-1 flex-col items-center justify-end gap-1.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
-            <span data-fade style={delay(k, 80)} className="text-xs font-semibold tabular-nums text-foreground">
+            <span className="text-xs font-semibold tabular-nums text-foreground">
               {i.value}
             </span>
             <span
-              data-grow-y
+             
               className={cn(
                 "w-full max-w-9 rounded-t-md transition-colors group-hover:bg-[#1b64da]",
                 i.value === max ? "bg-primary" : "bg-[#90c2ff]"
               )}
-              style={{ height: `${(i.value / max) * 100}%`, ...delay(k, 80) }}
+              style={{ height: `${(i.value / max) * 100}%` }}
             />
             <span className="text-[11px] text-muted-foreground">{i.label}</span>
             <Tip className="bottom-[calc(100%-1rem)]">
@@ -152,13 +150,13 @@ function Stack({ v }: { v: Extract<Visual, { kind: "stack" }> }) {
           <span
             key={i.label}
             tabIndex={0}
-            data-grow-x
+           
             className={cn(
               "group relative outline-none transition-[filter] hover:brightness-110 focus-visible:brightness-110",
               k === 0 && "rounded-l-full",
               k === v.items.length - 1 && "rounded-r-full"
             )}
-            style={{ width: `${(i.value / sum) * 100}%`, background: RAMP[k], ...delay(k, 120) }}
+            style={{ width: `${(i.value / sum) * 100}%`, background: RAMP[k] }}
           >
             <Tip>
               <b className="font-semibold">{i.label}</b> · {i.value}%{count(i.value)}
@@ -205,16 +203,14 @@ function Flow({ v }: { v: Extract<Visual, { kind: "flow" }> }) {
         className="relative grid gap-4 sm:gap-3"
         style={{ gridTemplateColumns: `repeat(${v.steps.length}, minmax(0, 1fr))` }}
       >
-        {/* 진행선: 처음 보일 때 왼쪽부터 그려지고, 점 하나가 흐름을 따라 계속 흐른다 */}
+        {/* 진행선: 점 하나가 흐름을 따라 계속 흐른다 */}
         <span aria-hidden className="absolute left-[calc(50%/var(--n))] right-[calc(50%/var(--n))] top-[17px] hidden h-[3px] rounded-full bg-border sm:block" style={{ "--n": v.steps.length } as CSSProperties}>
-          <span data-grow-x className="block h-full rounded-full bg-primary" style={{ transitionDuration: "1.4s" }} />
+          <span className="block h-full rounded-full bg-primary" />
           <span data-flow-dot className="absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_0_4px_hsl(var(--primary)/0.2)]" />
         </span>
         {v.steps.map((s, k) => (
           <li
             key={s.label}
-            data-rise
-            style={delay(k, 160)}
             className="relative col-span-full flex items-start gap-3 sm:col-span-1 sm:flex-col sm:items-center sm:text-center"
           >
             {/* 모바일 세로 진행선 */}
@@ -253,12 +249,12 @@ function Compare({ v }: { v: Extract<Visual, { kind: "compare" }> }) {
   return (
     <Frame title={v.title}>
       <div className="flex items-center gap-3">
-        <div data-rise className="flex-1 rounded-xl bg-card px-4 py-3">
+        <div className="flex-1 rounded-xl bg-card px-4 py-3">
           <p className="text-[11px] text-muted-foreground">{v.before.label}</p>
           <p className={cn("mt-1 font-extrabold tracking-tight [overflow-wrap:anywhere] text-muted-foreground line-through decoration-1", v.before.value.length > 14 ? "font-mono text-sm" : "text-xl")}>{v.before.value}</p>
         </div>
-        <span data-rise style={delay(2, 120)} aria-hidden className="text-lg text-primary">→</span>
-        <div data-rise style={delay(4, 120)} className="flex-1 rounded-xl bg-primary px-4 py-3 text-primary-foreground shadow-[0_6px_16px_-6px_hsl(var(--primary)/0.6)]">
+        <span aria-hidden className="text-lg text-primary">→</span>
+        <div className="flex-1 rounded-xl bg-primary px-4 py-3 text-primary-foreground shadow-[0_6px_16px_-6px_hsl(var(--primary)/0.6)]">
           <p className="text-[11px] text-white/80">{v.after.label}</p>
           <p className="mt-1 text-xl font-extrabold tracking-tight [overflow-wrap:anywhere]">{v.after.value}</p>
         </div>
