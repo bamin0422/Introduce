@@ -41,12 +41,12 @@ export default function OfficePage() {
   return (
     <main className="min-h-screen">
       <Nav />
-      <div className="mx-auto max-w-5xl px-6 pb-24 pt-32">
+      <div className="mx-auto max-w-page px-6 pb-24 pt-32">
         <Link href="/#orca" className="text-sm text-muted-foreground hover:text-foreground">
           ← 포트폴리오로 돌아가기
         </Link>
         <h1 className="mt-6 font-display text-3xl font-bold tracking-tight sm:text-4xl">쿠리만쥬 오피스</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           한 번 배운 기술을 여러 분야에 적용해 업무를 자동화하고 사람들에게 도움을 주려고 만든 업무 체계입니다. Orca 위에서 봇마다 페르소나를 부여하고 프로젝트별 그룹 대화방으로 봇들을 오케스트레이션합니다.
         </p>
 
@@ -58,7 +58,7 @@ export default function OfficePage() {
           <p className="rounded-[var(--radius)] bg-secondary px-5 py-4 text-sm font-semibold leading-relaxed text-secondary-foreground">
             {persona}
           </p>
-          <div className="mt-6 space-y-4">
+          <div className="mt-6 space-y-2.5">
             {methodIntro.map((p) => (
               <p key={p.slice(0, 12)} className="leading-relaxed">
                 {p}
@@ -90,7 +90,7 @@ export default function OfficePage() {
         </Section>
 
         <Section title="쿠리만쥬 오피스란">
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             {officeIntro.map((p) => (
               <p key={p.slice(0, 12)} className="leading-relaxed">
                 {p}

@@ -23,7 +23,7 @@ function SectionMedia({ image, link }: Pick<CareerSection, "image" | "link">) {
       className="h-auto w-full rounded-xl border border-border"
     />
   );
-  if (!link) return picture ? <div className="mt-5 max-w-xl">{picture}</div> : null;
+  if (!link) return picture ? <div className="mt-5">{picture}</div> : null;
 
   const body = (
     <>
@@ -35,11 +35,11 @@ function SectionMedia({ image, link }: Pick<CareerSection, "image" | "link">) {
     </>
   );
   return isInternal ? (
-    <Link href={link.href} className="group mt-5 block max-w-xl">
+    <Link href={link.href} className="group mt-5 block">
       {body}
     </Link>
   ) : (
-    <a href={link.href} target="_blank" rel="noopener noreferrer" className="group mt-5 block max-w-xl">
+    <a href={link.href} target="_blank" rel="noopener noreferrer" className="group mt-5 block">
       {body}
     </a>
   );
@@ -72,11 +72,11 @@ export function WorkCard({ experience }: Props) {
               <CardContent className="space-y-7">
                 {item.sections.map((sec) => (
                   <section key={sec.heading} id={sec.id} className="scroll-mt-20 border-t border-border pt-7">
-                    <h4 className="mb-3 text-[15px] font-bold leading-snug tracking-tight text-foreground">{sec.heading}</h4>
-                    {/* 문단 사이는 한 줄을 띄우고 첫 줄은 한 글자 들여씁니다 */}
-                    <div className="max-w-[46rem] space-y-[1.85em] text-sm leading-[1.85] text-muted-foreground">
+                    <h4 className="mb-3 text-base font-bold leading-snug tracking-tight text-foreground">{sec.heading}</h4>
+                    {/* 문단 사이는 빈 줄 없이 줄 간격보다 조금만 넓게 띄웁니다 */}
+                    <div className="space-y-2.5 text-[15px] leading-[1.75] text-muted-foreground">
                       {sec.paragraphs.map((text) => (
-                        <p key={text} className="indent-[1em]">
+                        <p key={text}>
                           <Rich text={text} />
                         </p>
                       ))}
@@ -87,7 +87,7 @@ export function WorkCard({ experience }: Props) {
                       </div>
                     )}
                     {sec.closing && (
-                      <p className="mt-6 max-w-[46rem] indent-[1em] text-sm leading-[1.85] text-muted-foreground">{sec.closing}</p>
+                      <p className="mt-5 text-[15px] leading-[1.75] text-muted-foreground">{sec.closing}</p>
                     )}
                     <SectionMedia image={sec.image} link={sec.link} />
                   </section>
