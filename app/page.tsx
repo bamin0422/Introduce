@@ -12,7 +12,7 @@ export default function Home() {
     <main className="min-h-screen">
       <Nav />
       <Hero />
-      <div className="mx-auto max-w-5xl space-y-20 px-6 pb-24 pt-12 md:space-y-28 md:pt-24">
+      <div className="mx-auto max-w-page space-y-20 px-6 pb-24 pt-12 md:space-y-28 md:pt-24">
         <AboutMeSection />
         <WorkSection />
         <ProjectsSection />

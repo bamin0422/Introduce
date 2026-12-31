@@ -40,13 +40,13 @@ export default function SkillDetailPage({ params }: { params: Params }) {
   return (
     <main className="min-h-screen">
       <header className="bg-card">
-        <div className="mx-auto flex h-16 max-w-5xl items-center gap-6 px-6">
+        <div className="mx-auto flex h-16 max-w-page items-center gap-6 px-6">
           <Link href="/" className="text-[17px] font-bold tracking-tight text-foreground">
             민대인
           </Link>
         </div>
       </header>
-      <div className="mx-auto max-w-5xl px-6 pb-24 pt-16">
+      <div className="mx-auto max-w-page px-6 pb-24 pt-16">
         <Link href="/skills" className="text-sm text-muted-foreground hover:text-foreground">
           ← 업무 스킬 목록
         </Link>

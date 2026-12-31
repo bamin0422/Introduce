@@ -44,7 +44,7 @@ export default function Nav() {
         scrolled && "shadow-[0_1px_0_hsl(var(--border))]"
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
+      <nav className="mx-auto flex h-16 max-w-page items-center gap-3 px-4 sm:gap-6 sm:px-6">
         <Link href={`${base}#home`} className="shrink-0 text-base font-bold tracking-tight text-foreground sm:text-[17px]">
           민대인
         </Link>

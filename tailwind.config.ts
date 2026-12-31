@@ -10,6 +10,8 @@ const config: Config = {
   darkMode: "class",
   theme: {
     extend: {
+      /** 본문 글줄이 카드·그림 폭과 맞으면서 너무 길어지지 않는 페이지 폭 */
+      maxWidth: { page: "58rem" },
       fontFamily: {
         sans: ["\"Wanted Sans Variable\"", "\"Wanted Sans\"", "-apple-system", "\"Apple SD Gothic Neo\"", "sans-serif"],
         display: ["var(--font-display)", "sans-serif"],

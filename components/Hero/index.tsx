@@ -6,7 +6,7 @@ import { INTRO } from "@web/data/resume";
 export default function Hero() {
   return (
     <section id="home" className="relative overflow-hidden" aria-label="소개">
-      <div className="mx-auto flex md:min-h-[100svh] max-w-5xl flex-col justify-center px-6 pb-10 pt-24 md:pb-16 md:pt-20">
+      <div className="mx-auto flex md:min-h-[100svh] max-w-page flex-col justify-center px-6 pb-10 pt-24 md:pb-16 md:pt-20">
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
           <div>
             <div className="mb-6 inline-flex items-center gap-3 rounded-full bg-card py-1.5 pl-1.5 pr-4">
