@@ -1,15 +1,21 @@
-import Reveal from "@web/components/motion/Reveal";
 import { resumeData } from "@web/data/resume";
 
-/** 수상 이력, 논문, 기타 활동을 날짜와 함께 한 줄씩 나열한다 */
+/** 학력, 수상 이력, 논문, 기타 활동을 날짜와 함께 한 줄씩 나열한다 */
 export default function AwardsSection() {
   return (
     <section id="awards" className="scroll-mt-24">
-      <Reveal>
-        <h2 className="section-title">Awards &amp; Publications</h2>
-      </Reveal>
+      <h2 className="section-title">학력·수상·논문·기타 활동</h2>
       <div className="grid gap-10 md:grid-cols-2">
-        <Reveal>
+        <div className="md:col-span-2">
+          <h3 className="mb-4 text-sm font-semibold text-muted-foreground">학력</h3>
+          <div className="border-y border-border/60 py-4">
+            <p className="font-semibold">
+              {resumeData.education.school} · <span className="font-normal">{resumeData.education.major}</span>
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">{resumeData.education.period}</p>
+          </div>
+        </div>
+        <div>
           <h3 className="mb-4 text-sm font-semibold text-muted-foreground">수상</h3>
           <ul className="divide-y divide-border/60 border-y border-border/60">
             {resumeData.awards.map((a) => (
@@ -24,19 +30,21 @@ export default function AwardsSection() {
               </li>
             ))}
           </ul>
-        </Reveal>
-        <Reveal delay={0.08}>
+        </div>
+        <div>
           <h3 className="mb-4 text-sm font-semibold text-muted-foreground">논문</h3>
           <ul className="divide-y divide-border/60 border-y border-border/60">
             {resumeData.publications.map((p) => (
               <li key={p.title} className="py-4">
-                <p>{p.title}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{p.date}</p>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">{p.title}</a>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {p.venue} · {p.author} · {p.date}
+                </p>
               </li>
             ))}
           </ul>
-        </Reveal>
-        <Reveal className="md:col-span-2">
+        </div>
+        <div className="md:col-span-2">
           <h3 className="mb-4 text-sm font-semibold text-muted-foreground">기타 활동</h3>
           <ul className="divide-y divide-border/60 border-y border-border/60">
             {resumeData.articles.map((a) => (
@@ -50,7 +58,7 @@ export default function AwardsSection() {
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

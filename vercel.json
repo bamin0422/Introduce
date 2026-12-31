@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/skills/ego-browser",
+      "destination": "/skills/ego-lite",
+      "permanent": true
+    },
+    {
       "source": "/notwork",
       "destination": "https://chromewebstore.google.com/detail/notwork/gpfgnliedioiefhkgmjbdkmempmjkdfc",
       "permanent": true

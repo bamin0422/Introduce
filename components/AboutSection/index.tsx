@@ -22,7 +22,7 @@ const contacts = [
 export function AboutSection() {
   return (
     <section id="contact" className="scroll-mt-24 pb-8">
-      <h2 className="section-title">Contact</h2>
+      <h2 className="section-title">연락처</h2>
       <div className="flex flex-wrap gap-3">
         {contacts.map((contact) => (
           <Button key={contact.name} variant="outline" asChild>

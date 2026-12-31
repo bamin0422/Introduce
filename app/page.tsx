@@ -1,4 +1,3 @@
-"use client";
 import Hero from "@web/components/Hero";
 import Nav from "@web/components/Nav";
 import WorkSection from "@web/components/WorkSection";
@@ -17,8 +16,8 @@ export default function Home() {
         <AboutMeSection />
         <WorkSection />
         <ProjectsSection />
-        <AwardsSection />
         <SkillsSection />
+        <AwardsSection />
         <AboutSection />
       </div>
     </main>

@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import { cn } from "@web/lib/utils";
 
 const SECTIONS: { id: string; label: string; desktopOnly?: boolean }[] = [
-  { id: "summary", label: "About" },
-  { id: "work", label: "Experience" },
-  { id: "project", label: "Projects" },
-  { id: "skills", label: "Skills", desktopOnly: true },
-  { id: "awards", label: "Awards", desktopOnly: true },
+  { id: "summary", label: "핵심 경력" },
+  { id: "work", label: "경력 상세" },
+  { id: "project", label: "프로젝트" },
+  { id: "skills", label: "기술", desktopOnly: true },
+  { id: "awards", label: "학력·활동", desktopOnly: true },
 ];
 
 /** 항상 보이는 상단 메뉴. 현재 보고 있는 섹션만 진하게 표시한다 */
@@ -79,7 +79,7 @@ export default function Nav() {
           href={`${base}#contact`}
           className="hidden shrink-0 rounded-lg bg-primary px-3.5 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#2272eb] sm:inline-block"
         >
-          Contact
+          연락처
         </Link>
       </nav>
     </header>

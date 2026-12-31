@@ -164,7 +164,7 @@ function Sentry() {
         kind: "flow",
         title: "에러 수집에서 수정 PR까지",
         steps: [
-          { label: "수집", sub: "흰 화면(White Screen)을 일으키는 오류와 API 5xx" },
+          { label: "수집", sub: "흰 화면을 일으키는 오류와 API 5xx" },
           { label: "필터와 태그", sub: "beforeSend, companyId와 userId" },
           { label: "주간 리포트", sub: "매주 자동 발송, P0~P3" },
           { label: "원인 분석", sub: "직접 만든 스킬" },

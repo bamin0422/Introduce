@@ -3,7 +3,6 @@ import { GifVideo } from "@web/components/ui/gif-video";
 import Link from "next/link";
 import Nav from "@web/components/Nav";
 import type { ReactNode } from "react";
-import Reveal from "@web/components/motion/Reveal";
 import SkillFlow from "@web/components/SkillFlow";
 import { ParLabel } from "@web/components/ui/par";
 import {
@@ -30,13 +29,11 @@ export const metadata: Metadata = {
 
 function Section({ title, lead, children }: { title: string; lead?: string; children: ReactNode }) {
   return (
-    <Reveal>
-      <section className="mt-16">
-        <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
-        {lead && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{lead}</p>}
-        <div className="mt-6">{children}</div>
-      </section>
-    </Reveal>
+    <section className="mt-16">
+      <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
+      {lead && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{lead}</p>}
+      <div className="mt-6">{children}</div>
+    </section>
   );
 }
 
@@ -45,7 +42,7 @@ export default function OfficePage() {
     <main className="min-h-screen">
       <Nav />
       <div className="mx-auto max-w-5xl px-6 pb-24 pt-32">
-        <Link href="/#project" className="text-sm text-muted-foreground hover:text-foreground">
+        <Link href="/#orca" className="text-sm text-muted-foreground hover:text-foreground">
           ← 포트폴리오로 돌아가기
         </Link>
         <h1 className="mt-6 font-display text-3xl font-bold tracking-tight sm:text-4xl">쿠리만쥬 오피스</h1>

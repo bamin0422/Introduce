@@ -20,19 +20,10 @@ export default function Hero() {
               <span className="text-[13px] font-semibold text-foreground">Frontend Developer · 4년차</span>
             </div>
 
-            <p className="text-[clamp(1.25rem,2.6vw,1.75rem)] font-bold tracking-tight text-primary">
-              Learn once, write anywhere.
-            </p>
-            <h1 className="mt-2 text-[clamp(3rem,7vw,5.25rem)] font-extrabold leading-none tracking-[-0.04em] text-foreground">
+            <h1 className="text-[clamp(3rem,7vw,5.25rem)] font-extrabold leading-none tracking-[-0.04em] text-foreground">
               민대인
             </h1>
-            <div className="mt-6 space-y-3 text-base leading-relaxed text-muted-foreground md:text-lg">
-              {INTRO.map((line, i) => (
-                <p key={line} className={i === 0 ? "font-semibold text-foreground" : undefined}>
-                  {line}
-                </p>
-              ))}
-            </div>
+            <p className="mt-6 text-base font-semibold leading-relaxed text-foreground md:text-lg">{INTRO}</p>
             <div className="mt-8 flex flex-wrap gap-2">
               <a
                 href="#summary"
